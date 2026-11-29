@@ -1,20 +1,20 @@
 {
   "geral": {
-    "total": 3260,
+    "total": 3286,
     "eixos": {
-      "Gestão e RH": 1153,
-      "Institucional": 934,
-      "Ensino": 890,
-      "Extensão": 159,
+      "Gestão e RH": 1161,
+      "Institucional": 950,
+      "Ensino": 891,
+      "Extensão": 160,
       "Pesquisa": 124
     },
     "abrangencia": {
-      "Imprensa Local": 2225,
-      "Imprensa (Nacional)": 297,
+      "Imprensa Local": 2240,
+      "Imprensa (Nacional)": 304,
       "Especializados (Nichos)": 267,
       "Imprensa Regional (Bahia)": 225,
       "Governamental": 145,
-      "Outras Instituições de Ensino": 101
+      "Outras Instituições de Ensino": 105
     },
     "top_veiculos": {
       "Agência Sertão": 285,
@@ -29,8 +29,8 @@
       "Notícias da Lapa": 30
     },
     "meses": {
-      "11": 641,
-      "01": 480,
+      "11": 653,
+      "01": 494,
       "10": 314,
       "05": 263,
       "08": 255,
@@ -44,31 +44,31 @@
       "20": 1
     },
     "campuses": {
-      "Geral / Não Especificado": 1434,
+      "Geral / Não Especificado": 1450,
       "Reitoria (Salvador)": 364,
-      "Guanambi": 300,
-      "Uruçuca": 127,
+      "Guanambi": 303,
+      "Uruçuca": 128,
       "Alagoinhas": 118,
-      "Bom Jesus da Lapa": 97,
+      "Bom Jesus da Lapa": 99,
       "Valença": 96,
       "Catu": 90,
       "Serrinha": 80,
       "Teixeira de Freitas": 79,
       "Senhor do Bonfim": 77,
       "Santa Inês": 66,
+      "Santo Estêvão": 66,
       "Xique-Xique": 65,
-      "Santo Estêvão": 64,
       "Governador Mangabeira": 54,
       "Itapetinga": 52,
       "Itaberaba": 42,
-      "Ruy Barbosa": 22,
+      "Ruy Barbosa": 24,
       "Remanso": 18,
       "Ribeira do Pombal": 15
     },
     "historico": [
       {
         "ano": 2026,
-        "total": 1624
+        "total": 1650
       },
       {
         "ano": 2025,
@@ -137,7 +137,7 @@
     ],
     "origem": {
       "curadoria_dicom": 1943,
-      "busca_automatica": 1317
+      "busca_automatica": 1343
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -671,19 +671,19 @@
     }
   },
   "2026": {
-    "total": 1624,
+    "total": 1650,
     "eixos": {
-      "Gestão e RH": 636,
-      "Institucional": 539,
-      "Ensino": 289,
-      "Extensão": 91,
+      "Gestão e RH": 644,
+      "Institucional": 555,
+      "Ensino": 290,
+      "Extensão": 92,
       "Pesquisa": 69
     },
     "abrangencia": {
-      "Imprensa Local": 1111,
-      "Imprensa (Nacional)": 217,
+      "Imprensa Local": 1126,
+      "Imprensa (Nacional)": 224,
       "Especializados (Nichos)": 92,
-      "Outras Instituições de Ensino": 70,
+      "Outras Instituições de Ensino": 74,
       "Imprensa Regional (Bahia)": 70,
       "Governamental": 64
     },
@@ -694,14 +694,14 @@
       "G1": 28,
       "PCI Concursos": 21,
       "Achei Sudoeste": 14,
-      "Acorda Cidade": 13,
       "Folha Dirigida": 13,
+      "Acorda Cidade": 13,
       "O Tempo": 12,
       "Bahia na Política": 12
     },
     "meses": {
-      "11": 489,
-      "01": 344,
+      "11": 501,
+      "01": 358,
       "10": 144,
       "08": 128,
       "05": 124,
@@ -713,14 +713,14 @@
       "06": 40
     },
     "campuses": {
-      "Geral / Não Especificado": 702,
+      "Geral / Não Especificado": 718,
       "Reitoria (Salvador)": 214,
-      "Guanambi": 147,
+      "Guanambi": 150,
       "Alagoinhas": 56,
+      "Uruçuca": 50,
       "Xique-Xique": 49,
-      "Uruçuca": 49,
       "Valença": 47,
-      "Santo Estêvão": 44,
+      "Santo Estêvão": 46,
       "Santa Inês": 38,
       "Serrinha": 37,
       "Catu": 37,
@@ -728,8 +728,8 @@
       "Senhor do Bonfim": 34,
       "Teixeira de Freitas": 32,
       "Governador Mangabeira": 32,
-      "Bom Jesus da Lapa": 26,
-      "Ruy Barbosa": 15,
+      "Bom Jesus da Lapa": 28,
+      "Ruy Barbosa": 17,
       "Remanso": 15,
       "Itaberaba": 9,
       "Ribeira do Pombal": 6
@@ -737,7 +737,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 1624
+        "total": 1650
       },
       {
         "ano": 2025,
@@ -805,7 +805,7 @@
       }
     ],
     "origem": {
-      "busca_automatica": 1004,
+      "busca_automatica": 1030,
       "curadoria_dicom": 620
     },
     "confusoes": {
