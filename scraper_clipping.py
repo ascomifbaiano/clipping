@@ -1,6 +1,11 @@
 """
 scraper_clipping.py - Motor Diário de Clipping Inteligente
-Instituto Federal de Educação, Ciência e Tecnologia Baiano | v3.0.0 | 2026-10-02
+Instituto Federal de Educação, Ciência e Tecnologia Baiano | v4.0.0 | 2026-12-03
+
+v4.0.0: links google.com/goto (novo formato do Google desde novembro de 2026)
+trocados pelo endereço da matéria, nas coletas novas e nos já gravados; veículo
+tirado do domínio quando a fonte não informa; data de publicação lida na própria
+página quando a busca não traz data, com descarte de conteúdo antigo.
 
 v3.0.0: validação por avaliar_noticia (tipo de menção nos dois sentidos e trecho
 de resumo da fonte), buscas do sentido inverso (IF Baiano citado com campus do
@@ -37,6 +42,8 @@ from clipping_utils import (
     classificar_campus, resolver_url_direta, salvar_e_gerar_stats,
     validar_noticia, remover_acentos, normalizar_para_busca, limpar_html,
     avaliar_noticia, link_pendente_google, decodificar_google_news_novo,
+    desembrulhar_goto, data_da_pagina, veiculo_ausente, veiculo_pelo_dominio,
+    link_descartavel,
 )
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -46,8 +53,12 @@ SERPER_API_KEY = os.environ.get('SERPER_API_KEY', '')
 ARQUIVO_ANTIGO = os.path.join(DIR_DATA, 'clipping.csv')
 ARQUIVO_ESTADO = os.path.join(DIR_DATA, 'estado_busca.json')
 
-# Links news.google.com antigos resolvidos por execução (o restante fica para a próxima)
-LIMITE_RESOLUCAO_PENDENTES = 150
+# Links news.google.com e google.com/goto já gravados, resolvidos por execução
+# (o restante fica para a próxima)
+LIMITE_RESOLUCAO_PENDENTES = 250
+# Matéria cuja página traz data de publicação anterior a este prazo é conteúdo
+# antigo que voltou à busca, e não notícia nova.
+DIAS_CONTEUDO_ANTIGO = 60
 DOMINIOS_POR_CONSULTA = 8
 
 # Janela móvel: garante que matérias indexadas com atraso sejam capturadas
@@ -172,6 +183,23 @@ def _carregar_base_conhecida():
     return links_conhecidos, titulos_veiculos_conhecidos, df_existente
 
 
+def definir_data_publicacao(data_raw: str, link: str) -> str | None:
+    """
+    Data informada pela busca; sem ela (ou ilegível), a data marcada na página.
+    Devolve None para conteúdo antigo que voltou à busca, e a data da coleta
+    quando nenhuma das duas fontes traz data.
+    """
+    hoje = datetime.now()
+    data_pub = padronizar_data(data_raw) if data_raw else ''
+    if data_pub and not data_pub.endswith('-01-01'):
+        return data_pub
+    data_pagina = data_da_pagina(link)
+    if not data_pagina:
+        return hoje.strftime('%Y-%m-%d')
+    limite = (hoje - timedelta(days=DIAS_CONTEUDO_ANTIGO)).strftime('%Y-%m-%d')
+    return data_pagina if data_pagina >= limite else None
+
+
 def _processar_resultado(
     titulo_raw: str, veiculo_raw: str, link_original: str,
     data_raw: str,
@@ -201,6 +229,8 @@ def _processar_resultado(
     if ' - ' in titulo_completo and veiculo in titulo_completo:
         titulo_completo = titulo_completo.rsplit(' - ', 1)[0]
     titulo = titulo_completo.strip()
+    if veiculo_ausente(veiculo) and not link_pendente_google(link_direto):
+        veiculo = veiculo_pelo_dominio(link_direto)
 
     chave_nova = f'{titulo.strip().lower()}|{veiculo.strip().lower()}'
     if chave_nova in titulos_veiculos_conhecidos:
@@ -213,7 +243,9 @@ def _processar_resultado(
     if not aceita:
         return None
 
-    data_pub = padronizar_data(data_raw)
+    data_pub = definir_data_publicacao(data_raw, link_direto)
+    if data_pub is None:
+        return None
 
     links_conhecidos.add(link_direto)
     links_conhecidos.add(link_original)
@@ -493,29 +525,57 @@ def coletar_portais_locais(
 # ---------------------------------------------------------------------------
 
 def resolver_links_pendentes(df_existente, limite=LIMITE_RESOLUCAO_PENDENTES):
-    """Troca links news.google.com antigos pela URL real, alguns por execução."""
+    """
+    Troca links news.google.com e google.com/goto já gravados pelo endereço da
+    matéria, alguns por execução. Nas linhas da busca automática, também:
+    remove o que, com o endereço real, se revela página do próprio IF Baiano,
+    rede social ou site sem notícia; preenche o veículo pelo domínio; e corrige
+    a data provisória 1º de janeiro pela data marcada na página.
+    A curadoria da DICOM só tem o link corrigido.
+    """
     if df_existente.empty or 'link' not in df_existente.columns:
         return df_existente
     pendentes = df_existente.index[df_existente['link'].astype(str).map(link_pendente_google)]
     if len(pendentes) == 0:
         return df_existente
-    print(f'\n  [Links] {len(pendentes)} link(s) news.google.com na base; resolvendo até {limite}.', flush=True)
+    print(f'\n  [Links] {len(pendentes)} link(s) do Google na base; resolvendo até {limite}.', flush=True)
+    origem = df_existente['origem'].astype(str) if 'origem' in df_existente.columns else pd.Series('', index=df_existente.index)
     links_na_base = set(df_existente['link'].astype(str))
-    resolvidos, duplicados, falhas = 0, [], 0
+    resolvidos, duplicados, descartados, falhas, datas = 0, [], [], 0, 0
     for idx in pendentes[:limite]:
-        url_real = decodificar_google_news_novo(df_existente.at[idx, 'link'])
-        if url_real == df_existente.at[idx, 'link']:
+        atual = str(df_existente.at[idx, 'link'])
+        if 'google.com/goto' in atual:
+            url_real = desembrulhar_goto(atual)
+        else:
+            url_real = decodificar_google_news_novo(atual)
+        time.sleep(0.3)
+        if url_real == atual or link_pendente_google(url_real):
             falhas += 1
-        elif url_real in links_na_base:
+            continue
+        if url_real in links_na_base:
             # A mesma matéria já está na base com o endereço real
             duplicados.append(idx)
-        else:
-            df_existente.at[idx, 'link'] = url_real
-            links_na_base.add(url_real)
-            resolvidos += 1
-        time.sleep(0.5)
-    print(f'  [Links] {resolvidos} resolvido(s), {len(duplicados)} duplicado(s) removido(s), {falhas} sem resposta.', flush=True)
-    return df_existente.drop(index=duplicados)
+            continue
+        automatica = origem.at[idx] != 'curadoria_dicom'
+        if automatica and ('ifbaiano.edu.br' in url_real.lower() or link_descartavel(url_real)):
+            descartados.append(idx)
+            continue
+        df_existente.at[idx, 'link'] = url_real
+        links_na_base.add(url_real)
+        resolvidos += 1
+        if veiculo_ausente(df_existente.at[idx, 'veiculo']):
+            df_existente.at[idx, 'veiculo'] = veiculo_pelo_dominio(url_real)
+        if automatica and str(df_existente.at[idx, 'data']).endswith('-01-01'):
+            data_pagina = data_da_pagina(url_real)
+            if data_pagina:
+                df_existente.at[idx, 'data'] = data_pagina
+                datas += 1
+    print(
+        f'  [Links] {resolvidos} resolvido(s), {len(duplicados)} duplicado(s) e {len(descartados)} '
+        f'fora do escopo removido(s), {datas} data(s) corrigida(s), {falhas} sem resposta.',
+        flush=True,
+    )
+    return df_existente.drop(index=duplicados + descartados)
 
 
 # ---------------------------------------------------------------------------

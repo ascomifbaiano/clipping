@@ -37,6 +37,18 @@ O Motor de Clipping Inteligente monitora diariamente matérias veiculadas na gra
 
 ## Log de Atualizações (Changelog)
 
+### 03/12/2026 - Motor de Busca v4.0: links google.com/goto, datas pela página e contagem sem redes sociais
+- **Links do Google**: desde novembro, o Google devolve `google.com/goto?url=...` no lugar do endereço da matéria, e 831 notícias de 2026 ficaram gravadas assim, sem veículo e sem deduplicação. O motor passa a seguir o redirecionamento até a matéria, nas coletas novas e nos links já gravados (até 250 por execução).
+- **Efeito na base**:
+  - dos 831 links, 376 eram posts de Instagram, Facebook, Threads e TikTok, 94 eram páginas do portal ifbaiano.edu.br e 223 eram matérias repetidas; todos saem, como já previa a regra de redes sociais e de autoclipping;
+  - novembro cai de 504 para 90 notícias de imprensa;
+  - a base cai de 3.393 para cerca de 2.600 notícias.
+- **Data**: sem data na busca, a data passa a ser lida na própria página (metadados de artigo, JSON-LD ou `<time>`). Conteúdo com mais de 60 dias que volta à busca é descartado. Sem data em lugar nenhum, fica a data da coleta, e não mais 1º de janeiro.
+- **Veículo**: quando a fonte não informa, vale o domínio do link, com o nome que o mesmo domínio já tem na base (por exemplo, `falavoce.com.br` vira "Fala Você Notícias").
+- **Ruído**: ficam fora os resultados de eleição com o IF Baiano como local de votação, o histórico editorial de periódicos e os sites de cadastro de escolas e de ranking do ENEM.
+- **Depois da publicação**: quando a linha `[Links]` do log mostrar zero pendentes, disparar uma vez o workflow manual com "Executar saneamento".
+- Plano e diagnóstico: `planejamento_motor_busca_clipping_v4.md`.
+
 ### 02/10/2026 - Motor de Busca v3.0: curadoria preservada, Serper corrigido e "Nós Somos" nos dois sentidos
 - **Curadoria da DICOM**: a ingestão adicionava as notícias dos jornalistas e o saneamento apagava todas na mesma execução. O documento passou a ser lido pelo nome das colunas (o campus não vai mais para o lugar do veículo), a deduplicação usa só a URL e a curadoria não passa pelo validador automático. A base de teste passou de 1.504 para cerca de 2.700 notícias.
 - **Serper**: a camada nunca trazia resultados, porque a chave recusa `num` acima de 10 (erro 400) e o filtro de datas no formato AAAA-MM-DD voltava vazio. Corrigido para `num: 10` e datas em M/D/AAAA, com o erro registrado no log. A camada 4 agrupa os portais com `site:a OR site:b` e roda uma vez por dia: cerca de 16 consultas por rodada.

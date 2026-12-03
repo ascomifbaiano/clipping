@@ -226,14 +226,48 @@ def decodificar_google_news_novo(url: str, timeout: int = 15) -> str:
         corpo = json.loads(resp.text.split('\n\n')[1])[:-2]
         url_real = json.loads(corpo[0][2])[1]
         if isinstance(url_real, str) and url_real.startswith('http'):
-            return url_real
+            # Desde novembro de 2026 o Google devolve google.com/goto?url=...;
+            # só conta como resolvido quando sai do domínio do Google.
+            if 'google.com/goto' in url_real:
+                url_real = desembrulhar_goto(url_real, timeout)
+            if not _endereco_do_google(url_real):
+                return url_real
     except Exception:
         pass
     return url
 
 
+def _endereco_do_google(url: str) -> bool:
+    dominio = urlparse(str(url)).netloc.lower()
+    return dominio.endswith('google.com') or dominio.endswith('google.com.br')
+
+
+def desembrulhar_goto(url: str, timeout: int = 10) -> str:
+    """
+    Troca google.com/goto?url=...&gsessionid=... pelo endereço da matéria.
+    O Google responde com redirecionamento 302; o código cifrado do parâmetro
+    url não traz o endereço legível, por isso é preciso pedir a página.
+    Devolve a URL original quando não consegue.
+    """
+    if 'google.com/goto' not in str(url):
+        return url
+    try:
+        resp = requests.get(url, headers=HEADERS_SCRAPER, allow_redirects=False,
+                            timeout=timeout, verify=False)
+        destino = resp.headers.get('Location', '')
+        if not destino.startswith('http'):
+            achado = re.search(r'https?://[^"\'<>\s]+', resp.text or '')
+            destino = html.unescape(achado.group(0)) if achado else ''
+        if destino.startswith('http') and not _endereco_do_google(destino):
+            return destino
+    except requests.RequestException:
+        pass
+    return url
+
+
 def link_pendente_google(url: str) -> bool:
-    return 'news.google.com' in str(url)
+    u = str(url)
+    return 'news.google.com' in u or 'google.com/goto' in u
 
 
 def _extrair_canonical(html_content: str, url_fallback: str) -> str:
@@ -269,6 +303,9 @@ def resolver_url_direta(url_rss: str, timeout: int = 8) -> str:
     """
     if not url_rss:
         return url_rss
+
+    if 'google.com/goto' in url_rss:
+        return desembrulhar_goto(url_rss, timeout)
 
     # Desembrulha links de redirecionamento do Google (google.com/url?q=...)
     if 'google.com/url?' in url_rss:
@@ -394,6 +431,46 @@ def padronizar_data(data_str, ano_referencia=str(datetime.now().year)):
         pass
 
     return f'{ano_referencia}-01-01'
+
+
+_RE_DATA_PUBLICACAO = [
+    re.compile(r'<meta[^>]+(?:property|name|itemprop)=["\'](?:article:published_time|og:published_time|'
+               r'datePublished|publishdate|pubdate|date|DC\.date\.issued|sailthru\.date|parsely-pub-date)["\']'
+               r'[^>]*content=["\']([^"\']+)', re.I),
+    re.compile(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]*(?:property|name|itemprop)=["\']'
+               r'(?:article:published_time|og:published_time|datePublished|publishdate|pubdate)["\']', re.I),
+    re.compile(r'"datePublished"\s*:\s*"([^"]+)"', re.I),
+    re.compile(r'<time[^>]+datetime=["\']([^"\']+)', re.I),
+]
+
+
+def extrair_data_publicacao(html_pagina: str) -> str:
+    """
+    Data de publicação marcada na própria página (metadados de artigo,
+    JSON-LD ou <time datetime>), em AAAA-MM-DD. Devolve '' se não houver.
+    """
+    if not html_pagina:
+        return ''
+    trecho = html_pagina[:400_000]
+    for padrao in _RE_DATA_PUBLICACAO:
+        for valor in padrao.findall(trecho):
+            achado = re.search(r'(19|20)\d{2}-\d{2}-\d{2}', valor)
+            if achado:
+                return achado.group(0)
+    return ''
+
+
+def data_da_pagina(url: str, timeout: int = 10) -> str:
+    """Baixa a matéria e devolve a data de publicação marcada nela, ou ''."""
+    if not url or _endereco_do_google(url):
+        return ''
+    try:
+        resp = requests.get(url, headers=HEADERS_SCRAPER, timeout=timeout, verify=False)
+    except requests.RequestException:
+        return ''
+    if resp.status_code != 200 or 'html' not in resp.headers.get('Content-Type', ''):
+        return ''
+    return extrair_data_publicacao(resp.text)
 
 
 # ---------------------------------------------------------------------------
@@ -632,7 +709,7 @@ def limpar_html(html_content):
 
 REDES_SOCIAIS = (
     'instagram.com', 'facebook.com', 'fb.com', 'twitter.com', 'x.com',
-    'youtube.com', 'youtu.be', 'tiktok.com', 'linkedin.com', 'threads.net',
+    'youtube.com', 'youtu.be', 'tiktok.com', 'linkedin.com', 'threads.net', 'threads.com',
     'pinterest.com', 'kwai.com', 'whatsapp.com', 't.me',
 )
 _RE_PAGINA_SEM_MATERIA = re.compile(
@@ -640,6 +717,24 @@ _RE_PAGINA_SEM_MATERIA = re.compile(
     r'|[?&](?:s|q|busca)='
     r'|\.pdf$'
 )
+# Sites de cadastro de escolas e de rankings: listam o IF Baiano, mas não são imprensa.
+SITES_SEM_NOTICIA = ('edueduca.com', 'rankingenem.com', 'rankingenem.com.br')
+# Títulos que citam o IF Baiano só como local ou em páginas de serviço.
+_RE_TITULO_SEM_NOTICIA = re.compile(
+    r'resultado das eleicoes|zona eleitoral|votacao para (?:presidente|governador|prefeito|vereador|senador|deputado)'
+    r'|historico editorial|editorial history',
+)
+
+
+def veiculo_pelo_dominio(url: str) -> str:
+    dominio = urlparse(str(url)).netloc.lower()
+    return dominio[4:] if dominio.startswith('www.') else dominio
+
+
+def veiculo_ausente(valor) -> bool:
+    """Veículo vazio, genérico ou com um endereço no lugar do nome."""
+    v = str(valor or '').strip().lower()
+    return v in ('', 'nan', 'mídia externa', 'midia externa') or v.startswith('http')
 
 
 def link_descartavel(url):
@@ -650,7 +745,7 @@ def link_descartavel(url):
     dominio = urlparse(u).netloc
     if dominio.startswith('www.'):
         dominio = dominio[4:]
-    if any(dominio == r or dominio.endswith('.' + r) for r in REDES_SOCIAIS):
+    if any(dominio == r or dominio.endswith('.' + r) for r in REDES_SOCIAIS + SITES_SEM_NOTICIA):
         return True
     caminho = urlparse(u).path
     if caminho in ('', '/'):
@@ -675,6 +770,8 @@ def avaliar_noticia(titulo, veiculo='', link=None, puxar_conteudo=False,
     """
     link_str = str(link).lower() if link else ''
     if 'ifbaiano.edu.br' in link_str or link_descartavel(link_str):
+        return False, None
+    if _RE_TITULO_SEM_NOTICIA.search(remover_acentos(titulo)):
         return False, None
 
     texto = f'{titulo or ""} {trecho or ""}'
@@ -744,6 +841,22 @@ def salvar_e_gerar_stats(df_final, dir_data=DIR_DATA):
         if col not in df_final.columns:
             df_final[col] = ''
     df_final['origem'] = df_final['origem'].fillna('').astype(str).replace({'': 'busca_automatica', 'nan': 'busca_automatica'})
+
+    # Busca comum da Serper não traz o nome do site: veículo vazio ou com o
+    # endereço inteiro passa a ser o domínio do link (links do Google ficam
+    # para depois da resolução).
+    sem_veiculo = df_final['veiculo'].map(veiculo_ausente) & ~df_final['link'].map(link_pendente_google)
+    df_final.loc[sem_veiculo, 'veiculo'] = df_final.loc[sem_veiculo, 'link'].map(veiculo_pelo_dominio)
+    # Veículo gravado como domínio ("falavoce.com.br") recebe o nome que o mesmo
+    # domínio já tem em outras linhas ("Fala Você Notícias"), para não dividir o ranking.
+    dominios = df_final['link'].map(veiculo_pelo_dominio)
+    com_nome = df_final['veiculo'] != dominios
+    nome_do_dominio = (
+        pd.DataFrame({'dominio': dominios[com_nome], 'veiculo': df_final.loc[com_nome, 'veiculo']})
+        .groupby('dominio')['veiculo'].agg(lambda s: s.value_counts().index[0]).to_dict()
+    )
+    so_dominio = ~com_nome & dominios.isin(nome_do_dominio.keys())
+    df_final.loc[so_dominio, 'veiculo'] = dominios[so_dominio].map(nome_do_dominio)
 
     df_final = df_final.drop_duplicates(subset=['link'], keep='first')
     # Título + veículo; na curadoria a pauta é curta ("Prosel") e se repete
