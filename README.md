@@ -31,11 +31,21 @@ O Motor de Clipping Inteligente monitora diariamente matérias veiculadas na gra
 - `scraper_busca_profunda.py`: Motor de recuperação de menções perdidas em janela temporal configurável (`DIAS_ATRAS`, padrão: 45 dias). Disparo manual via GitHub Actions.
 - `scraper_carga_inicial.py`: Motor de varredura histórica v2.0 com brackets anuais desde 2008 via Serper API + Google RSS + Scraping Direto de portais locais. Checkpoints a cada 3 anos.
 - `index.html`: Dashboard analytics para visualização, busca, acessibilidade e geração de relatórios.
+- `tokens-ifbaiano.css` e `base-ifbaiano.css`: Tokens e regras de base do sistema visual das aplicações IF Baiano / DICOM, cópia dos arquivos mestres do sistema.
 - `data/`: Diretório contendo os bancos de dados históricos em CSV e estatísticas em `stats.json`.
 
 ---
 
 ## Log de Atualizações (Changelog)
+
+### 03/12/2026 - Novo visual: sistema da DICOM com a marca oficial e o Padrão Mínimo Gov.br
+- **Cores da marca**: verde #2F9E41 e vermelho #CD191E, conferidos no manual da marca de 2015. O verde oficial fica nos fios e na marca; textos e botões usam um verde escuro do mesmo tom (#1B5A25), com contraste de 7:1 ou mais.
+- **Tipografia**: Rawline (Padrão Gov.br) na interface e Open Sans (manual da marca) nos títulos. Saem Outfit e Merriweather.
+- **Camada Gov.br**: Barra Brasil no topo, atalhos de teclado do eMAG (Alt+1 a Alt+4), trilha Ministério da Educação / IF Baiano / DICOM e rodapé com Fala.BR, Ouvidoria, Acesso à Informação e privacidade.
+- **Tela**: placar do período em uma faixa só, no lugar dos quatro cartões; gráficos e tabelas em painéis de fio fino, sem sombra e sem faixa lateral; rótulos em letra comum; estados de seleção em contorno; janela do relatório mensal refeita.
+- **Acessibilidade**: alto contraste agora troca também a marca para a versão branca; botões de paginação, palavras-chave e botão de limpar busca passam a ter nome para leitor de tela e foco pelo teclado.
+- **Arquivos novos**: `tokens-ifbaiano.css` e `base-ifbaiano.css` (tokens do sistema visual) e `marca-if-baiano-horizontal-branca.png` (rodapé e alto contraste).
+- **Sem mudança na lógica**: busca, filtros, gráficos, exportação, impressão e relatório mensal funcionam como antes. O bloco de impressão escondido no fim da página, que nenhum código preenchia, foi retirado.
 
 ### 03/12/2026 - Motor de Busca v4.0: links google.com/goto, datas pela página e contagem sem redes sociais
 - **Links do Google**: desde novembro, o Google devolve `google.com/goto?url=...` no lugar do endereço da matéria, e 831 notícias de 2026 ficaram gravadas assim, sem veículo e sem deduplicação. O motor passa a seguir o redirecionamento até a matéria, nas coletas novas e nos links já gravados (até 250 por execução).

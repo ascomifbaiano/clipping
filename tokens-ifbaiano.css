@@ -1,0 +1,64 @@
+/* Sistema visual IF Baiano / DICOM, v1.0.0 (03/12/2026)
+ * Fonte das cores: manual-marca-nova-if-baiano-2015.pdf, página 14 (ver brand-spec-ifbaiano.md).
+ * Escala de espaço, tipo, movimento e camadas: scaffold da skill Hallmark (escopo app).
+ * Contraste medido com _Scripts/color_contrast_harmonizer.py; valores na tabela do brand-spec. */
+/* Alto contraste (exigência das aplicações do laboratório): o JavaScript marca o html com data-mode="alto-contraste" */
+:root[data-mode="alto-contraste"] {
+  --color-paper: #0A0A0A; --color-paper-2: #0A0A0A; --color-paper-3: #0A0A0A;
+  --color-ink: #FAFAF5; --color-ink-2: #FAFAF5; --color-muted: #FAFAF5; --color-rule: #FFD700; --color-field: #FFD700;
+  --color-accent: #FFD700; --color-accent-ink: #0A0A0A; --color-focus: #FFD700;
+  --color-error: #FF8A80; --color-success: #FFD700;
+}
+
+/* O bloco de alto contraste vem antes do :root de propósito: o seletor :root[data-mode] já vence pela especificidade, e a paleta clara fica como a principal para quem lê o arquivo. */
+:root {
+  /* Marca oficial: logotipo, fios, ícones, áreas grandes. Não usar como cor de texto (3,3:1 no papel). */
+  --brand-verde: #2F9E41;      /* Pantone 362 C */
+  --brand-vermelho: #CD191E;   /* Pantone 187 C */
+  --brand-preto: #000000;
+
+  /* Superfícies */
+  --color-paper: #FAFAF7;      /* fundo da página */
+  --color-paper-2: #F0F3EE;    /* painéis, barras de ferramentas, cabeçalho de tabela */
+  --color-paper-3: #FCFDFB;    /* campos e áreas de leitura (branco tingido para o verde) */
+
+  /* Texto (todos com 7:1 ou mais sobre paper e paper-2) */
+  --color-ink: #141A15;        /* 16,9:1 */
+  --color-ink-2: #3D4A40;      /* 8,9:1 */
+  --color-muted: #465349;      /* 7,2:1 sobre paper-2 */
+  --color-rule: #D5DBD3;       /* fios e bordas, não é texto */
+  --color-field: #465349;      /* borda de campos de formulário: 3:1 ou mais exigido para componentes */
+  --color-on-ink: #F7FAF7;     /* texto sobre --color-ink (rodapé): 16,8:1 */
+  --color-on-ink-2: #C9D2CB;   /* texto secundário sobre --color-ink: 11,4:1 */
+
+  /* Ação: verde da marca escurecido no mesmo matiz */
+  --color-accent: #1B5A25;     /* links, botão primário, seleção; 7,4:1 sobre paper-2 */
+  --color-accent-ink: #FCFDFB; /* texto sobre o accent: 8,1:1 */
+  --color-focus: #1B5A25;
+
+  /* Estados */
+  --color-error: #9F1317;      /* vermelho da marca escurecido: 7,3:1 sobre paper-2 */
+  --color-success: #1B5A25;
+
+  /* Gráficos: série principal no verde de ação; categorias alternam verde, neutro e vermelho da marca */
+  --chart-1: #1B5A25; --chart-2: #2F9E41; --chart-3: #3D4A40; --chart-4: #CD191E; --chart-5: #8A968C; --chart-6: #B9C4BB;
+  --chart-1-fundo: rgba(27, 90, 37, 0.08);
+
+  /* Tipografia: Open Sans (manual da marca) nos títulos; Rawline (Gov.br) na interface */
+  --font-display: "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Rawline", "Open Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+
+  --radius-card: 4px; --radius-control: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.01em;
+
+  /* Escala da Hallmark (escopo app, razão 1,2) */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.2rem; --text-xl: 1.44rem; --text-2xl: 1.728rem; --text-3xl: 2.074rem;
+  --text-display-s: 1.44rem; --text-display: 1.728rem; --text-section: 1.2rem; --text-title: 1rem; --text-lead: 1rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  --control-h: 40px; --hit-min: 44px;
+}

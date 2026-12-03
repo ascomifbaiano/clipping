@@ -4,1208 +4,331 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Clipping IF Baiano | Monitoramento e Inteligência de Mídia</title>
+<meta name="description" content="Clipping do IF Baiano: notícias da imprensa sobre o Instituto Federal Baiano, coletadas e classificadas pela Diretoria de Comunicação.">
 <link rel="icon" type="image/png" href="favicon.png">
 
-<!-- Google Fonts & Tailwind-like CSS variables -->
-<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,700;0,900;1,400&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Fontes: Rawline (Padrão Gov.br) na interface e Open Sans (manual da marca IF Baiano) nos títulos -->
+<link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
-:root {
---brand-primary: #3E9A2D; /* Verde Forest Escuro IF Baiano */
---brand-secondary: #2E7D22; /* Verde Médio */
---brand-accent: #C80710; /* Vermelho IF Baiano */
---brand-accent-hover: #A6050D;
---brand-light-green: #F4F9F4;
---brand-gradient: linear-gradient(135deg, #3E9A2D 0%, #2E7D22 100%);
---brand-accent-gradient: linear-gradient(135deg, #C80710 0%, #A6050D 100%);
-
---bg-main: #f8fafc;
---bg-card: #ffffff;
---border-color: #e2e8f0;
---text-main: #0f172a;
---text-muted: #64748b;
-
---shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
---shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
---shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.03);
---transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-}
-
-body {
-font-family: 'Outfit', sans-serif;
-background-color: var(--bg-main);
-color: var(--text-main);
-line-height: 1.6;
-padding: calc(38px + 24px) 24px 32px 24px;
-background-image: 
-radial-gradient(at 0% 0%, rgba(45, 106, 79, 0.03) 0px, transparent 50%),
-radial-gradient(at 100% 100%, rgba(217, 4, 41, 0.015) 0px, transparent 50%);
-background-attachment: fixed;
-transition: background-color 0.25s ease, color 0.25s ease;
-}
-
-/* Accessibility Bar */
-.accessibility-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1100;
-  background: #0f172a;
-  color: #ffffff;
-  font-size: 0.75rem;
-  height: 38px;
-  border-bottom: 1.5px solid #3E9A2D;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
-}
-
-.acc-container {
-  max-width: 1440px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 16px;
-  height: 100%;
-}
-
-.acc-label {
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  color: #94a3b8;
-  text-transform: uppercase;
-  font-size: 0.7rem;
-}
-
-.acc-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.font-controls {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.acc-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  background: #ffffff !important;
-  color: #0f172a !important;
-  border: 1.5px solid #e2e8f0 !important;
-  border-radius: 6px;
-  padding: 2px 10px;
-  font-family: 'Outfit', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  cursor: pointer;
-  height: 26px;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
-}
-
-.acc-btn svg {
-  stroke: #0f172a !important;
-}
-
-.acc-btn:hover {
-  background: #f4f9f4 !important;
-  border-color: #3E9A2D !important;
-  color: #2E7D22 !important;
-  box-shadow: 0 2px 4px rgba(62,154,45,0.15);
-}
-
-.acc-btn:hover svg {
-  stroke: #2E7D22 !important;
-}
-
-.acc-btn:active {
-  transform: scale(0.96);
-}
-
-/* HIGH CONTRAST MODE (WCAG 2.1 AAA) */
-body.high-contrast {
-  background-color: #000000 !important;
-  background-image: none !important;
-  color: #ffffff !important;
-}
-
-body.high-contrast .accessibility-bar {
-  background: #000000 !important;
-  border-bottom: 2px solid #ffff00 !important;
-}
-
-body.high-contrast .acc-label {
-  color: #ffff00 !important;
-}
-
-body.high-contrast .acc-btn {
-  background: #000000 !important;
-  color: #ffff00 !important;
-  border-color: #ffff00 !important;
-}
-
-body.high-contrast .acc-btn svg {
-  stroke: #ffff00 !important;
-}
-
-body.high-contrast header,
-body.high-contrast .card,
-body.high-contrast .filter-panel,
-body.high-contrast .table-container,
-body.high-contrast .metric-card,
-body.high-contrast .modal-content,
-body.high-contrast .tabs-nav {
-  background: #000000 !important;
-  color: #ffffff !important;
-  border: 1.5px solid #ffff00 !important;
-  box-shadow: none !important;
-}
-
-body.high-contrast .header-title h1,
-body.high-contrast .card-title,
-body.high-contrast .metric-value,
-body.high-contrast th,
-body.high-contrast strong {
-  color: #ffff00 !important;
-}
-
-body.high-contrast .header-title p,
-body.high-contrast .metric-label,
-body.high-contrast .text-muted,
-body.high-contrast td {
-  color: #ffffff !important;
-}
-
-body.high-contrast .tab-btn {
-  background: #000000 !important;
-  color: #ffffff !important;
-  border: 1.5px solid #ffffff !important;
-}
-
-body.high-contrast .tab-btn.active {
-  background: #ffff00 !important;
-  color: #000000 !important;
-  font-weight: 800 !important;
-  border-color: #ffff00 !important;
-}
-
-body.high-contrast a,
-body.high-contrast .btn-curadoria,
-body.high-contrast .btn-primary,
-body.high-contrast .btn-accent {
-  background: #000000 !important;
-  color: #ffff00 !important;
-  border: 1.5px solid #ffff00 !important;
-}
-
-body.high-contrast select,
-body.high-contrast input {
-  background: #000000 !important;
-  color: #ffffff !important;
-  border: 1.5px solid #ffff00 !important;
-}
-
-body.high-contrast th {
-  background: #111111 !important;
-  border-bottom: 2px solid #ffff00 !important;
-}
-
-body.high-contrast td {
-  border-bottom: 1px solid #333333 !important;
-}
-
-.container {
-max-width: 1440px;
-margin: 0 auto;
-display: flex;
-flex-direction: column;
-gap: 28px;
-}
-
-/* HEADER */
-header {
-display: flex;
-align-items: center;
-justify-content: space-between;
-background: #ffffff;
-padding: 24px 32px;
-border-radius: 16px;
-box-shadow: var(--shadow-md);
-border: 2px solid #3E9A2D;
-position: relative;
-overflow: hidden;
-flex-wrap: wrap;
-gap: 24px;
-}
-
-.header-left {
-display: flex;
-align-items: center;
-gap: 24px;
-z-index: 2;
-}
-
-.logo-if {
-height: 76px;
-object-fit: contain;
-transition: var(--transition-smooth);
-filter: drop-shadow(0 4px 6px rgba(0,0,0,0.05));
-}
-
-.logo-if:hover {
-transform: scale(1.04) rotate(-1deg);
-}
-
-.header-title h1 {
-font-size: 26px;
-font-weight: 800;
-color: #1b4332;
-letter-spacing: -0.75px;
-}
-
-.header-title p {
-color: var(--text-muted);
-font-size: 14.5px;
-font-weight: 400;
-margin-top: 4px;
-}
-
-.header-actions {
-display: flex;
-gap: 12px;
-z-index: 2;
-}
-
-/* BUTTONS */
-.btn {
-display: inline-flex;
-align-items: center;
-gap: 8px;
-background-color: var(--bg-card);
-border: 1px solid var(--border-color);
-padding: 10px 22px;
-border-radius: 12px;
-font-size: 14px;
-font-weight: 600;
-color: var(--text-main);
-cursor: pointer;
-transition: var(--transition-smooth);
-font-family: inherit;
-box-shadow: var(--shadow-sm);
-}
-
-.btn:hover {
-background-color: #f8fafc;
-border-color: #cbd5e1;
-transform: translateY(-2px);
-box-shadow: var(--shadow-md);
-}
-
-.btn:active {
-transform: translateY(0);
-}
-
-.btn-primary {
-background: var(--brand-gradient);
-border: none;
-color: #ffffff;
-}
-
-.btn-primary:hover {
-background: linear-gradient(135deg, #143225 0%, #1e4634 100%);
-border: none;
-box-shadow: 0 4px 12px rgba(45, 106, 79, 0.2);
-}
-
-.btn-accent {
-background: #0284c7;
-border: none;
-color: #ffffff;
-}
-
-.btn-accent:hover {
-background: #0369a1;
-border: none;
-box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
-}
-
-.btn-curadoria {
-background: #0d9488;
-border: none;
-color: #ffffff;
-}
-
-.btn-curadoria:hover {
-background: #0f766e;
-border: none;
-box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
-}
-
-/* NAVIGATION TABS */
-.tabs-nav {
-display: flex;
-background: #f1f5f9;
-padding: 6px;
-border-radius: 14px;
-gap: 4px;
-max-width: fit-content;
-border: 1px solid rgba(226, 232, 240, 0.8);
-box-shadow: var(--shadow-sm);
-}
-
-.tab-btn {
-background: none;
-border: none;
-font-size: 14.5px;
-font-weight: 600;
-color: var(--text-muted);
-cursor: pointer;
-padding: 10px 24px;
-border-radius: 10px;
-transition: var(--transition-smooth);
-font-family: inherit;
-}
-
-.tab-btn:hover:not(.active) {
-color: var(--brand-primary);
-background: rgba(255, 255, 255, 0.5);
-}
-
-.tab-btn.active {
-color: #1b4332;
-background: var(--bg-card);
-box-shadow: var(--shadow-md);
-}
-
-/* FILTER BAR & ACTIONS */
-.filter-panel {
-background: var(--bg-card);
-padding: 24px 32px;
-border-radius: 20px;
-box-shadow: var(--shadow-md);
-border: 1px solid rgba(226, 232, 240, 0.8);
-display: flex;
-flex-direction: column;
-gap: 20px;
-position: relative;
-}
-
-.filter-row {
-display: flex;
-justify-content: space-between;
-align-items: center;
-flex-wrap: wrap;
-gap: 16px;
-}
-
-.year-filters {
-display: flex;
-gap: 10px;
-flex-wrap: wrap;
-}
-
-.btn-year {
-background: #f8fafc;
-border: 1px solid var(--border-color);
-padding: 8px 18px;
-border-radius: 30px;
-font-size: 13.5px;
-cursor: pointer;
-font-weight: 600;
-color: var(--text-muted);
-transition: var(--transition-smooth);
-font-family: inherit;
-}
-
-.btn-year:hover {
-background-color: #e2e8f0;
-color: var(--text-main);
-transform: translateY(-1px);
-}
-
-.btn-year.active {
-background: var(--brand-gradient);
-color: #ffffff;
-border-color: transparent;
-box-shadow: 0 4px 10px rgba(45, 106, 79, 0.15);
-}
-
-.btn-year.especial {
-border-color: #0284c7;
-color: #0284c7;
-}
-
-.btn-year.especial:hover {
-background-color: #f0f9ff;
-}
-
-.btn-year.especial.active {
-background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-color: #ffffff;
-border-color: transparent;
-box-shadow: 0 4px 10px rgba(2, 132, 199, 0.15);
-}
-
-.filter-selects {
-display: grid;
-grid-template-columns: 2fr 1fr 1fr 1fr;
-gap: 16px;
-width: 100%;
-}
-
-@media (max-width: 900px) {
-.filter-selects {
-grid-template-columns: 1fr 1fr;
-}
-}
-
-@media (max-width: 600px) {
-.filter-selects {
-grid-template-columns: 1fr;
-}
-}
-
-.filter-select-group {
-display: flex;
-flex-direction: column;
-gap: 8px;
-}
-
-.filter-select-group label {
-font-size: 11.5px;
-font-weight: 700;
-text-transform: uppercase;
-color: var(--text-muted);
-letter-spacing: 0.75px;
-}
-
-.filter-select-group select {
-padding: 12px 16px;
-border-radius: 12px;
-border: 1px solid var(--border-color);
-font-family: inherit;
-font-size: 14px;
-color: var(--text-main);
-outline: none;
-background-color: #f8fafc;
-cursor: pointer;
-transition: var(--transition-smooth);
-appearance: none;
-background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-background-repeat: no-repeat;
-background-position: right 14px center;
-background-size: 16px;
-padding-right: 40px;
-}
-
-.filter-select-group select:focus {
-border-color: var(--brand-secondary);
-background-color: #ffffff;
-box-shadow: 0 0 0 4px rgba(45, 106, 79, 0.12);
-}
-
-.search-box-container {
-display: flex;
-flex-direction: column;
-gap: 8px;
-}
-
-.search-box-container label {
-font-size: 11.5px;
-font-weight: 700;
-text-transform: uppercase;
-color: var(--text-muted);
-letter-spacing: 0.75px;
-}
-
-.search-input-wrapper {
-position: relative;
-}
-
-.search-input-wrapper input {
-width: 100%;
-padding: 12px 16px;
-padding-right: 44px;
-border-radius: 12px;
-border: 1px solid var(--border-color);
-outline: none;
-font-family: inherit;
-font-size: 14px;
-background-color: #f8fafc;
-transition: var(--transition-smooth);
-}
-
-.search-input-wrapper input:focus {
-border-color: var(--brand-secondary);
-background-color: #ffffff;
-box-shadow: 0 0 0 4px rgba(45, 106, 79, 0.12);
-}
-
-.search-clear-btn {
-position: absolute;
-right: 14px;
-top: 50%;
-transform: translateY(-50%);
-background: none;
-border: none;
-color: var(--text-muted);
-cursor: pointer;
-font-size: 16px;
-display: none;
-transition: var(--transition-smooth);
-}
-
-.search-clear-btn:hover {
-color: var(--brand-accent);
-transform: translateY(-50%) scale(1.1);
-}
-
-/* STATS CARDS */
-.stats-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-gap: 20px;
-}
-
-.stat-card {
-background: var(--bg-card);
-padding: 24px;
-border-radius: 16px;
-box-shadow: var(--shadow-md);
-border: 1px solid var(--border-color);
-border-left: 3px solid transparent;
-border-right: 3px solid transparent;
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-position: relative;
-transition: var(--transition-smooth);
-overflow: hidden;
-}
-
-.stat-card:hover {
-border-left: 3px solid var(--brand-primary);
-border-right: 3px solid var(--brand-primary);
-transform: translateY(-2px);
-box-shadow: 0 6px 16px rgba(62, 154, 45, 0.12);
-}
-
-.stat-card.accent-blue:hover {
-border-left: 3px solid #0284c7;
-border-right: 3px solid #0284c7;
-box-shadow: 0 6px 16px rgba(2, 132, 199, 0.12);
-}
-
-.stat-card.accent-orange:hover {
-border-left: 3px solid #f97316;
-border-right: 3px solid #f97316;
-box-shadow: 0 6px 16px rgba(249, 115, 22, 0.12);
-}
-
-.stat-card.accent-red:hover {
-border-left: 3px solid #C80710;
-border-right: 3px solid #C80710;
-box-shadow: 0 6px 16px rgba(200, 7, 16, 0.12);
-}
-
-
-
-.stat-card:hover {
-transform: translateY(-4px);
-box-shadow: var(--shadow-lg);
-}
-
-
-
-
-
-.stat-card h3 {
-font-size: 11.5px;
-color: var(--text-muted);
-text-transform: uppercase;
-font-weight: 700;
-letter-spacing: 0.75px;
-margin-bottom: 12px;
-}
-
-.stat-card .valor {
-font-size: 30px;
-font-weight: 800;
-color: #0f172a;
-margin-bottom: 6px;
-letter-spacing: -1px;
-}
-
-.stat-card .subtext {
-font-size: 12px;
-color: var(--text-muted);
-font-weight: 500;
-}
-
-/* KEYWORDS TAG CLOUD CARD */
-.keywords-card {
-background: var(--bg-card);
-padding: 26px;
-border-radius: 20px;
-box-shadow: var(--shadow-md);
-border: 1px solid rgba(226, 232, 240, 0.8);
-height: 100%;
-display: flex;
-flex-direction: column;
-gap: 16px;
-}
-
-.keywords-card h3 {
-font-size: 16px;
-font-weight: 750;
-color: #1b4332;
-}
-
-.tags-container {
-display: flex;
-flex-wrap: wrap;
-gap: 8px;
-}
-
-.tag-word {
-background-color: #f1f5f9;
-color: #475569;
-padding: 8px 14px;
-border-radius: 30px;
-font-size: 12.5px;
-font-weight: 600;
-cursor: pointer;
-transition: var(--transition-smooth);
-border: 1px solid var(--border-color);
-}
-
-.tag-word:hover {
-background-color: var(--brand-light-green);
-color: var(--brand-primary);
-border-color: #a7f3d0;
-transform: translateY(-1px) scale(1.03);
-}
-
-.tag-word.active {
-background: var(--brand-gradient);
-color: #ffffff;
-border-color: transparent;
-box-shadow: 0 4px 8px rgba(45, 106, 79, 0.15);
-}
-
-/* DASHBOARD CHARTS GRID */
-.charts-row-full {
-width: 100%;
-}
-
-.charts-grid-3 {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-gap: 24px;
-}
-
-@media (max-width: 600px) {
-.charts-grid-3 {
-grid-template-columns: 1fr;
-}
-}
-
-.chart-box {
-background: var(--bg-card);
-padding: 26px;
-border-radius: 16px;
-box-shadow: var(--shadow-md);
-border: 1px solid var(--border-color);
-border-left: 3px solid transparent;
-border-right: 3px solid transparent;
-display: flex;
-flex-direction: column;
-gap: 20px;
-transition: var(--transition-smooth);
-}
-
-.chart-box:hover {
-border-left: 3px solid var(--brand-primary);
-border-right: 3px solid var(--brand-primary);
-transform: translateY(-2px);
-box-shadow: 0 6px 16px rgba(62, 154, 45, 0.12);
-}
-
-.chart-box:hover {
-box-shadow: var(--shadow-lg);
-}
-
-.chart-box h3 {
-font-size: 16px;
-font-weight: 750;
-color: #1b4332;
-padding-bottom: 10px;
-border-bottom: 1px solid var(--border-color);
-}
-
-.chart-container {
-position: relative;
-height: 300px;
-width: 100%;
-}
-
-/* TABLE VIEW */
-.table-box {
-background: var(--bg-card);
-padding: 26px;
-border-radius: 20px;
-box-shadow: var(--shadow-md);
-border: 1px solid rgba(226, 232, 240, 0.8);
-overflow: hidden;
-display: flex;
-flex-direction: column;
-gap: 16px;
-}
-
-.table-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-flex-wrap: wrap;
-gap: 12px;
-}
-
-.table-header h2 {
-font-size: 18px;
-font-weight: 750;
-color: #1b4332;
-}
-
-.table-wrapper {
-overflow-x: auto;
-border-radius: 12px;
-border: 1px solid var(--border-color);
-}
-
-table {
-width: 100%;
-border-collapse: collapse;
-font-size: 14.5px;
-text-align: left;
-}
-
-th {
-background-color: #f8fafc;
-color: var(--text-muted);
-font-weight: 750;
-padding: 16px 20px;
-border-bottom: 2px solid var(--border-color);
-font-size: 11.5px;
-text-transform: uppercase;
-letter-spacing: 0.75px;
-}
-
-td {
-padding: 16px 20px;
-border-bottom: 1px solid var(--border-color);
-color: var(--text-main);
-vertical-align: middle;
-}
-
-tr:last-child td {
-border-bottom: none;
-}
-
-tr {
-transition: var(--transition-smooth);
-}
-
-tr:hover td {
-background-color: #f8fafc;
-}
-
-/* BADGES FOR TABLE CELLS */
-.badge {
-display: inline-flex;
-align-items: center;
-padding: 5px 10px;
-border-radius: 8px;
-font-size: 11px;
-font-weight: 700;
-text-transform: uppercase;
-letter-spacing: 0.5px;
-}
-
-.badge-eixo-ensino { background: linear-gradient(120deg, #e8f5e9, #c8e6c9); color: #1b5e20; border: 1px solid rgba(27,94,32,0.1); }
-.badge-eixo-pesquisa { background: linear-gradient(120deg, #f3e5f5, #e1bee7); color: #4a148c; border: 1px solid rgba(74,20,140,0.1); }
-.badge-eixo-extensão { background: linear-gradient(120deg, #e3f2fd, #bbdefb); color: #0d47a1; border: 1px solid rgba(13,71,161,0.1); }
-.badge-eixo-rh { background: linear-gradient(120deg, #fff3e0, #ffe0b2); color: #e65100; border: 1px solid rgba(230,81,0,0.1); }
-.badge-eixo-institucional { background: linear-gradient(120deg, #f1f5f9, #e2e8f0); color: #475569; border: 1px solid rgba(71,85,105,0.1); }
-
-.badge-abrangencia-nac { background: #ffebee; color: #c62828; border: 1px solid rgba(198,40,40,0.1); }
-.badge-abrangencia-reg { background: #e0f2f1; color: #00695c; border: 1px solid rgba(0,105,92,0.1); }
-.badge-abrangencia-gov { background: #f1f8e9; color: #33691e; border: 1px solid rgba(51,105,30,0.1); }
-.badge-abrangencia-edu { background: #e0f7fa; color: #006064; border: 1px solid rgba(0,96,100,0.1); }
-.badge-abrangencia-nicho { background: #ede7f6; color: #4527a0; border: 1px solid rgba(69,39,160,0.1); }
-.badge-abrangencia-local { background: #eceff1; color: #37474f; border: 1px solid rgba(55,71,79,0.1); }
-
-.badge-campus {
-background-color: #f1f5f9;
-color: #475569;
-border: 1px solid var(--border-color);
-}
-
-.link-url {
-color: #0284c7;
-text-decoration: none;
-font-weight: 700;
-transition: var(--transition-smooth);
-font-size: 13.5px;
-}
-
-.link-url:hover {
-color: #0369a1;
-text-decoration: underline;
-}
-
-/* PAGINATION */
-.paginacao {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-top: 12px;
-padding-top: 20px;
-border-top: 1px solid var(--border-color);
-flex-wrap: wrap;
-gap: 16px;
-}
-
-.pag-info {
-font-size: 14px;
-color: var(--text-muted);
-font-weight: 600;
-}
-
-.pag-controls {
-display: flex;
-align-items: center;
-gap: 6px;
-flex-wrap: wrap;
-}
-
-.btn-pag {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-height: 38px;
-min-width: 38px;
-padding: 0 12px;
-background-color: var(--bg-card);
-border: 1px solid var(--border-color);
-border-radius: 10px;
-font-size: 13.5px;
-font-weight: 600;
-color: var(--text-main);
-cursor: pointer;
-transition: var(--transition-smooth);
-font-family: inherit;
-}
-
-.btn-pag:hover:not(:disabled) {
-background-color: #f1f5f9;
-border-color: #cbd5e1;
-color: var(--brand-primary);
-}
-
-.btn-pag.active {
-background: var(--brand-gradient);
-border-color: transparent;
-color: #ffffff;
-box-shadow: 0 4px 8px rgba(45, 106, 79, 0.15);
-}
-
-.btn-pag:disabled {
-opacity: 0.4;
-cursor: not-allowed;
-background-color: #f8fafc;
-}
-
-.pag-ellipsis {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-width: 38px;
-height: 38px;
-font-size: 14px;
-color: var(--text-muted);
-font-weight: 600;
-}
-
-/* LOADING COM LOGO VERTICAL DO IF BAIANO - ANIMADO LÍQUIDO */
-.loading-overlay {
-position: fixed;
-top: 0;
-left: 0;
-width: 100%;
-height: 100%;
-background-color: var(--brand-light-green);
-display: flex;
-flex-direction: column;
-justify-content: center;
-align-items: center;
-z-index: 99999;
-opacity: 0;
-visibility: hidden;
-display: none;
-transition: opacity 0.4s ease, visibility 0.4s ease;
-backdrop-filter: blur(8px);
-}
-
-.loader-container {
-text-align: center;
-display: flex;
-flex-direction: column;
-align-items: center;
-gap: 24px;
-}
-
-.loader-logo-wrapper {
-position: relative;
-width: 140px;
-height: 160px;
-display: flex;
-align-items: center;
-justify-content: center;
-margin-bottom: 8px;
-}
-
-.loader-logo-bg {
-position: absolute;
-height: 160px;
-object-fit: contain;
-filter: brightness(0) opacity(0.12); /* Silhueta escura de fundo (apenas contorno/forma) */
-}
-
-.loader-logo-fill {
-position: absolute;
-height: 160px;
-object-fit: contain;
-clip-path: inset(100% 0 0 0);
-animation: fill-liquid 3.5s infinite cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@keyframes fill-liquid {
-0% {
-clip-path: inset(100% 0 0 0);
-}
-80% {
-clip-path: inset(0 0 0 0);
-}
-100% {
-clip-path: inset(0 0 0 0);
-}
-}
-
-.loader-bar {
-width: 200px;
-height: 4px;
-background-color: #cbd5e1;
-border-radius: 10px;
-overflow: hidden;
-border: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.loader-progress {
-width: 40%;
-height: 100%;
-background-color: var(--brand-primary);
-border-radius: 10px;
-animation: slide-progress 1.5s infinite ease-in-out;
-}
-
-@keyframes slide-progress {
-0% { margin-left: -40%; }
-50% { margin-left: 100%; }
-100% { margin-left: -40%; }
-}
-
-.loader-text {
-font-size: 11px;
-font-weight: 700;
-color: var(--brand-secondary);
-letter-spacing: 0.08em;
-text-transform: uppercase;
-animation: pulse-text 1.5s infinite ease-in-out;
-}
-
-@keyframes pulse-text {
-0% { opacity: 0.5; }
-50% { opacity: 1; }
-100% { opacity: 0.5; }
-}
-
-.tab-content {
-display: none;
-animation: fadeIn 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.tab-content.active {
-display: flex;
-flex-direction: column;
-gap: 28px;
-}
-
-@keyframes fadeIn {
-from { opacity: 0; transform: translateY(6px); }
-to { opacity: 1; transform: translateY(0); }
+/* Hallmark · shape: app screen · genre: editorial · theme: custom (sistema IF Baiano / DICOM, DESIGN.md v1.0.0)
+ * paper: #FAFAF7 · accent: #1B5A25 · display: Open Sans · body: Rawline
+ * nav: Barra Brasil, faixa de atalhos e acessibilidade, trilha, cabeçalho com marca e abas · signature: evolução mensal da cobertura sobre o placar do período · states: carregando, vazio, cheio
+ * axes: claro/sans/verde · posture: settled · contrast: pass · brand: IF Baiano (spec 03/12/2026) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V3 · weakest: V, o sistema é travado e repete de propósito entre as aplicações da DICOM; a variedade fica no conteúdo de cada tela */
+/* Hallmark · dismissed F7 · os controles da faixa de filtros, da paginação e da acessibilidade são o mesmo tipo de controle e compartilham a receita de propósito no sistema da DICOM */
+@import url("./tokens-ifbaiano.css");
+@import url("./base-ifbaiano.css");
+
+:root { --barra-reserva: #3D4A40; } /* fundo da marcação de reserva da Barra Brasil; não muda no alto contraste */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Barra Brasil: marcação de reserva enquanto o script oficial não carrega */
+#barra-brasil { min-height: 32px; }
+#menu-barra-brasil { display: flex; flex-wrap: wrap; gap: var(--space-md); list-style: none; margin: 0; padding: var(--space-2xs) var(--gutter); background: var(--barra-reserva); font-size: var(--text-sm); }
+#menu-barra-brasil a { color: var(--color-on-ink); text-decoration: none; font-weight: 600; }
+
+/* Faixa de atalhos (eMAG) e ferramentas de acessibilidade */
+.faixa-acesso { background: var(--color-paper-2); border-bottom: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); }
+.faixa-acesso .container { display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs) var(--space-md); flex-wrap: wrap; min-height: var(--hit-min); padding-block: var(--space-2xs); }
+.atalhos-lista { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); list-style: none; margin: 0; padding: 0; }
+.atalhos-lista a { color: var(--color-ink-2); text-decoration: none; }
+.atalhos-lista a:hover { color: var(--color-ink); text-decoration: underline; }
+kbd { font-family: var(--font-body); font-size: var(--text-xs); border: var(--rule-hair) solid var(--color-field); border-radius: var(--radius-control); padding: 0 var(--space-2xs); color: var(--color-ink-2); background: var(--color-paper-3); }
+.acc-group { display: flex; align-items: center; gap: var(--space-2xs); }
+.acc-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2xs); min-height: 32px; min-width: 32px; padding: 0 var(--space-xs); border: var(--rule-hair) solid var(--color-field); border-radius: var(--radius-control); background: var(--color-paper-3); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.acc-btn:hover { border-color: var(--color-accent); background: var(--color-paper); }
+.acc-btn:active { transform: translateY(1px); }
+.acc-btn svg { stroke: currentColor; }
+
+/* Trilha institucional */
+.trilha { padding-block: var(--space-sm) 0; font-size: var(--text-sm); }
+.trilha ol { display: flex; flex-wrap: wrap; gap: var(--space-2xs); list-style: none; margin: 0; padding: 0; color: var(--color-muted); }
+.trilha li + li::before { content: "/"; margin-right: var(--space-2xs); }
+.trilha a { color: var(--color-ink-2); }
+
+/* Cabeçalho */
+.cabecalho { border-bottom: 2px solid var(--brand-verde); }
+.cabecalho .container { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; padding-block: var(--space-lg); }
+.marca { display: flex; align-items: center; gap: var(--space-lg); min-width: 0; }
+.marca img { height: 64px; width: auto; }
+.logo-branca { display: none; }
+[data-mode="alto-contraste"] .logo-cor { display: none; }
+[data-mode="alto-contraste"] .logo-branca { display: block; }
+.marca-divisor { width: var(--rule-hair); align-self: stretch; background: var(--color-rule); }
+.marca h1 { font-size: var(--text-3xl); line-height: 1.1; color: var(--color-ink); }
+.marca p { color: var(--color-ink-2); margin-top: var(--space-2xs); }
+.cabecalho-acoes { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+
+/* Controles */
+.btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: var(--control-h); padding: 0 var(--space-md); border: var(--rule-hair) solid var(--color-ink-2); border-radius: var(--radius-control); background: var(--color-paper-3); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-paper-2); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn-primary:hover { background: color-mix(in oklab, var(--color-accent) 82%, var(--color-ink)); }
+
+/* Área principal */
+.conteudo { flex: 1; display: flex; flex-direction: column; gap: var(--space-xl); padding-block: var(--space-lg) var(--space-2xl); }
+.conteudo:focus { outline: none; }
+
+.abas { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.tab-btn { white-space: nowrap; min-height: var(--hit-min); padding: var(--space-sm) 0; margin-bottom: -1px; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--color-ink-2); font-size: var(--text-md); font-weight: 600; cursor: pointer; transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.tab-btn:hover { color: var(--color-ink); }
+.tab-btn.active { color: var(--color-accent); border-bottom-color: var(--brand-verde); }
+
+/* Filtros */
+.filter-panel { display: flex; flex-direction: column; gap: var(--space-lg); padding: var(--space-lg); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
+.rotulo-campo, .filter-select-group label, .search-box-container label { display: block; margin-bottom: var(--space-xs); font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); }
+.year-filters { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+.btn-year { min-height: 36px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-field); border-radius: var(--radius-control); background: var(--color-paper-3); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.btn-year:hover { border-color: var(--color-ink); }
+.btn-year.active { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); color: var(--color-accent); font-weight: 700; }
+.btn-year.especial { margin-left: var(--space-xs); }
+.filter-selects { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
+.filter-selects select, .search-input-wrapper input { width: 100%; min-height: var(--control-h); padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-field); border-radius: var(--radius-control); background: var(--color-paper-3); color: var(--color-ink); }
+.search-input-wrapper { position: relative; }
+.search-input-wrapper input { padding-right: var(--space-2xl); }
+.search-clear-btn { display: none; position: absolute; right: var(--space-2xs); top: 50%; transform: translateY(-50%); min-width: 32px; min-height: 32px; background: none; border: 0; border-radius: var(--radius-control); color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1; cursor: pointer; }
+.search-clear-btn:hover { color: var(--color-error); }
+
+/* Placar do período */
+.placar { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: var(--rule-hair); background: var(--color-rule); border-top: 2px solid var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.placar-item { background: var(--color-paper); padding: var(--space-md) var(--space-lg) var(--space-lg); min-width: 0; }
+.placar-item:first-child { padding-left: 0; }
+.placar-rotulo { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink-2); }
+.placar-valor { margin-block: var(--space-xs); font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 700; line-height: 1.1; color: var(--color-ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.placar-principal .placar-valor { font-size: calc(var(--text-3xl) * 1.44); color: var(--color-accent); }
+.placar-valor-texto { font-size: var(--text-xl); }
+.placar-nota { font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Gráficos e painéis */
+.charts-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+.charts-grid-2 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gap-columns); }
+.chart-box, .keywords-card, .table-box { display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; padding: var(--space-lg); background: var(--color-paper-3); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
+.chart-box h2, .keywords-card h2 { font-size: var(--text-lg); color: var(--color-ink); }
+.chart-container { position: relative; width: 100%; height: 300px; }
+.chart-container-largo { height: 260px; }
+.nota { font-size: var(--text-sm); color: var(--color-muted); }
+.tags-container { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+.tag-word { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-control); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.tag-word:hover { border-color: var(--color-ink-2); }
+.tag-word.active { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); color: var(--color-accent); font-weight: 700; }
+
+/* Tabelas */
+.table-header h2 { font-size: var(--text-xl); color: var(--color-ink); }
+.table-wrapper { overflow-x: auto; border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
+table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); text-align: left; }
+th { background: var(--color-paper-2); color: var(--color-ink-2); font-weight: 600; padding: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); white-space: nowrap; }
+td { padding: var(--space-sm) var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); color: var(--color-ink); vertical-align: top; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: var(--color-paper); }
+.col-data { color: var(--color-ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.col-veiculo { max-width: 14rem; font-weight: 600; color: var(--color-ink-2); overflow-wrap: anywhere; }
+.col-assunto { font-size: var(--text-md); color: var(--color-ink); }
+.badge { display: inline-block; padding: var(--space-3xs) var(--space-xs); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-control); background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-xs); font-weight: 600; }
+.badge-abrangencia-nac { background: color-mix(in oklab, var(--color-accent) 10%, var(--color-paper-3)); border-color: color-mix(in oklab, var(--color-accent) 30%, transparent); color: var(--color-accent); }
+.badge-erro { background: color-mix(in oklab, var(--color-error) 8%, var(--color-paper-3)); border-color: color-mix(in oklab, var(--color-error) 30%, transparent); color: var(--color-error); }
+.marca-confundido { margin-right: var(--space-2xs); color: var(--color-error); text-decoration: line-through; }
+.nota-erro { margin-top: var(--space-3xs); font-size: var(--text-xs); color: var(--color-muted); }
+.link-url { color: var(--color-accent); font-weight: 600; }
+.link-erro { color: var(--color-error); }
+.estado-vazio { padding: var(--space-xl) var(--space-md); text-align: center; color: var(--color-muted); }
+
+.paginacao { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule); }
+.pag-info { font-size: var(--text-sm); color: var(--color-ink-2); font-variant-numeric: tabular-nums; }
+.pag-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2xs); }
+.btn-pag { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 36px; padding: 0 var(--space-xs); border: var(--rule-hair) solid var(--color-field); border-radius: var(--radius-control); background: var(--color-paper-3); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.btn-pag:hover:not(:disabled) { border-color: var(--color-ink); }
+.btn-pag.active { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); color: var(--color-accent); font-weight: 700; }
+.btn-pag:disabled { opacity: 0.45; cursor: not-allowed; }
+.pag-ellipsis { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; color: var(--color-muted); }
+
+/* Aviso da aba de identidade */
+.aviso-identidade { padding: var(--space-lg); background: color-mix(in oklab, var(--color-error) 5%, var(--color-paper-3)); border: var(--rule-hair) solid color-mix(in oklab, var(--color-error) 25%, transparent); border-radius: var(--radius-card); }
+.aviso-identidade h2 { font-size: var(--text-lg); color: var(--color-error); margin-bottom: var(--space-xs); }
+.aviso-identidade p { max-width: 72ch; color: var(--color-ink-2); }
+.aviso-identidade p + p { margin-top: var(--space-xs); }
+
+/* Carregamento com a marca vertical */
+.loading-overlay { position: fixed; inset: 0; z-index: var(--z-toast); display: none; flex-direction: column; justify-content: center; align-items: center; background: var(--color-paper); opacity: 0; visibility: hidden; transition: opacity var(--dur-long) var(--ease-out), visibility var(--dur-long) var(--ease-out); }
+.loader-container { display: flex; flex-direction: column; align-items: center; gap: var(--space-lg); text-align: center; }
+.loader-logo-wrapper { position: relative; width: 140px; height: 160px; display: flex; align-items: center; justify-content: center; }
+.loader-logo-bg { position: absolute; height: 160px; object-fit: contain; filter: grayscale(1) opacity(0.15); }
+.loader-logo-fill { position: absolute; height: 160px; object-fit: contain; clip-path: inset(100% 0 0 0); animation: fill-liquid 3.5s infinite var(--ease-in-out); }
+@keyframes fill-liquid { 0% { clip-path: inset(100% 0 0 0); } 80%, 100% { clip-path: inset(0 0 0 0); } }
+.loader-bar { width: 200px; height: 4px; overflow: hidden; background: var(--color-rule); border-radius: var(--radius-pill); }
+.loader-progress { width: 40%; height: 100%; background: var(--brand-verde); border-radius: var(--radius-pill); animation: slide-progress 1.5s infinite var(--ease-in-out); }
+@keyframes slide-progress { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+.loader-text { font-size: var(--text-sm); color: var(--color-ink-2); }
+
+.tab-content { display: none; }
+.tab-content.active { display: flex; flex-direction: column; gap: var(--space-xl); animation: aparecer var(--dur-short) var(--ease-out); }
+@keyframes aparecer { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Janela do relatório mensal */
+.modal-fundo { position: fixed; inset: 0; z-index: var(--z-modal); display: none; align-items: center; justify-content: center; padding: var(--space-md); background: color-mix(in oklab, var(--color-ink) 60%, transparent); }
+.modal-cartao { display: flex; flex-direction: column; gap: var(--space-md); width: min(100%, 30rem); padding: var(--space-lg); background: var(--color-paper-3); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); }
+.modal-topo { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); }
+.modal-topo h2 { font-size: var(--text-xl); color: var(--color-ink); }
+.modal-cartao p { color: var(--color-ink-2); }
+.btn-fechar { min-width: var(--hit-min); min-height: var(--hit-min); background: none; border: 0; border-radius: var(--radius-control); color: var(--color-ink-2); font-size: var(--text-xl); cursor: pointer; }
+.btn-fechar:hover { color: var(--color-ink); }
+.modal-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+.modal-campos select { width: 100%; min-height: var(--control-h); padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-field); border-radius: var(--radius-control); background: var(--color-paper-3); color: var(--color-ink); }
+.modal-nota { padding: var(--space-sm); background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-control); font-size: var(--text-sm); color: var(--color-ink-2); }
+.modal-acoes { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-xs); }
+
+/* Rodapé institucional */
+.rodape { background: var(--color-ink); color: var(--color-on-ink); }
+.rodape a { color: var(--color-on-ink); }
+.rodape-colunas { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); padding-block: var(--space-xl); }
+.rodape h2 { font-size: var(--text-md); color: var(--color-on-ink); margin-bottom: var(--space-xs); }
+.rodape p, .rodape li { font-size: var(--text-sm); color: var(--color-on-ink-2); }
+.rodape ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2xs); }
+.rodape-base { border-top: var(--rule-hair) solid color-mix(in oklab, var(--color-on-ink) 20%, transparent); }
+.rodape-base .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-md); padding-block: var(--space-md); }
+.rodape-base img { height: 48px; width: auto; }
+[data-mode="alto-contraste"] .rodape { background: var(--color-paper); color: var(--color-ink); border-top: var(--rule-hair) solid var(--color-rule); }
+[data-mode="alto-contraste"] .rodape a, [data-mode="alto-contraste"] .rodape h2, [data-mode="alto-contraste"] .rodape p, [data-mode="alto-contraste"] .rodape li { color: var(--color-ink); }
+
+@media (max-width: 60rem) {
+  .placar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .placar-item:first-child { padding-left: var(--space-lg); }
+  .charts-grid-3, .charts-grid-2, .rodape-colunas { grid-template-columns: minmax(0, 1fr); }
+  .filter-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .placar, .filter-selects, .modal-campos { grid-template-columns: minmax(0, 1fr); }
+  .marca { flex-wrap: wrap; gap: var(--space-sm); }
+  .marca-divisor { display: none; }
+  .marca h1 { font-size: var(--text-2xl); }
+  .cabecalho-acoes .btn { flex: 1 1 auto; }
+  .btn-year.especial { margin-left: 0; }
 }
 
-/* PRINT STYLES - Geral (nao relatorio mensal) */
 @media print {
-    body:not(.imprimindo-relatorio-mensal) .accessibility-bar,
-    body:not(.imprimindo-relatorio-mensal) .tabs-nav,
-    body:not(.imprimindo-relatorio-mensal) .filter-panel,
-    body:not(.imprimindo-relatorio-mensal) .paginacao,
-    body:not(.imprimindo-relatorio-mensal) .loading-overlay,
-    body:not(.imprimindo-relatorio-mensal) .header-actions,
-    body:not(.imprimindo-relatorio-mensal) .no-print,
-    body:not(.imprimindo-relatorio-mensal) th:last-child,
-    body:not(.imprimindo-relatorio-mensal) td:last-child {
-        display: none !important;
-    }
-    body:not(.imprimindo-relatorio-mensal) .tab-content {
-        display: block !important;
-    }
-    body:not(.imprimindo-relatorio-mensal) .tab-content:not(.active) {
-        display: block !important;
-    }
-
-    /* Modo Relatorio Mensal: o #relatorio-impressao-dicom cobre tudo com position fixed */
-    body.imprimindo-relatorio-mensal #relatorio-impressao-dicom {
-        display: block !important;
-        position: fixed !important;
-        top: 0 !important;
-        left: 0 !important;
-        width: 100% !important;
-        height: auto !important;
-        min-height: 100vh !important;
-        z-index: 999999 !important;
-        background: #ffffff !important;
-        padding: 20px !important;
-        box-sizing: border-box !important;
-    }
-
-    #relatorio-impressao-dicom {
-        display: none;
-    }
+  #barra-brasil, .faixa-acesso, .trilha, .abas, .filter-panel, .paginacao, .loading-overlay, .cabecalho-acoes, .no-print, .modal-fundo, th:last-child, td:last-child { display: none !important; }
+  .tab-content, .tab-content:not(.active) { display: block !important; }
+  body { background: var(--color-paper-3); }
 }
-
 </style>
 </head>
 <body>
 
-<!-- ============================== BARRA DE ACESSIBILIDADE ============================== -->
-<div class="accessibility-bar" role="region" aria-label="Acessibilidade">
-    <div class="acc-container">
-        <span class="acc-label">Acessibilidade:</span>
-        <div class="acc-group">
-            <button id="btn-contrast" class="acc-btn" onclick="toggleContraste()" aria-label="Alternar modo de alto contraste" title="Alto Contraste">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z"/></svg>
-                <span>Contraste</span>
-            </button>
-            <div class="font-controls">
-                <button id="btn-font-dec" class="acc-btn" onclick="ajustarFonte(-5)" aria-label="Diminuir fonte" title="Diminuir Fonte">A−</button>
-                <button id="btn-font-normal" class="acc-btn" onclick="ajustarFonte(0)" aria-label="Fonte padrão" title="Fonte Padrão">A</button>
-                <button id="btn-font-inc" class="acc-btn" onclick="ajustarFonte(5)" aria-label="Aumentar fonte" title="Aumentar Fonte">A+</button>
-            </div>
-        </div>
-    </div>
+<!-- Barra do Governo Federal (Padrão Mínimo Gov.br) -->
+<div id="barra-brasil">
+<ul id="menu-barra-brasil">
+<li><a href="https://www.gov.br/pt-br">Brasil</a></li>
+<li><a href="https://www.gov.br/acessoainformacao/pt-br">Acesso à informação</a></li>
+</ul>
 </div>
 
-<!-- Global loading indicator -->
-<div id="loading-global" class="loading-overlay">
+<!-- Atalhos de teclado (eMAG) e acessibilidade -->
+<div class="faixa-acesso no-print">
+<div class="container">
+<ul class="atalhos-lista" aria-label="Atalhos de teclado">
+<li><a href="#conteudo" accesskey="1">Ir para o conteúdo <kbd>1</kbd></a></li>
+<li><a href="#abas" accesskey="2">Ir para o menu <kbd>2</kbd></a></li>
+<li><a href="#inputBusca" accesskey="3">Ir para a busca <kbd>3</kbd></a></li>
+<li><a href="#rodape" accesskey="4">Ir para o rodapé <kbd>4</kbd></a></li>
+</ul>
+<div class="acc-group" role="group" aria-label="Acessibilidade">
+<button id="btn-contrast" class="acc-btn" type="button" onclick="toggleContraste()" aria-label="Alternar modo de alto contraste">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z"/></svg>
+<span>Contraste</span>
+</button>
+<button id="btn-font-dec" class="acc-btn" type="button" onclick="ajustarFonte(-5)" aria-label="Diminuir fonte">A−</button>
+<button id="btn-font-normal" class="acc-btn" type="button" onclick="ajustarFonte(0)" aria-label="Fonte padrão">A</button>
+<button id="btn-font-inc" class="acc-btn" type="button" onclick="ajustarFonte(5)" aria-label="Aumentar fonte">A+</button>
+</div>
+</div>
+</div>
+
+<!-- Carregamento -->
+<div id="loading-global" class="loading-overlay" role="status" aria-live="polite">
 <div class="loader-container">
 <div class="loader-logo-wrapper">
-<img src="marca-if-baiano-vertical.png" alt="Logo IF Baiano" class="loader-logo-bg">
-<img src="marca-if-baiano-vertical.png" alt="Logo IF Baiano" class="loader-logo-fill">
+<img src="marca-if-baiano-vertical.png" alt="" class="loader-logo-bg">
+<img src="marca-if-baiano-vertical.png" alt="" class="loader-logo-fill">
 </div>
-<div class="loader-bar">
-<div class="loader-progress"></div>
-</div>
-<div class="loader-text">Processando acervo de mídia...</div>
+<div class="loader-bar"><div class="loader-progress"></div></div>
+<div class="loader-text">Processando acervo de mídia…</div>
 </div>
 </div>
 
+<nav class="container trilha no-print" aria-label="Você está aqui">
+<ol>
+<li><a href="https://www.gov.br/mec/pt-br">Ministério da Educação</a></li>
+<li><a href="https://ifbaiano.edu.br/portal/">IF Baiano</a></li>
+<li>Diretoria de Comunicação</li>
+<li aria-current="page">Clipping</li>
+</ol>
+</nav>
+
+<header class="cabecalho">
 <div class="container">
-<!-- Header -->
-<header>
-<div class="header-left">
-<img src="https://github.com/ascomifbaiano/radar-ifbaiano/blob/main/marca-if-baiano-vertical.png?raw=true" alt="Logo IF Baiano" class="logo-if">
-<div class="header-title">
-<h1 style="font-family: 'Merriweather', serif; font-weight: 900; font-size: 32px; color: #1b4332; letter-spacing: -0.5px;">Clipping IF Baiano</h1>
-<p style="font-size: 15px; font-weight: 600; color: #64748b;">IFBAIANO na Mídia</p>
+<div class="marca">
+<img class="logo-cor" src="marca-if-baiano-horizontal.png" alt="Instituto Federal Baiano" width="179" height="64">
+<img class="logo-branca" src="marca-if-baiano-horizontal-branca.png" alt="Instituto Federal Baiano" width="179" height="64">
+<span class="marca-divisor" aria-hidden="true"></span>
+<div>
+<h1>Clipping IF Baiano</h1>
+<p>O IF Baiano na imprensa, coletado e classificado pela DICOM</p>
 </div>
 </div>
-<div class="header-actions">
-<a href="https://docs.google.com/document/d/1zsI6248qboGF5PVj8FM2O-GcIKCcaMC5whaifuR-EHg/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-curadoria" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
-<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-Planilha de Curadoria
-</a>
-<button class="btn btn-accent" onclick="abrirModalRelatorioMensal()"> Relatório Mensal DICOM</button>
-<button class="btn btn-accent" onclick="exportarCSV()"> Exportar Planilha Filtrada</button>
-<button class="btn btn-primary" onclick="prepararEImprimir()"> Imprimir Relatório</button>
+<div class="cabecalho-acoes">
+<button class="btn btn-primary" type="button" onclick="abrirModalRelatorioMensal()">Relatório mensal</button>
+<button class="btn" type="button" onclick="exportarCSV()">Exportar planilha filtrada</button>
+<button class="btn" type="button" onclick="prepararEImprimir()">Imprimir tabela</button>
+<a href="https://docs.google.com/document/d/1zsI6248qboGF5PVj8FM2O-GcIKCcaMC5whaifuR-EHg/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn">Planilha de curadoria</a>
+</div>
 </div>
 </header>
 
-<!-- Navigation Tabs -->
-<div class="tabs-nav" style="flex-wrap: wrap;">
-<button class="tab-btn active" id="tab-btn-metrics" onclick="abrirAba('aba-metricas')"> Painel Estatístico</button>
-<button class="tab-btn" id="tab-btn-table" onclick="abrirAba('aba-tabela')"> Acervo Geral</button>
-<button class="tab-btn" id="tab-btn-grande-midia" onclick="abrirAba('aba-grande-midia')"> Grande Mídia</button>
-<button class="tab-btn" id="tab-btn-gov" onclick="abrirAba('aba-gov')"> Portais Governamentais</button>
-<button class="tab-btn" id="tab-btn-edu" onclick="abrirAba('aba-edu')"> Outras Inst. de Ensino</button>
-<button class="tab-btn" id="tab-btn-somos" onclick="abrirAba('aba-somos')"> Nós Somos o IF Baiano</button>
-</div>
+<main id="conteudo" class="container conteudo" tabindex="-1">
+<!-- Abas -->
+<nav id="abas" class="abas" aria-label="Seções do clipping">
+<button class="tab-btn active" type="button" id="tab-btn-metrics" onclick="abrirAba('aba-metricas')">Painel estatístico</button>
+<button class="tab-btn" type="button" id="tab-btn-table" onclick="abrirAba('aba-tabela')">Acervo geral</button>
+<button class="tab-btn" type="button" id="tab-btn-grande-midia" onclick="abrirAba('aba-grande-midia')">Grande mídia</button>
+<button class="tab-btn" type="button" id="tab-btn-gov" onclick="abrirAba('aba-gov')">Portais governamentais</button>
+<button class="tab-btn" type="button" id="tab-btn-edu" onclick="abrirAba('aba-edu')">Outras instituições de ensino</button>
+<button class="tab-btn" type="button" id="tab-btn-somos" onclick="abrirAba('aba-somos')">Nós somos o IF Baiano</button>
+</nav>
 
-<!-- Filter Control Panel -->
-<div class="filter-panel">
-<div class="filter-row">
-<div class="filter-select-group" style="flex: 0 0 100%;">
-<label>Selecione o Ano do Acervo</label>
-<div class="year-filters" id="clipping-years-container"></div>
-</div>
+<!-- Filtros -->
+<section class="filter-panel" aria-label="Filtros">
+<div>
+<span class="rotulo-campo" id="rotulo-anos">Ano do acervo</span>
+<div class="year-filters" id="clipping-years-container" role="group" aria-labelledby="rotulo-anos"></div>
 </div>
 
 <div class="filter-selects">
 <div class="search-box-container">
-<label for="inputBusca">Pesquisar Título ou Veículo</label>
+<label for="inputBusca">Pesquisar título ou veículo</label>
 <div class="search-input-wrapper">
-<input type="text" id="inputBusca" placeholder="Ex: concurso, reitor, esporte, Alagoinhas..." onkeyup="aplicarFiltros()">
-<button class="search-clear-btn" id="search-clear-btn" onclick="limparBusca()"></button>
+<input type="search" id="inputBusca" placeholder="Ex.: concurso, reitor, esporte, Alagoinhas" onkeyup="aplicarFiltros()">
+<button class="search-clear-btn" type="button" id="search-clear-btn" onclick="limparBusca()" aria-label="Limpar busca">&times;</button>
 </div>
 </div>
 
 <div class="filter-select-group">
-<label for="selectCampus">Campus / Cidade</label>
+<label for="selectCampus">Campus ou cidade</label>
 <select id="selectCampus" onchange="aplicarFiltros()">
-<option value="">Todos os Campi / Geral</option>
+<option value="">Todos os campi</option>
 </select>
 </div>
 
 <div class="filter-select-group">
-<label for="selectEixo">Eixo Temático</label>
+<label for="selectEixo">Eixo temático</label>
 <select id="selectEixo" onchange="aplicarFiltros()">
-<option value="">Todos os Eixos</option>
+<option value="">Todos os eixos</option>
 <option value="Ensino">Ensino</option>
 <option value="Pesquisa">Pesquisa</option>
 <option value="Extensão">Extensão</option>
@@ -1217,7 +340,7 @@ Planilha de Curadoria
 <div class="filter-select-group">
 <label for="selectAbrangencia">Abrangência</label>
 <select id="selectAbrangencia" onchange="aplicarFiltros()">
-<option value="">Todas as Abrangências</option>
+<option value="">Todas as abrangências</option>
 <option value="Imprensa Local">Imprensa Local</option>
 <option value="Imprensa Regional (Bahia)">Imprensa Regional (Bahia)</option>
 <option value="Imprensa (Nacional)">Imprensa (Nacional)</option>
@@ -1227,81 +350,65 @@ Planilha de Curadoria
 </select>
 </div>
 </div>
-</div>
+</section>
 
-<!-- Metrics View (Dashboard) -->
+<!-- Painel estatístico -->
 <div id="aba-metricas" class="tab-content active">
-<!-- Key KPIs -->
-<div class="stats-grid">
-<div class="stat-card">
-<h3>Total de Menções</h3>
-<div id="kpi-total" class="valor">-</div>
-<div class="subtext">matérias coletadas no período</div>
+<section class="placar" aria-label="Resumo do período">
+<div class="placar-item placar-principal">
+<p class="placar-rotulo">Total de menções</p>
+<p id="kpi-total" class="placar-valor">-</p>
+<p class="placar-nota">matérias coletadas no período</p>
 </div>
-<div class="stat-card accent-blue">
-<h3>Veículos de Imprensa</h3>
-<div id="kpi-veiculos" class="valor">-</div>
-<div class="subtext">portais de notícias únicos</div>
+<div class="placar-item">
+<p class="placar-rotulo">Veículos de imprensa</p>
+<p id="kpi-veiculos" class="placar-valor">-</p>
+<p class="placar-nota">portais de notícias diferentes</p>
 </div>
-<div class="stat-card accent-orange">
-<h3>Campus Mais Citado</h3>
-<div id="kpi-top-campus" class="valor">-</div>
-<div class="subtext">líder em espaço na mídia</div>
+<div class="placar-item">
+<p class="placar-rotulo">Campus mais citado</p>
+<p id="kpi-top-campus" class="placar-valor placar-valor-texto">-</p>
+<p class="placar-nota">maior espaço na mídia</p>
 </div>
-<div class="stat-card accent-red">
-<h3>Eixo Temático Principal</h3>
-<div id="kpi-top-eixo" class="valor">-</div>
-<div class="subtext">pauta institucional mais forte</div>
+<div class="placar-item">
+<p class="placar-rotulo">Eixo temático principal</p>
+<p id="kpi-top-eixo" class="placar-valor placar-valor-texto">-</p>
+<p class="placar-nota">pauta institucional mais presente</p>
 </div>
-</div>
+</section>
 
-<!-- Trend Chart Evolution (Full Width) -->
-<div class="charts-row-full">
-<div class="chart-box">
-<h3> Evolução Mensal da Cobertura de Mídia</h3>
-<div class="chart-container" style="height: 250px;">
-<canvas id="chartEvolucao"></canvas>
+<section class="chart-box">
+<h2>Evolução mensal da cobertura</h2>
+<div class="chart-container chart-container-largo">
+<canvas id="chartEvolucao" aria-label="Gráfico de linha com as menções por mês" role="img"></canvas>
 </div>
-</div>
-</div>
+</section>
 
-<!-- 3-Column Grid for Distribution Charts -->
 <div class="charts-grid-3">
-<div class="chart-box">
-<h3> Eixos Institucionais</h3>
-<div class="chart-container">
-<canvas id="chartEixos"></canvas>
-</div>
-</div>
-<div class="chart-box">
-<h3> Alcance da Notícia (Abrangência)</h3>
-<div class="chart-container">
-<canvas id="chartAbrangencia"></canvas>
-</div>
-</div>
-<div class="chart-box">
-<h3> Menções por Campus / Cidade</h3>
-<div class="chart-container">
-<canvas id="chartCampi"></canvas>
-</div>
-</div>
+<section class="chart-box">
+<h2>Eixos institucionais</h2>
+<div class="chart-container"><canvas id="chartEixos" aria-label="Gráfico das menções por eixo institucional" role="img"></canvas></div>
+</section>
+<section class="chart-box">
+<h2>Alcance da notícia</h2>
+<div class="chart-container"><canvas id="chartAbrangencia" aria-label="Gráfico das menções por abrangência" role="img"></canvas></div>
+</section>
+<section class="chart-box">
+<h2>Menções por campus ou cidade</h2>
+<div class="chart-container"><canvas id="chartCampi" aria-label="Gráfico de barras das menções por campus" role="img"></canvas></div>
+</section>
 </div>
 
-<!-- Bottom Grid: Leaderboards and Tag Cloud -->
-<div class="charts-grid-3" style="grid-template-columns: 2fr 1fr;">
-<div class="chart-box">
-<h3> Top 10 Veículos de Notícia mais Ativos</h3>
-<div class="chart-container">
-<canvas id="chartVeiculos"></canvas>
-</div>
-</div>
-<div class="keywords-card">
-<h3> Palavras-Chave Frequentes nos Títulos</h3>
-<div class="subtext" style="margin-top: -10px; margin-bottom: 5px;">Clique em uma tag para filtrar a pesquisa</div>
-<div id="tags-cloud-container" class="tags-container">
-<!-- Palavras frequentes dinâmicas -->
-</div>
-</div>
+<div class="charts-grid-2">
+<section class="chart-box">
+<h2>Os 10 veículos que mais publicaram</h2>
+<div class="chart-container"><canvas id="chartVeiculos" aria-label="Gráfico de barras dos veículos com mais publicações" role="img"></canvas></div>
+</section>
+<section class="keywords-card">
+<h2>Palavras mais frequentes nos títulos</h2>
+<p class="nota">Escolha uma palavra para filtrar a pesquisa.</p>
+<div id="tags-cloud-container" class="tags-container"></div>
+</section>
 </div>
 </div>
 
@@ -1309,7 +416,7 @@ Planilha de Curadoria
 <div id="aba-tabela" class="tab-content">
 <div class="table-box">
 <div class="table-header">
-<h2 id="table-title">Registros Encontrados (Carregando...)</h2>
+<h2 id="table-title">Registros Encontrados (Carregando…)</h2>
 </div>
 
 <div class="table-wrapper">
@@ -1343,7 +450,7 @@ Planilha de Curadoria
 <div id="aba-grande-midia" class="tab-content">
 <div class="table-box">
 <div class="table-header">
-<h2 id="grande-midia-table-title">Notícias na Grande Mídia (Carregando...)</h2>
+<h2 id="grande-midia-table-title">Notícias na Grande Mídia (Carregando…)</h2>
 </div>
 <div class="table-wrapper">
 <table>
@@ -1372,7 +479,7 @@ Planilha de Curadoria
 <div id="aba-gov" class="tab-content">
 <div class="table-box">
 <div class="table-header">
-<h2 id="gov-table-title">Notícias em Portais Governamentais (Carregando...)</h2>
+<h2 id="gov-table-title">Notícias em Portais Governamentais (Carregando…)</h2>
 </div>
 <div class="table-wrapper">
 <table>
@@ -1401,7 +508,7 @@ Planilha de Curadoria
 <div id="aba-edu" class="tab-content">
 <div class="table-box">
 <div class="table-header">
-<h2 id="edu-table-title">Notícias em Outras Instituições de Ensino (Carregando...)</h2>
+<h2 id="edu-table-title">Notícias em Outras Instituições de Ensino (Carregando…)</h2>
 </div>
 <div class="table-wrapper">
 <table>
@@ -1428,22 +535,15 @@ Planilha de Curadoria
 
 <!-- Nós Somos o IF Baiano (Correções) -->
 <div id="aba-somos" class="tab-content">
-<div class="filter-panel" style="border-left-color: var(--brand-accent); background-color: #fff5f5;">
-<div style="display:flex; align-items:center; gap:16px;">
-<span style="font-size:32px;"></span>
-<div>
-<h3 style="color:var(--brand-accent); font-weight:800; font-size:18px;">Espaço de Identidade e Correção Histórica</h3>
-<p style="color:var(--text-muted); font-size:14px; margin-top:2px;">
-Esta aba reúne todas as notícias capturadas onde jornais e portais de notícias se referiram incorretamente ao <strong>IF Baiano</strong> utilizando o termo <strong>IFBA</strong> ou <strong>Instituto Federal da Bahia</strong>, e também o caso inverso, quando a matéria falava do IFBA e usou o nome <strong>IF Baiano</strong>.
-O primeiro caso conta no clipping do IF Baiano; o segundo aparece só aqui. As menções ocorrem com frequência em cidades onde apenas uma das duas instituições atua.
-</p>
-</div>
-</div>
-</div>
+<section class="aviso-identidade">
+<h2>Espaço de identidade e correção histórica</h2>
+<p>Esta aba reúne as notícias em que jornais e portais chamaram o <strong>IF Baiano</strong> de <strong>IFBA</strong> ou de <strong>Instituto Federal da Bahia</strong>, e também o caso inverso, quando a matéria falava do IFBA e usou o nome <strong>IF Baiano</strong>.</p>
+<p>O primeiro caso conta no clipping do IF Baiano; o segundo aparece só aqui. As trocas são mais frequentes nas cidades onde só uma das duas instituições atua.</p>
+</section>
 
 <div class="table-box">
 <div class="table-header">
-<h2 id="somos-table-title" style="color: var(--brand-accent);">Menções Incorretas Detectadas (0)</h2>
+<h2 id="somos-table-title">Menções Incorretas Detectadas (0)</h2>
 </div>
 
 <div class="table-wrapper">
@@ -1463,25 +563,37 @@ O primeiro caso conta no clipping do IF Baiano; o segundo aparece só aqui. As m
 </div>
 </div>
 </div>
-</div>
 
-<!-- Rodape Institucional DICOM em 3 Eixos -->
-<footer class="no-print" style="margin-top: 40px; padding: 24px 32px; background: #1A3C22; color: #FFFFFF; border-radius: 16px; display: grid; grid-template-columns: 1.5fr 1fr 1fr; align-items: center; gap: 20px; font-size: 13.5px;">
-    <div>
-        <div style="font-weight: 700; font-family: 'Merriweather', serif; font-size: 15px; margin-bottom: 4px; color: #ffffff;">Equipe de Comunicação | DICOM IF Baiano</div>
-        <div style="color: #cbd5e1; font-size: 13px; line-height: 1.4;">
-            Cristina Mascarenhas (Diretora de Comunicação)<br>
-            Bianca Brito (Jornalista) | Rhamayana Barreto (Jornalista)
-        </div>
-    </div>
-    <div style="text-align: center;">
-        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: #94a3b8; margin-bottom: 4px;">Contato de Imprensa</div>
-        <a href="mailto:imprensa@ifbaiano.edu.br" style="color: #4ade80; text-decoration: none; font-weight: 700; font-size: 14.5px;">imprensa@ifbaiano.edu.br</a>
-    </div>
-    <div style="text-align: right;">
-        <img src="marca-if-baiano-horizontal.png" style="height: 48px; object-fit: contain; filter: brightness(0) invert(1);" alt="Marca IF Baiano">
-    </div>
+</main>
+
+<footer id="rodape" class="rodape no-print">
+<div class="container rodape-colunas">
+<div>
+<h2>Equipe de Comunicação da DICOM</h2>
+<p>Cristina Mascarenhas, diretora de Comunicação<br>Bianca Brito, jornalista<br>Rhamayana Barreto, jornalista</p>
+</div>
+<div>
+<h2>Contato de imprensa</h2>
+<p><a href="mailto:imprensa@ifbaiano.edu.br">imprensa@ifbaiano.edu.br</a></p>
+</div>
+<div>
+<h2>Serviços</h2>
+<ul>
+<li><a href="https://falabr.cgu.gov.br/" target="_blank" rel="noopener">Fala.BR, ouvidoria</a></li>
+<li><a href="https://ifbaiano.edu.br/portal/ouvidoria/" target="_blank" rel="noopener">Ouvidoria do IF Baiano</a></li>
+<li><a href="https://ifbaiano.edu.br/portal/acesso-a-informacao/" target="_blank" rel="noopener">Acesso à informação</a></li>
+<li><a href="https://www.gov.br/governodigital/pt-br/privacidade-e-seguranca" target="_blank" rel="noopener">Privacidade e proteção de dados</a></li>
+</ul>
+</div>
+</div>
+<div class="rodape-base">
+<div class="container">
+<img src="marca-if-baiano-horizontal-branca.png" alt="Instituto Federal Baiano" width="134" height="48">
+<p>Diretoria de Comunicação do Instituto Federal Baiano, Ministério da Educação</p>
+</div>
+</div>
 </footer>
+
 
 <script>
 const ts = new Date().getTime();
@@ -1515,19 +627,20 @@ const stopWords = new Set([
 ]);
 
 let startTimeLoading = 0;
+function cssVar(nome) { return getComputedStyle(document.documentElement).getPropertyValue(nome).trim(); }
 async function iniciar() {
 showLoading(true);
 try {
 // Configurações globais de estilo para o Chart.js
 if (window.Chart) {
-Chart.defaults.font.family = "'Outfit', sans-serif";
+Chart.defaults.font.family = cssVar('--font-body');
 Chart.defaults.font.size = 12;
-Chart.defaults.color = "#64748b";
-Chart.defaults.plugins.tooltip.backgroundColor = "rgba(15, 23, 42, 0.9)";
-Chart.defaults.plugins.tooltip.titleFont = { family: "'Outfit', sans-serif", weight: 'bold' };
-Chart.defaults.plugins.tooltip.bodyFont = { family: "'Outfit', sans-serif" };
+Chart.defaults.color = cssVar('--color-ink-2');
+Chart.defaults.plugins.tooltip.backgroundColor = cssVar('--color-ink');
+Chart.defaults.plugins.tooltip.titleFont = { family: cssVar('--font-body'), weight: 'bold' };
+Chart.defaults.plugins.tooltip.bodyFont = { family: cssVar('--font-body') };
 Chart.defaults.plugins.tooltip.padding = 12;
-Chart.defaults.plugins.tooltip.cornerRadius = 8;
+Chart.defaults.plugins.tooltip.cornerRadius = 4;
 }
 const r = await fetch(`data/stats.json?v=${ts}`);
 statsGlobais = await r.json();
@@ -1544,7 +657,7 @@ return parseInt(b) - parseInt(a);
 const container = document.getElementById('clipping-years-container');
 container.innerHTML = ''; 
 anos.forEach(a => {
-let label = a === 'ate_2021' ? 'Até 2021' : (a === 'geral' ? ' Acervo Completo' : a);
+let label = a === 'ate_2021' ? 'Até 2021' : (a === 'geral' ? 'Acervo completo' : a);
 let classe = (a === 'geral') ? 'btn-year especial' : 'btn-year';
 container.innerHTML += `<button class="${classe}" id="btn-${a}" onclick="selecionarAno('${a}')">${label}</button>`;
 });
@@ -1768,13 +881,13 @@ const container = document.getElementById('tags-cloud-container');
 container.innerHTML = '';
 
 if(sortedWords.length === 0) {
-container.innerHTML = '<span style="color:var(--text-muted); font-size:13px">Sem palavras suficientes para gerar tags.</span>';
+container.innerHTML = '<span class="nota">Sem palavras suficientes para gerar a lista.</span>';
 return;
 }
 
 sortedWords.forEach(([word, count]) => {
 const isActive = tagAtiva === word ? 'active' : '';
-container.innerHTML += `<span class="tag-word ${isActive}" onclick="toggleTagFiltro('${word}')">${word} (${count})</span>`;
+container.innerHTML += `<button type="button" class="tag-word ${isActive}" onclick="toggleTagFiltro('${word}')">${word} (${count})</button>`;
 });
 }
 
@@ -1800,7 +913,7 @@ const pagContainer = document.getElementById('pag-controls-container');
 pagContainer.innerHTML = '';
 
 if(dadosFiltrados.length === 0) {
-tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 40px; color: var(--text-muted);">Nenhuma notícia encontrada para os filtros selecionados.</td></tr>`;
+tbody.innerHTML = `<tr><td colspan="7" class="estado-vazio">Nenhuma notícia encontrada para os filtros selecionados.</td></tr>`;
 document.getElementById('info-pag').innerText = `Nenhum registro`;
 document.getElementById('table-title').innerText = `Registros Encontrados (0)`;
 return;
@@ -1837,13 +950,13 @@ const dataFmt = i.data ? i.data.split('-').reverse().join('/') : 'N/A';
 
 return `
 <tr>
-<td style="font-weight: 500; color: #475569;">${dataFmt}</td>
+<td class="col-data">${dataFmt}</td>
 <td><span class="badge badge-campus">${i.campus || 'Geral'}</span></td>
 <td><span class="badge ${classeEixo}">${i.eixo_institucional || 'Outros'}</span></td>
 <td><span class="badge ${classeAbr}">${i.abrangencia || 'Mídia Local'}</span></td>
-<td style="color: #475569; font-weight:600;">${i.veiculo || 'Mídia Externa'}</td>
-<td style="font-weight:500; color: var(--text-main); font-size:14.5px;">${i.assunto}</td>
-<td class="no-print"><a href="${i.link}" target="_blank" class="link-url">Acessar </a></td>
+<td class="col-veiculo">${i.veiculo || 'Mídia Externa'}</td>
+<td class="col-assunto">${i.assunto}</td>
+<td class="no-print"><a href="${i.link}" target="_blank" rel="noopener" class="link-url">Acessar</a></td>
 </tr>
 `;
 }).join('');
@@ -1868,7 +981,7 @@ if (totalPags <= 1) return;
 // Botão Primeira
 const btnFirst = document.createElement('button');
 btnFirst.className = 'btn-pag';
-btnFirst.innerHTML = '«';
+btnFirst.innerHTML = '«'; btnFirst.setAttribute('aria-label', 'Primeira página');
 btnFirst.title = 'Primeira Página';
 btnFirst.disabled = paginaAtual === 1;
 btnFirst.onclick = () => irParaPagina(1);
@@ -1877,7 +990,7 @@ container.appendChild(btnFirst);
 // Botão Anterior
 const btnPrev = document.createElement('button');
 btnPrev.className = 'btn-pag';
-btnPrev.innerHTML = '';
+btnPrev.innerHTML = '‹'; btnPrev.setAttribute('aria-label', 'Página anterior');
 btnPrev.title = 'Página Anterior';
 btnPrev.disabled = paginaAtual === 1;
 btnPrev.onclick = () => irParaPagina(paginaAtual - 1);
@@ -1903,7 +1016,7 @@ container.appendChild(btnPage);
 if (startPage > 2) {
 const el = document.createElement('span');
 el.className = 'pag-ellipsis';
-el.innerHTML = '...';
+el.innerHTML = '…';
 container.appendChild(el);
 }
 }
@@ -1921,7 +1034,7 @@ if (endPage < totalPags) {
 if (endPage < totalPags - 1) {
 const el = document.createElement('span');
 el.className = 'pag-ellipsis';
-el.innerHTML = '...';
+el.innerHTML = '…';
 container.appendChild(el);
 }
 
@@ -1935,7 +1048,7 @@ container.appendChild(btnPage);
 // Botão Próxima
 const btnNext = document.createElement('button');
 btnNext.className = 'btn-pag';
-btnNext.innerHTML = '';
+btnNext.innerHTML = '›'; btnNext.setAttribute('aria-label', 'Próxima página');
 btnNext.title = 'Próxima Página';
 btnNext.disabled = paginaAtual === totalPags;
 btnNext.onclick = () => irParaPagina(paginaAtual + 1);
@@ -1944,7 +1057,7 @@ container.appendChild(btnNext);
 // Botão Última
 const btnLast = document.createElement('button');
 btnLast.className = 'btn-pag';
-btnLast.innerHTML = '»';
+btnLast.innerHTML = '»'; btnLast.setAttribute('aria-label', 'Última página');
 btnLast.title = 'Última Página';
 btnLast.disabled = paginaAtual === totalPags;
 btnLast.onclick = () => irParaPagina(totalPags);
@@ -1992,12 +1105,12 @@ labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', '
 datasets: [{
 label: 'Menções de Mídia',
 data: mesesCounts,
-borderColor: '#2d6a4f',
-backgroundColor: 'rgba(45, 106, 79, 0.08)',
-borderWidth: 3,
+borderColor: cssVar('--chart-1'),
+backgroundColor: cssVar('--chart-1-fundo'),
+borderWidth: 2,
 fill: true,
 tension: 0.3,
-pointBackgroundColor: '#2d6a4f',
+pointBackgroundColor: cssVar('--chart-1'),
 pointRadius: 4
 }]
 }, {
@@ -2011,7 +1124,7 @@ renderChart('chartEixos', 'doughnut', {
 labels: sortedEixos.map(x => x[0]),
 datasets: [{
 data: sortedEixos.map(x => x[1]),
-backgroundColor: ['#2d6a4f', '#8338ec', '#0284c7', '#f97316', '#64748b']
+backgroundColor: ['--chart-1', '--chart-2', '--chart-3', '--chart-4', '--chart-5'].map(cssVar)
 }]
 }, {
 plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
@@ -2024,7 +1137,7 @@ renderChart('chartAbrangencia', 'pie', {
 labels: sortedAbr.map(x => x[0]),
 datasets: [{
 data: sortedAbr.map(x => x[1]),
-backgroundColor: ['#00695c', '#582f0e', '#d90429', '#33691e', '#006064', '#475569']
+backgroundColor: ['--chart-1', '--chart-2', '--chart-3', '--chart-4', '--chart-5', '--chart-6'].map(cssVar)
 }]
 }, {
 plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } } },
@@ -2041,8 +1154,8 @@ labels: sortedCampi.map(x => x[0]),
 datasets: [{
 label: 'Menções',
 data: sortedCampi.map(x => x[1]),
-backgroundColor: '#2d6a4f',
-borderRadius: 4
+backgroundColor: cssVar('--chart-1'),
+borderRadius: 2
 }]
 }, {
 indexAxis: 'y',
@@ -2060,8 +1173,8 @@ labels: sortedVeiculos.map(x => x[0]),
 datasets: [{
 label: 'Publicações',
 data: sortedVeiculos.map(x => x[1]),
-backgroundColor: '#0284c7',
-borderRadius: 4
+backgroundColor: cssVar('--chart-3'),
+borderRadius: 2
 }]
 }, {
 indexAxis: 'y',
@@ -2150,13 +1263,13 @@ const dataFmt = i.data ? i.data.split('-').reverse().join('/') : 'N/A';
 
 return `
 <tr>
-<td style="font-weight: 500;">${dataFmt}</td>
+<td class="col-data">${dataFmt}</td>
 <td><span class="badge badge-campus">${i.campus || 'Geral'}</span></td>
 <td><span class="badge ${classeEixo}">${i.eixo_institucional || 'Outros'}</span></td>
 <td><span class="badge ${classeAbr}">${i.abrangencia || 'Mídia Local'}</span></td>
-<td style="font-weight: 600;">${i.veiculo || 'Mídia Externa'}</td>
-<td>${i.assunto}</td>
-<td class="no-print"><a href="${i.link}" target="_blank" class="link-url">Link</a></td>
+<td class="col-veiculo">${i.veiculo || 'Mídia Externa'}</td>
+<td class="col-assunto">${i.assunto}</td>
+<td class="no-print"><a href="${i.link}" target="_blank" rel="noopener" class="link-url">Link</a></td>
 </tr>
 `;
 }).join('');
@@ -2187,7 +1300,7 @@ const nInversa = confusões.length - nDireta;
 document.getElementById('somos-table-title').innerText = `Menções Incorretas Detectadas (${confusões.length}: ${nDireta} IFBA no lugar de IF Baiano, ${nInversa} IF Baiano no lugar de IFBA)`;
 
 if(confusões.length === 0) {
-tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 40px; color: var(--text-muted);">Nenhuma menção incorreta detectada neste período.</td></tr>`;
+tbody.innerHTML = `<tr><td colspan="6" class="estado-vazio">Nenhuma menção incorreta detectada neste período.</td></tr>`;
 return;
 }
 
@@ -2199,14 +1312,14 @@ const nota = inversa ? 'Não conta no clipping' : 'Conta no clipping';
 
 return `
 <tr>
-<td style="font-weight: 500; color: #475569;">${dataFmt}</td>
-<td><span class="badge badge-campus" style="background-color:#fee2e2; color:#991b1b; border-color:#fecaca;"> ${escaparHTML(i.campus || 'Geral')}</span></td>
-<td style="color: #475569; font-weight:600;">${escaparHTML(i.veiculo || 'Mídia Externa')}</td>
-<td style="font-weight:500; color: var(--text-main); font-size:14.5px;">
-<span style="text-decoration: line-through; color: var(--brand-accent); font-weight:normal; margin-right:6px;">[Confundido]</span> ${escaparHTML(i.assunto)}
+<td class="col-data">${dataFmt}</td>
+<td><span class="badge badge-erro">${escaparHTML(i.campus || 'Geral')}</span></td>
+<td class="col-veiculo">${escaparHTML(i.veiculo || 'Mídia Externa')}</td>
+<td class="col-assunto">
+<span class="marca-confundido">[Confundido]</span> ${escaparHTML(i.assunto)}
 </td>
-<td><span class="badge" style="background-color:#fee2e2; color:#991b1b; border:1px solid #fecaca; font-weight:bold;" title="${nota}"> ${direcao}</span><div style="font-size:12px; color: var(--text-muted); margin-top:4px;">${nota}</div></td>
-<td class="no-print"><a href="${escaparHTML(i.link)}" target="_blank" rel="noopener" class="link-url" style="color:var(--brand-accent);">Acessar </a></td>
+<td><span class="badge badge-erro" title="${nota}">${direcao}</span><div class="nota-erro">${nota}</div></td>
+<td class="no-print"><a href="${escaparHTML(i.link)}" target="_blank" rel="noopener" class="link-url link-erro">Acessar</a></td>
 </tr>
 `;
 }).join('');
@@ -2289,7 +1402,7 @@ const titleEl = document.getElementById(idTitle);
 if(titleEl) titleEl.innerText = `${tituloBase} (${subDados.length})`;
 
 if(subDados.length === 0) {
-tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding: 40px; color: var(--text-muted);">Nenhuma notícia encontrada para esta categoria com os filtros ativos.</td></tr>`;
+tbody.innerHTML = `<tr><td colspan="7" class="estado-vazio">Nenhuma notícia encontrada para esta categoria com os filtros ativos.</td></tr>`;
 const infoPagEl = document.getElementById(idInfoPag);
 if(infoPagEl) infoPagEl.innerText = `Nenhum registro`;
 return;
@@ -2325,13 +1438,13 @@ const dataFmt = i.data ? i.data.split('-').reverse().join('/') : 'N/A';
 
 return `
 <tr>
-<td style="font-weight: 500; color: #475569;">${dataFmt}</td>
+<td class="col-data">${dataFmt}</td>
 <td><span class="badge badge-campus">${i.campus || 'Geral'}</span></td>
 <td><span class="badge ${classeEixo}">${i.eixo_institucional || 'Outros'}</span></td>
 <td><span class="badge ${classeAbr}">${i.abrangencia || 'Mídia Local'}</span></td>
-<td style="color: #475569; font-weight:600;">${i.veiculo || 'Mídia Externa'}</td>
-<td style="font-weight:500; color: var(--text-main); font-size:14.5px;">${i.assunto}</td>
-<td class="no-print"><a href="${i.link}" target="_blank" class="link-url">Acessar </a></td>
+<td class="col-veiculo">${i.veiculo || 'Mídia Externa'}</td>
+<td class="col-assunto">${i.assunto}</td>
+<td class="no-print"><a href="${i.link}" target="_blank" rel="noopener" class="link-url">Acessar</a></td>
 </tr>
 `;
 }).join('');
@@ -2360,11 +1473,11 @@ container.scrollIntoView({ behavior: 'smooth' });
 
 // Botões de navegação
 const btnFirst = document.createElement('button');
-btnFirst.className = 'btn-pag'; btnFirst.innerHTML = '«'; btnFirst.disabled = paginaAtualLocal === 1;
+btnFirst.className = 'btn-pag'; btnFirst.innerHTML = '«'; btnFirst.setAttribute('aria-label', 'Primeira página'); btnFirst.disabled = paginaAtualLocal === 1;
 btnFirst.onclick = () => irPara(1); container.appendChild(btnFirst);
 
 const btnPrev = document.createElement('button');
-btnPrev.className = 'btn-pag'; btnPrev.innerHTML = ''; btnPrev.disabled = paginaAtualLocal === 1;
+btnPrev.className = 'btn-pag'; btnPrev.innerHTML = '‹'; btnPrev.setAttribute('aria-label', 'Página anterior'); btnPrev.disabled = paginaAtualLocal === 1;
 btnPrev.onclick = () => irPara(paginaAtualLocal - 1); container.appendChild(btnPrev);
 
 const maxVisible = 5;
@@ -2376,7 +1489,7 @@ if (start > 1) {
 const btnPage = document.createElement('button'); btnPage.className = 'btn-pag'; btnPage.innerHTML = '1';
 btnPage.onclick = () => irPara(1); container.appendChild(btnPage);
 if (start > 2) {
-const el = document.createElement('span'); el.className = 'pag-ellipsis'; el.innerHTML = '...';
+const el = document.createElement('span'); el.className = 'pag-ellipsis'; el.innerHTML = '…';
 container.appendChild(el);
 }
 }
@@ -2389,7 +1502,7 @@ btnPage.innerHTML = p; btnPage.onclick = () => irPara(p); container.appendChild(
 
 if (end < totalPags) {
 if (end < totalPags - 1) {
-const el = document.createElement('span'); el.className = 'pag-ellipsis'; el.innerHTML = '...';
+const el = document.createElement('span'); el.className = 'pag-ellipsis'; el.innerHTML = '…';
 container.appendChild(el);
 }
 const btnPage = document.createElement('button'); btnPage.className = 'btn-pag'; btnPage.innerHTML = totalPags;
@@ -2397,11 +1510,11 @@ btnPage.onclick = () => irPara(totalPags); container.appendChild(btnPage);
 }
 
 const btnNext = document.createElement('button');
-btnNext.className = 'btn-pag'; btnNext.innerHTML = ''; btnNext.disabled = paginaAtualLocal === totalPags;
+btnNext.className = 'btn-pag'; btnNext.innerHTML = '›'; btnNext.setAttribute('aria-label', 'Próxima página'); btnNext.disabled = paginaAtualLocal === totalPags;
 btnNext.onclick = () => irPara(paginaAtualLocal + 1); container.appendChild(btnNext);
 
 const btnLast = document.createElement('button');
-btnLast.className = 'btn-pag'; btnLast.innerHTML = '»'; btnLast.disabled = paginaAtualLocal === totalPags;
+btnLast.className = 'btn-pag'; btnLast.innerHTML = '»'; btnLast.setAttribute('aria-label', 'Última página'); btnLast.disabled = paginaAtualLocal === totalPags;
 btnLast.onclick = () => irPara(totalPags); container.appendChild(btnLast);
 }
 
@@ -2445,6 +1558,7 @@ function ajustarFonte(delta) {
 }
 function toggleContraste() {
     const isHigh = document.body.classList.toggle('high-contrast');
+    if (isHigh) { document.documentElement.dataset.mode = 'alto-contraste'; } else { delete document.documentElement.dataset.mode; }
     try { localStorage.setItem('clipping-high-contrast', isHigh ? 'true' : 'false'); } catch (e) {}
 }
 
@@ -2452,6 +1566,7 @@ function toggleContraste() {
 try {
     if (localStorage.getItem('clipping-high-contrast') === 'true') {
         document.body.classList.add('high-contrast');
+        document.documentElement.dataset.mode = 'alto-contraste';
     }
     const savedScale = localStorage.getItem('clipping-font-scale');
     if (savedScale) {
@@ -2497,7 +1612,7 @@ var nomesMeses = ["", "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho"
 fecharModalRelatorioMensal();
 
 var loaderText = document.querySelector('.loader-text');
-if (loaderText) loaderText.textContent = "Carregando bases e computando comparativos mensais (MoM & YoY)...";
+if (loaderText) loaderText.textContent = "Carregando bases e computando comparativos mensais (MoM & YoY)…";
 showLoading(true);
 
 await new Promise(function(r) { setTimeout(r, 500); });
@@ -2583,48 +1698,55 @@ var varYoYSinal = varYoY >= 0 ? '+' : '';
 var varVeicMoMSinal = varVeicMoM >= 0 ? '+' : '';
 var varVeicYoYSinal = varVeicYoY >= 0 ? '+' : '';
 
+var T = {
+papel: cssVar('--color-paper-3'), fundo: cssVar('--color-paper-2'), tinta: cssVar('--color-ink'), tinta2: cssVar('--color-ink-2'),
+muted: cssVar('--color-muted'), fio: cssVar('--color-rule'), acento: cssVar('--color-accent'), verde: cssVar('--brand-verde'), vermelho: cssVar('--brand-vermelho'),
+fonteCorpo: cssVar('--font-body'), fonteTitulo: cssVar('--font-display'),
+e3: cssVar('--space-3xs'), e2: cssVar('--space-2xs'), e1: cssVar('--space-xs'), e12: cssVar('--space-sm'), e16: cssVar('--space-md'), e24: cssVar('--space-lg')
+};
 var htmlRelatorio = '<!DOCTYPE html><html lang="pt-BR"><head>'
 + '<meta charset="UTF-8">'
 + '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
 + '<title>' + nomeRelatorio + '</title>'
-+ '<link rel="preconnect" href="https://fonts.googleapis.com">'
-+ '<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">'
++ '<link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">'
++ '<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">'
 + '<style>'
-+ 'body { margin: 0; padding: 20px; background: #ffffff; color: #000000; font-family: "Outfit", sans-serif; font-size: 11px; }'
++ ':root { --font-body: ' + T.fonteCorpo + '; --font-display: ' + T.fonteTitulo + '; }'
++ 'body { margin: 0; padding: ' + T.e24 + '; background: ' + T.papel + '; color: ' + T.tinta + '; font-family: var(--font-body); font-size: 11px; }'
 + '@page { size: A4; margin: 15mm; }'
-+ 'h1 { font-family: "Merriweather", serif; font-size: 18px; color: #1b4332; margin: 0; letter-spacing: 0.5px; }'
-+ '.header { text-align: center; border-bottom: 2px solid #3E9A2D; padding-bottom: 10px; margin-bottom: 16px; }'
-+ '.subtitulo { font-size: 12px; color: #000; margin-top: 4px; font-weight: 700; }'
-+ '.status { font-size: 10px; color: #166534; margin-top: 2px; font-weight: 600; }'
-+ '.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }'
-+ '.kpi-box { border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; background: #fafafa; }'
-+ '.kpi-label { font-size: 9px; text-transform: uppercase; color: #64748b; font-weight: 700; }'
-+ '.kpi-num { font-size: 22px; font-weight: 800; margin: 4px 0; }'
++ 'h1 { font-family: var(--font-display); font-size: 18px; color: ' + T.tinta + '; margin: 0; }'
++ '.header { text-align: center; border-bottom: 2px solid ' + T.verde + '; padding-bottom: ' + T.e12 + '; margin-bottom: ' + T.e16 + '; }'
++ '.subtitulo { font-size: 12px; margin-top: ' + T.e2 + '; font-weight: 700; }'
++ '.status { font-size: 10px; color: ' + T.acento + '; margin-top: ' + T.e3 + '; font-weight: 600; }'
++ '.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: ' + T.e12 + '; margin-bottom: ' + T.e16 + '; }'
++ '.kpi-box { border: 1px solid ' + T.fio + '; padding: ' + T.e12 + '; border-radius: 4px; background: ' + T.fundo + '; }'
++ '.kpi-label { font-size: 10px; color: ' + T.tinta2 + '; font-weight: 600; }'
++ '.kpi-num { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: ' + T.e2 + ' 0; font-variant-numeric: tabular-nums; }'
 + '.kpi-var { font-size: 10px; font-weight: 600; }'
-+ '.kpi-var-sec { font-size: 10px; font-weight: 600; color: #64748b; }'
-+ '.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }'
-+ '.card { border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px; }'
-+ '.card h4 { font-size: 11px; font-weight: 700; color: #1b4332; margin: 0 0 8px 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }'
++ '.kpi-var-sec { font-size: 10px; font-weight: 600; color: ' + T.muted + '; }'
++ '.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: ' + T.e12 + '; margin-bottom: ' + T.e16 + '; }'
++ '.card { border: 1px solid ' + T.fio + '; padding: ' + T.e12 + '; border-radius: 4px; }'
++ '.card h2 { font-family: var(--font-display); font-size: 11px; font-weight: 700; color: ' + T.tinta + '; margin: 0 0 ' + T.e1 + ' 0; border-bottom: 1px solid ' + T.fio + '; padding-bottom: ' + T.e2 + '; }'
 + '.card-content { font-size: 10px; line-height: 1.5; }'
-+ '.expediente { margin-top: 16px; padding-top: 8px; border-top: 1px solid #e2e8f0; font-size: 9.5px; color: #475569; text-align: center; line-height: 1.7; }'
++ '.expediente { margin-top: ' + T.e16 + '; padding-top: ' + T.e1 + '; border-top: 1px solid ' + T.fio + '; font-size: 9.5px; color: ' + T.tinta2 + '; text-align: center; line-height: 1.7; }'
 + '</style></head><body>'
 + '<div class="header">'
-+ '<h1>RELATÓRIO MENSAL DE CLIPPING - IF BAIANO</h1>'
-+ '<div class="subtitulo">Resumo ' + nomeMes + ' de ' + anoSel + '</div>'
++ '<h1>Relatório mensal de clipping do IF Baiano</h1>'
++ '<div class="subtitulo">Resumo de ' + nomeMes + ' de ' + anoSel + '</div>'
 + '<div class="status">' + statusParcialTxt + '</div>'
 + '</div>'
 + '<div class="kpis">'
-+ '<div class="kpi-box"><div class="kpi-label">Publicações Registradas</div><div class="kpi-num" style="color:#1b4332">' + totalPub + '</div><div class="kpi-var">' + varMoMSinal + varMoM + '% vs mês anterior</div><div class="kpi-var-sec">' + varYoYSinal + varYoY + '% vs mesmo mês do ano anterior</div></div>'
-+ '<div class="kpi-box"><div class="kpi-label">Veículos Alcançados</div><div class="kpi-num" style="color:#0284c7">' + veicAtual + '</div><div class="kpi-var">' + varVeicMoMSinal + varVeicMoM + '% vs mês anterior</div><div class="kpi-var-sec">' + varVeicYoYSinal + varVeicYoY + '% vs mesmo mês do ano anterior</div></div>'
-+ '<div class="kpi-box"><div class="kpi-label">Inserções em Rádio e TV</div><div class="kpi-num" style="color:#C80710">' + rtvCount + '</div><div class="kpi-var" style="color:#166534">em destaque na imprensa</div></div>'
++ '<div class="kpi-box"><div class="kpi-label">Publicações registradas</div><div class="kpi-num" style="color:' + T.acento + '">' + totalPub + '</div><div class="kpi-var">' + varMoMSinal + varMoM + '% em relação ao mês anterior</div><div class="kpi-var-sec">' + varYoYSinal + varYoY + '% em relação ao mesmo mês do ano anterior</div></div>'
++ '<div class="kpi-box"><div class="kpi-label">Veículos alcançados</div><div class="kpi-num" style="color:' + T.tinta + '">' + veicAtual + '</div><div class="kpi-var">' + varVeicMoMSinal + varVeicMoM + '% em relação ao mês anterior</div><div class="kpi-var-sec">' + varVeicYoYSinal + varVeicYoY + '% em relação ao mesmo mês do ano anterior</div></div>'
++ '<div class="kpi-box"><div class="kpi-label">Inserções em rádio e TV</div><div class="kpi-num" style="color:' + T.vermelho + '">' + rtvCount + '</div><div class="kpi-var" style="color:' + T.acento + '">em destaque na imprensa</div></div>'
 + '</div>'
 + '<div class="grid2">'
-+ '<div class="card"><h4>Distribuição por Eixos Institucionais</h4><div class="card-content">' + htmlEixos + '</div></div>'
-+ '<div class="card"><h4>Top 5 Veículos Recorrentes</h4><div class="card-content">' + htmlTopVeic + '</div></div>'
++ '<div class="card"><h2>Distribuição por eixos institucionais</h2><div class="card-content">' + htmlEixos + '</div></div>'
++ '<div class="card"><h2>Os 5 veículos mais recorrentes</h2><div class="card-content">' + htmlTopVeic + '</div></div>'
 + '</div>'
 + '<div class="expediente">'
-+ 'Equipe de Comunicação &mdash; Diretoria de Comunicação (DICOM) do IF Baiano<br>'
-+ 'Cristina Mascarenhas (Diretora de Comunicação) | Bianca Brito (Jornalista) | Rhamayana Barreto (Jornalista)<br>'
++ 'Equipe de Comunicação da Diretoria de Comunicação (DICOM) do IF Baiano<br>'
++ 'Cristina Mascarenhas, diretora de Comunicação | Bianca Brito, jornalista | Rhamayana Barreto, jornalista<br>'
 + 'Contato: imprensa@ifbaiano.edu.br'
 + '</div>'
 + '<script>window.onload = function() { window.print(); window.onafterprint = function() { window.close(); }; };<\/script>'
@@ -2645,25 +1767,24 @@ console.error("Erro ao gerar relatório mensal:", err);
 alert("Erro ao processar dados do mês selecionado.");
 } finally {
 showLoading(false);
-if (loaderText) loaderText.textContent = "Processando acervo de mídia...";
+if (loaderText) loaderText.textContent = "Processando acervo de mídia…";
 }
 }
 
 </script>
 
-<!-- Modal de Seleção de Relatório Mensal -->
-<div id="modal-relatorio-mensal" class="loading-overlay" style="display: none; opacity: 1; visibility: visible; background: rgba(15, 23, 42, 0.7); z-index: 99999;">
-<div style="background: #ffffff; padding: 32px; border-radius: 20px; width: 90%; max-width: 480px; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); border: 2px solid #3E9A2D; display: flex; flex-direction: column; gap: 20px; text-align: left; color: #0f172a;">
-<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px;">
-<h3 style="font-family: 'Merriweather', serif; font-size: 20px; color: #1b4332; margin: 0;">Emissão de Relatório Mensal DICOM</h3>
-<button onclick="fecharModalRelatorioMensal()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #64748b;">&times;</button>
+<!-- Janela do relatório mensal -->
+<div id="modal-relatorio-mensal" class="modal-fundo" role="dialog" aria-modal="true" aria-labelledby="modal-rel-titulo">
+<div class="modal-cartao">
+<div class="modal-topo">
+<h2 id="modal-rel-titulo">Relatório mensal da DICOM</h2>
+<button class="btn-fechar" type="button" onclick="fecharModalRelatorioMensal()" aria-label="Fechar">&times;</button>
 </div>
-<p style="font-size: 13.5px; color: #64748b; margin: 0;">Selecione o ano e o mês para gerar o comparativo mensal (MoM) e anual (YoY) com os dados oficiais da imprensa.</p>
-
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+<p>Escolha o ano e o mês. O relatório compara o mês com o anterior e com o mesmo mês do ano anterior.</p>
+<div class="modal-campos">
 <div>
-<label style="font-size: 12px; font-weight: 700; color: #334155; display: block; margin-bottom: 6px;">Selecione o Ano</label>
-<select id="rel-select-ano" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-family: inherit;">
+<label class="rotulo-campo" for="rel-select-ano">Ano</label>
+<select id="rel-select-ano">
 <option value="2026">2026</option>
 <option value="2025">2025</option>
 <option value="2024">2024</option>
@@ -2671,8 +1792,8 @@ if (loaderText) loaderText.textContent = "Processando acervo de mídia...";
 </select>
 </div>
 <div>
-<label style="font-size: 12px; font-weight: 700; color: #334155; display: block; margin-bottom: 6px;">Selecione o Mês</label>
-<select id="rel-select-mes" style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-family: inherit;">
+<label class="rotulo-campo" for="rel-select-mes">Mês</label>
+<select id="rel-select-mes">
 <option value="1">Janeiro</option>
 <option value="2">Fevereiro</option>
 <option value="3">Março</option>
@@ -2688,70 +1809,14 @@ if (loaderText) loaderText.textContent = "Processando acervo de mídia...";
 </select>
 </div>
 </div>
-
-<div id="rel-status-aviso" style="background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; padding: 12px; border-radius: 8px; font-size: 12.5px; line-height: 1.4;">
-Comparativo automático: calcula variação vs. mês anterior e mesmo mês do ano anterior.
+<div id="rel-status-aviso" class="modal-nota">O relatório abre em nova janela, pronto para salvar em PDF.</div>
+<div class="modal-acoes">
+<button class="btn" type="button" onclick="fecharModalRelatorioMensal()">Cancelar</button>
+<button class="btn btn-primary" type="button" onclick="gerarEImprimirRelatorioMensal()">Gerar relatório em PDF</button>
 </div>
-
-<div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 8px;">
-<button onclick="fecharModalRelatorioMensal()" style="background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; padding: 10px 18px; border-radius: 8px; font-weight: 600; cursor: pointer;">Cancelar</button>
-<button onclick="gerarEImprimirRelatorioMensal()" style="background: #3E9A2D; border: none; color: #ffffff; padding: 10px 20px; border-radius: 8px; font-weight: 700; cursor: pointer;">Gerar Relatório (PDF)</button>
-</div>
-</div>
-</div>
-
-<!-- Layout Exclusivo de Impressao do Relatorio Mensal DICOM (Fora do .container) -->
-<div id="relatorio-impressao-dicom" style="display: none; padding: 20px; background: #ffffff; color: #000000; font-family: 'Outfit', sans-serif; font-size: 11px;">
-
-<!-- Titulo Centralizado -->
-<div style="text-align: center; border-bottom: 2px solid #3E9A2D; padding-bottom: 10px; margin-bottom: 16px;">
-<h1 style="font-family: 'Merriweather', serif; font-size: 18px; color: #1b4332; margin: 0; letter-spacing: 0.5px;">RELATORIO MENSAL DE CLIPPING - IF BAIANO</h1>
-<div id="print-rel-subtitulo" style="font-size: 12px; color: #000000; margin-top: 4px; font-weight: 700;">Resumo Mensal</div>
-<div id="print-rel-status-parcial" style="font-size: 10px; color: #166534; margin-top: 2px; font-weight: 600;">-</div>
-</div>
-
-<!-- Bloco de KPIs Comparativos -->
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;">
-<div style="border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; background: #fafafa;">
-<div style="font-size: 9px; text-transform: uppercase; color: #64748b; font-weight: 700;">Publicacoes Registradas</div>
-<div id="print-kpi-pub" style="font-size: 22px; font-weight: 800; color: #1b4332; margin: 4px 0;">-</div>
-<div id="print-var-pub-mom" style="font-size: 10px; font-weight: 600;">- vs mes anterior</div>
-<div id="print-var-pub-yoy" style="font-size: 10px; font-weight: 600; color: #64748b;">- vs mesmo mes do ano anterior</div>
-</div>
-
-<div style="border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; background: #fafafa;">
-<div style="font-size: 9px; text-transform: uppercase; color: #64748b; font-weight: 700;">Veiculos Alcancados</div>
-<div id="print-kpi-veic" style="font-size: 22px; font-weight: 800; color: #0284c7; margin: 4px 0;">-</div>
-<div id="print-var-veic-mom" style="font-size: 10px; font-weight: 600;">- vs mes anterior</div>
-<div id="print-var-veic-yoy" style="font-size: 10px; font-weight: 600; color: #64748b;">- vs mesmo mes do ano anterior</div>
-</div>
-
-<div style="border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; background: #fafafa;">
-<div style="font-size: 9px; text-transform: uppercase; color: #64748b; font-weight: 700;">Insercoes em Radio e TV</div>
-<div id="print-kpi-rtv" style="font-size: 22px; font-weight: 800; color: #C80710; margin: 4px 0;">-</div>
-<div id="print-kpi-rtv-obs" style="font-size: 10px; font-weight: 600; color: #166534;">em destaque na imprensa</div>
-</div>
-</div>
-
-<!-- Distribuicao por Eixos e Top Veiculos -->
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
-<div style="border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px;">
-<h4 style="font-size: 11px; font-weight: 700; color: #1b4332; margin: 0 0 8px 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;">Distribuicao por Eixos Institucionais</h4>
-<div id="print-lista-pautas" style="font-size: 10px; line-height: 1.5;">-</div>
-</div>
-<div style="border: 1px solid #cbd5e1; padding: 12px; border-radius: 6px;">
-<h4 style="font-size: 11px; font-weight: 700; color: #1b4332; margin: 0 0 8px 0; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px;">Top 5 Veiculos Recorrentes</h4>
-<div id="print-lista-veiculos" style="font-size: 10px; line-height: 1.5;">-</div>
-</div>
-</div>
-
-<!-- Expediente Final -->
-<div style="margin-top: 16px; padding-top: 8px; border-top: 1px solid #e2e8f0; font-size: 9.5px; color: #475569; text-align: center; line-height: 1.7;">
-Equipe de Comunicacao — Diretoria de Comunicacao (DICOM) do IF Baiano<br>
-Cristina Mascarenhas (Diretora de Comunicacao) | Bianca Brito (Jornalista) | Rhamayana Barreto (Jornalista)<br>
-Contato: imprensa@ifbaiano.edu.br
 </div>
 </div>
 
 </body>
+
 </html>
