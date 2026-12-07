@@ -1,31 +1,31 @@
 {
   "geral": {
-    "total": 2526,
+    "total": 2527,
     "eixos": {
-      "Gestão e RH": 883,
-      "Ensino": 793,
-      "Institucional": 642,
+      "Gestão e RH": 885,
+      "Ensino": 794,
+      "Institucional": 640,
       "Extensão": 112,
       "Pesquisa": 96
     },
     "abrangencia": {
-      "Imprensa Local": 1726,
-      "Especializados (Nichos)": 253,
+      "Imprensa Local": 1725,
+      "Especializados (Nichos)": 252,
       "Imprensa Regional (Bahia)": 224,
-      "Imprensa (Nacional)": 165,
+      "Imprensa (Nacional)": 169,
       "Governamental": 117,
-      "Outras Instituições de Ensino": 41
+      "Outras Instituições de Ensino": 40
     },
     "top_veiculos": {
-      "Agência Sertão": 317,
+      "Agência Sertão": 316,
       "PCI Concursos": 64,
       "G1": 56,
       "Fala Você Notícias": 51,
       "PEBSP": 46,
       "Pimenta Blog": 44,
       "Ache Concursos": 41,
-      "iBahia": 34,
       "Notícias da Lapa": 34,
+      "iBahia": 34,
       "Se Liga Alagoinhas": 32
     },
     "meses": {
@@ -33,7 +33,7 @@
       "11": 257,
       "10": 248,
       "08": 239,
-      "12": 229,
+      "12": 230,
       "03": 218,
       "09": 216,
       "02": 210,
@@ -44,9 +44,9 @@
       "20": 1
     },
     "campuses": {
-      "Geral / Não Especificado": 900,
+      "Geral / Não Especificado": 903,
       "Reitoria (Salvador)": 368,
-      "Guanambi": 274,
+      "Guanambi": 273,
       "Uruçuca": 111,
       "Alagoinhas": 107,
       "Valença": 90,
@@ -59,7 +59,7 @@
       "Xique-Xique": 50,
       "Governador Mangabeira": 41,
       "Itaberaba": 40,
-      "Santa Inês": 38,
+      "Santa Inês": 37,
       "Itapetinga": 33,
       "Ribeira do Pombal": 16,
       "Ruy Barbosa": 14,
@@ -68,7 +68,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 911
+        "total": 912
       },
       {
         "ano": 2025,
@@ -137,7 +137,7 @@
     ],
     "origem": {
       "curadoria_dicom": 1952,
-      "busca_automatica": 574
+      "busca_automatica": 575
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -671,33 +671,33 @@
     }
   },
   "2026": {
-    "total": 911,
+    "total": 912,
     "eixos": {
-      "Gestão e RH": 372,
-      "Institucional": 254,
-      "Ensino": 198,
+      "Gestão e RH": 374,
+      "Institucional": 252,
+      "Ensino": 199,
       "Extensão": 45,
       "Pesquisa": 42
     },
     "abrangencia": {
-      "Imprensa Local": 627,
-      "Imprensa (Nacional)": 83,
-      "Especializados (Nichos)": 80,
+      "Imprensa Local": 626,
+      "Imprensa (Nacional)": 87,
+      "Especializados (Nichos)": 79,
       "Imprensa Regional (Bahia)": 69,
       "Governamental": 39,
-      "Outras Instituições de Ensino": 13
+      "Outras Instituições de Ensino": 12
     },
     "top_veiculos": {
       "Fala Você Notícias": 49,
-      "Agência Sertão": 40,
+      "Agência Sertão": 39,
       "PEBSP": 33,
       "G1": 24,
       "PCI Concursos": 22,
       "Acorda Cidade": 14,
-      "Achei Sudoeste": 13,
-      "Folha Dirigida": 13,
       "Bahia na Política": 13,
-      "O Tempo": 12
+      "Folha Dirigida": 13,
+      "Achei Sudoeste": 13,
+      "Pimenta Blog": 12
     },
     "meses": {
       "05": 123,
@@ -708,15 +708,15 @@
       "07": 77,
       "09": 61,
       "01": 56,
-      "12": 54,
+      "12": 55,
       "02": 53,
       "04": 52,
       "06": 39
     },
     "campuses": {
       "Reitoria (Salvador)": 218,
-      "Geral / Não Especificado": 179,
-      "Guanambi": 127,
+      "Geral / Não Especificado": 182,
+      "Guanambi": 126,
       "Alagoinhas": 45,
       "Valença": 41,
       "Santo Estêvão": 38,
@@ -729,16 +729,16 @@
       "Bom Jesus da Lapa": 19,
       "Itapetinga": 16,
       "Teixeira de Freitas": 13,
-      "Santa Inês": 10,
       "Remanso": 10,
-      "Ribeira do Pombal": 7,
+      "Santa Inês": 9,
       "Ruy Barbosa": 7,
+      "Ribeira do Pombal": 7,
       "Itaberaba": 7
     },
     "historico": [
       {
         "ano": 2026,
-        "total": 911
+        "total": 912
       },
       {
         "ano": 2025,
@@ -807,7 +807,7 @@
     ],
     "origem": {
       "curadoria_dicom": 629,
-      "busca_automatica": 282
+      "busca_automatica": 283
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
