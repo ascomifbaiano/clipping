@@ -1,39 +1,39 @@
 {
   "geral": {
-    "total": 2520,
+    "total": 2526,
     "eixos": {
-      "Gestão e RH": 879,
-      "Ensino": 792,
-      "Institucional": 641,
+      "Gestão e RH": 883,
+      "Ensino": 793,
+      "Institucional": 642,
       "Extensão": 112,
       "Pesquisa": 96
     },
     "abrangencia": {
-      "Imprensa Local": 1722,
-      "Especializados (Nichos)": 251,
+      "Imprensa Local": 1726,
+      "Especializados (Nichos)": 253,
       "Imprensa Regional (Bahia)": 224,
-      "Imprensa (Nacional)": 167,
-      "Governamental": 116,
-      "Outras Instituições de Ensino": 40
+      "Imprensa (Nacional)": 165,
+      "Governamental": 117,
+      "Outras Instituições de Ensino": 41
     },
     "top_veiculos": {
-      "Agência Sertão": 316,
+      "Agência Sertão": 317,
       "PCI Concursos": 64,
       "G1": 56,
-      "Fala Você Notícias": 50,
+      "Fala Você Notícias": 51,
       "PEBSP": 46,
-      "Pimenta Blog": 43,
+      "Pimenta Blog": 44,
       "Ache Concursos": 41,
       "iBahia": 34,
       "Notícias da Lapa": 34,
       "Se Liga Alagoinhas": 32
     },
     "meses": {
-      "11": 260,
       "05": 260,
+      "11": 257,
       "10": 248,
       "08": 239,
-      "12": 220,
+      "12": 229,
       "03": 218,
       "09": 216,
       "02": 210,
@@ -44,10 +44,10 @@
       "20": 1
     },
     "campuses": {
-      "Geral / Não Especificado": 897,
+      "Geral / Não Especificado": 900,
       "Reitoria (Salvador)": 368,
-      "Guanambi": 272,
-      "Uruçuca": 110,
+      "Guanambi": 274,
+      "Uruçuca": 111,
       "Alagoinhas": 107,
       "Valença": 90,
       "Bom Jesus da Lapa": 89,
@@ -68,7 +68,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 905
+        "total": 911
       },
       {
         "ano": 2025,
@@ -137,7 +137,7 @@
     ],
     "origem": {
       "curadoria_dicom": 1952,
-      "busca_automatica": 568
+      "busca_automatica": 574
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -671,57 +671,57 @@
     }
   },
   "2026": {
-    "total": 905,
+    "total": 911,
     "eixos": {
-      "Gestão e RH": 368,
-      "Institucional": 253,
-      "Ensino": 197,
+      "Gestão e RH": 372,
+      "Institucional": 254,
+      "Ensino": 198,
       "Extensão": 45,
       "Pesquisa": 42
     },
     "abrangencia": {
-      "Imprensa Local": 623,
-      "Imprensa (Nacional)": 85,
-      "Especializados (Nichos)": 78,
+      "Imprensa Local": 627,
+      "Imprensa (Nacional)": 83,
+      "Especializados (Nichos)": 80,
       "Imprensa Regional (Bahia)": 69,
-      "Governamental": 38,
-      "Outras Instituições de Ensino": 12
+      "Governamental": 39,
+      "Outras Instituições de Ensino": 13
     },
     "top_veiculos": {
-      "Fala Você Notícias": 48,
-      "Agência Sertão": 39,
+      "Fala Você Notícias": 49,
+      "Agência Sertão": 40,
       "PEBSP": 33,
       "G1": 24,
       "PCI Concursos": 22,
       "Acorda Cidade": 14,
-      "Folha Dirigida": 13,
       "Achei Sudoeste": 13,
+      "Folha Dirigida": 13,
       "Bahia na Política": 13,
       "O Tempo": 12
     },
     "meses": {
       "05": 123,
       "08": 114,
-      "11": 110,
+      "11": 107,
       "03": 93,
       "10": 82,
       "07": 77,
       "09": 61,
       "01": 56,
+      "12": 54,
       "02": 53,
       "04": 52,
-      "12": 45,
       "06": 39
     },
     "campuses": {
       "Reitoria (Salvador)": 218,
-      "Geral / Não Especificado": 176,
-      "Guanambi": 125,
+      "Geral / Não Especificado": 179,
+      "Guanambi": 127,
       "Alagoinhas": 45,
       "Valença": 41,
       "Santo Estêvão": 38,
+      "Uruçuca": 35,
       "Xique-Xique": 34,
-      "Uruçuca": 34,
       "Senhor do Bonfim": 33,
       "Serrinha": 30,
       "Catu": 23,
@@ -738,7 +738,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 905
+        "total": 911
       },
       {
         "ano": 2025,
@@ -807,7 +807,7 @@
     ],
     "origem": {
       "curadoria_dicom": 629,
-      "busca_automatica": 276
+      "busca_automatica": 282
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
