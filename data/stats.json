@@ -1,26 +1,26 @@
 {
   "geral": {
-    "total": 2550,
+    "total": 2555,
     "eixos": {
-      "Gestão e RH": 891,
+      "Gestão e RH": 894,
       "Ensino": 796,
-      "Institucional": 654,
+      "Institucional": 656,
       "Extensão": 113,
       "Pesquisa": 96
     },
     "abrangencia": {
-      "Imprensa Local": 1742,
-      "Especializados (Nichos)": 255,
+      "Imprensa Local": 1743,
+      "Especializados (Nichos)": 254,
       "Imprensa Regional (Bahia)": 224,
-      "Imprensa (Nacional)": 165,
+      "Imprensa (Nacional)": 171,
       "Governamental": 120,
-      "Outras Instituições de Ensino": 44
+      "Outras Instituições de Ensino": 43
     },
     "top_veiculos": {
-      "Agência Sertão": 317,
-      "PCI Concursos": 66,
+      "Agência Sertão": 321,
+      "PCI Concursos": 65,
       "G1": 56,
-      "Fala Você Notícias": 53,
+      "Fala Você Notícias": 52,
       "PEBSP": 47,
       "Pimenta Blog": 43,
       "Ache Concursos": 41,
@@ -30,8 +30,8 @@
     },
     "meses": {
       "05": 260,
+      "12": 258,
       "11": 257,
-      "12": 253,
       "10": 248,
       "08": 239,
       "03": 218,
@@ -44,22 +44,22 @@
       "20": 1
     },
     "campuses": {
-      "Geral / Não Especificado": 910,
+      "Geral / Não Especificado": 917,
       "Reitoria (Salvador)": 368,
-      "Guanambi": 277,
+      "Guanambi": 275,
       "Uruçuca": 110,
       "Alagoinhas": 107,
-      "Valença": 96,
+      "Valença": 94,
       "Bom Jesus da Lapa": 91,
-      "Catu": 77,
       "Senhor do Bonfim": 77,
+      "Catu": 76,
       "Serrinha": 73,
       "Teixeira de Freitas": 60,
       "Santo Estêvão": 58,
       "Xique-Xique": 50,
+      "Santa Inês": 41,
       "Governador Mangabeira": 41,
       "Itaberaba": 40,
-      "Santa Inês": 38,
       "Itapetinga": 34,
       "Ribeira do Pombal": 16,
       "Ruy Barbosa": 14,
@@ -68,7 +68,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 935
+        "total": 940
       },
       {
         "ano": 2025,
@@ -137,7 +137,7 @@
     ],
     "origem": {
       "curadoria_dicom": 1952,
-      "busca_automatica": 598
+      "busca_automatica": 603
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -671,32 +671,32 @@
     }
   },
   "2026": {
-    "total": 935,
+    "total": 940,
     "eixos": {
-      "Gestão e RH": 380,
-      "Institucional": 266,
+      "Gestão e RH": 383,
+      "Institucional": 268,
       "Ensino": 201,
       "Extensão": 46,
       "Pesquisa": 42
     },
     "abrangencia": {
-      "Imprensa Local": 643,
-      "Imprensa (Nacional)": 83,
-      "Especializados (Nichos)": 82,
+      "Imprensa Local": 644,
+      "Imprensa (Nacional)": 89,
+      "Especializados (Nichos)": 81,
       "Imprensa Regional (Bahia)": 69,
       "Governamental": 42,
-      "Outras Instituições de Ensino": 16
+      "Outras Instituições de Ensino": 15
     },
     "top_veiculos": {
-      "Fala Você Notícias": 51,
-      "Agência Sertão": 40,
+      "Fala Você Notícias": 50,
+      "Agência Sertão": 44,
       "PEBSP": 34,
       "G1": 24,
-      "PCI Concursos": 24,
+      "PCI Concursos": 23,
       "Acorda Cidade": 14,
-      "Bahia na Política": 13,
-      "Achei Sudoeste": 13,
       "Folha Dirigida": 13,
+      "Achei Sudoeste": 13,
+      "Bahia na Política": 13,
       "O Tempo": 12
     },
     "meses": {
@@ -704,8 +704,8 @@
       "08": 114,
       "11": 107,
       "03": 93,
+      "12": 83,
       "10": 82,
-      "12": 78,
       "07": 77,
       "09": 61,
       "01": 56,
@@ -715,21 +715,21 @@
     },
     "campuses": {
       "Reitoria (Salvador)": 218,
-      "Geral / Não Especificado": 189,
-      "Guanambi": 130,
-      "Valença": 47,
+      "Geral / Não Especificado": 196,
+      "Guanambi": 128,
+      "Valença": 45,
       "Alagoinhas": 45,
       "Santo Estêvão": 38,
       "Uruçuca": 34,
-      "Senhor do Bonfim": 34,
       "Xique-Xique": 34,
+      "Senhor do Bonfim": 34,
       "Serrinha": 30,
-      "Catu": 25,
+      "Catu": 24,
       "Bom Jesus da Lapa": 21,
       "Governador Mangabeira": 19,
       "Itapetinga": 17,
+      "Santa Inês": 13,
       "Teixeira de Freitas": 13,
-      "Santa Inês": 10,
       "Remanso": 10,
       "Ribeira do Pombal": 7,
       "Ruy Barbosa": 7,
@@ -738,7 +738,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 935
+        "total": 940
       },
       {
         "ano": 2025,
@@ -807,7 +807,7 @@
     ],
     "origem": {
       "curadoria_dicom": 629,
-      "busca_automatica": 306
+      "busca_automatica": 311
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
