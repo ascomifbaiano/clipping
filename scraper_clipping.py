@@ -1,6 +1,9 @@
 """
 scraper_clipping.py - Motor Diário de Clipping Inteligente
-Instituto Federal de Educação, Ciência e Tecnologia Baiano | v4.0.0 | 2026-12-03
+Instituto Federal de Educação, Ciência e Tecnologia Baiano | v4.1.0 | 2026-12-15
+
+v4.1.0: os links do Google recém-coletados passam pela resolução antes de gravar;
+os que falham aguardam em estado_busca.json e não aparecem no site até resolver.
 
 v4.0.0: links google.com/goto (novo formato do Google desde novembro de 2026)
 trocados pelo endereço da matéria, nas coletas novas e nos já gravados; veículo
@@ -578,6 +581,23 @@ def resolver_links_pendentes(df_existente, limite=LIMITE_RESOLUCAO_PENDENTES):
     return df_existente.drop(index=duplicados + descartados)
 
 
+def separar_links_pendentes(df: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
+    """
+    Retira da base as linhas automáticas cujo link do Google não foi resolvido.
+    Elas não têm veículo conhecido e podem ser rede social ou página própria;
+    voltam à fila na próxima execução, por até DIAS_CONTEUDO_ANTIGO dias.
+    """
+    if df.empty or 'link' not in df.columns:
+        return df, []
+    origem = df['origem'].astype(str) if 'origem' in df.columns else pd.Series('', index=df.index)
+    retidas = df['link'].astype(str).map(link_pendente_google) & origem.ne('curadoria_dicom')
+    limite = (datetime.now() - timedelta(days=DIAS_CONTEUDO_ANTIGO)).strftime('%Y-%m-%d')
+    fila = df[retidas & (df['data'].astype(str) >= limite)].drop_duplicates(subset=['link'])
+    if retidas.any():
+        print(f'  [Links] {int(retidas.sum())} sem resolver, fora do site até a próxima execução.', flush=True)
+    return df[~retidas], fila.fillna('').to_dict('records')
+
+
 # ---------------------------------------------------------------------------
 # Motor Principal
 # ---------------------------------------------------------------------------
@@ -628,10 +648,11 @@ def processar_clipping():
     if clipping_coletado:
         print(f'  Links novos ainda em news.google.com: {pendentes_novos} de {len(clipping_coletado)}', flush=True)
 
-    df_existente = resolver_links_pendentes(df_existente)
-
-    df_novo = pd.DataFrame(clipping_coletado)
+    estado = _ler_estado()
+    df_novo = pd.DataFrame(clipping_coletado + estado.get('links_pendentes', []))
     df_final = pd.concat([df_novo, df_existente], ignore_index=True) if not df_novo.empty else df_existente
+    df_final, estado['links_pendentes'] = separar_links_pendentes(resolver_links_pendentes(df_final))
+    _gravar_estado(estado)
 
     # Remove o CSV antigo monolítico se ainda existir
     if os.path.exists(ARQUIVO_ANTIGO):

@@ -38,6 +38,12 @@ O Motor de Clipping Inteligente monitora diariamente matérias veiculadas na gra
 
 ## Log de Atualizações (Changelog)
 
+### 15/12/2026 - Motor de Busca v4.1: links novos resolvidos antes de publicar
+- **Links do Google**: os antigos terminaram de migrar. Os recém-coletados entravam sem resolver e só eram corrigidos na execução seguinte; enquanto isso, posts de redes sociais e páginas do próprio portal apareciam como notícia, com o endereço do Google no lugar do veículo. Agora passam pela resolução antes de gravar. O que falhar fica na fila `links_pendentes` de `data/estado_busca.json`, fora do site, e é tentado de novo por até 60 dias.
+- **Datas**: dia e mês trocados na planilha de curadoria (mês acima de 12) são corrigidos ao gravar.
+- **Agendamento**: 06h23, 12h23 e 18h23, fora do minuto zero.
+- **Log**: o motor informa por que um link do Google não foi resolvido.
+
 ### 03/12/2026 - Novo visual: sistema da DICOM com a marca oficial e o Padrão Mínimo Gov.br
 - **Cores da marca**: verde #2F9E41 e vermelho #CD191E, conferidos no manual da marca de 2015. O verde oficial fica nos fios e na marca; textos e botões usam um verde escuro do mesmo tom (#1B5A25), com contraste de 7:1 ou mais.
 - **Tipografia**: Rawline (Padrão Gov.br) na interface e Open Sans (manual da marca) nos títulos. Saem Outfit e Merriweather.

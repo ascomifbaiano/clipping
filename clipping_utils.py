@@ -260,8 +260,9 @@ def desembrulhar_goto(url: str, timeout: int = 10) -> str:
             destino = html.unescape(achado.group(0)) if achado else ''
         if destino.startswith('http') and not _endereco_do_google(destino):
             return destino
-    except requests.RequestException:
-        pass
+        print(f'    [goto] sem endereço na resposta (HTTP {resp.status_code})', flush=True)
+    except requests.RequestException as exc:
+        print(f'    [goto] falha de conexão: {type(exc).__name__}', flush=True)
     return url
 
 
@@ -812,6 +813,14 @@ def validar_noticia(titulo: str, veiculo: str = '', link: str = None,
 # Salvamento e Geração de Estatísticas
 # ---------------------------------------------------------------------------
 
+def corrigir_dia_mes_trocados(data_str: str) -> str:
+    """Troca dia e mês quando o mês passa de 12 (2023-20-10 vira 2023-10-20)."""
+    m = re.fullmatch(r'(\d{4})-(\d{2})-(\d{2})', str(data_str))
+    if m and int(m.group(2)) > 12 and 1 <= int(m.group(3)) <= 12:
+        return f'{m.group(1)}-{m.group(3)}-{m.group(2)}'
+    return str(data_str)
+
+
 def _tipo_mencao_da_linha(row):
     atual = str(row.get('tipo_mencao', '') or '').strip()
     if atual and atual != 'nan':
@@ -836,6 +845,7 @@ def salvar_e_gerar_stats(df_final, dir_data=DIR_DATA):
     df_final['assunto'] = df_final['assunto'].astype(str).str.strip()
     df_final['veiculo'] = df_final['veiculo'].astype(str).str.strip()
     df_final['link'] = df_final['link'].astype(str).str.strip()
+    df_final['data'] = df_final['data'].map(corrigir_dia_mes_trocados)
 
     for col in ('campus', 'origem', 'tipo_mencao'):
         if col not in df_final.columns:
