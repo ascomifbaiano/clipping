@@ -1,17 +1,17 @@
 {
   "geral": {
-    "total": 2532,
+    "total": 2533,
     "eixos": {
       "Gestão e RH": 886,
       "Ensino": 796,
-      "Institucional": 640,
+      "Institucional": 641,
       "Extensão": 113,
       "Pesquisa": 97
     },
     "abrangencia": {
       "Imprensa Local": 1726,
       "Especializados (Nichos)": 254,
-      "Imprensa Regional (Bahia)": 225,
+      "Imprensa Regional (Bahia)": 226,
       "Imprensa (Nacional)": 162,
       "Governamental": 121,
       "Outras Instituições de Ensino": 44
@@ -33,7 +33,7 @@
       "11": 257,
       "10": 249,
       "08": 239,
-      "12": 235,
+      "12": 236,
       "03": 218,
       "09": 216,
       "02": 210,
@@ -56,7 +56,7 @@
       "Teixeira de Freitas": 60,
       "Santo Estêvão": 58,
       "Xique-Xique": 50,
-      "Santa Inês": 41,
+      "Santa Inês": 42,
       "Governador Mangabeira": 41,
       "Itaberaba": 40,
       "Itapetinga": 34,
@@ -67,7 +67,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 917
+        "total": 918
       },
       {
         "ano": 2025,
@@ -136,7 +136,7 @@
     ],
     "origem": {
       "curadoria_dicom": 1961,
-      "busca_automatica": 571
+      "busca_automatica": 572
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -669,10 +669,10 @@
     }
   },
   "2026": {
-    "total": 917,
+    "total": 918,
     "eixos": {
       "Gestão e RH": 375,
-      "Institucional": 252,
+      "Institucional": 253,
       "Ensino": 201,
       "Extensão": 46,
       "Pesquisa": 43
@@ -681,7 +681,7 @@
       "Imprensa Local": 627,
       "Especializados (Nichos)": 81,
       "Imprensa (Nacional)": 80,
-      "Imprensa Regional (Bahia)": 70,
+      "Imprensa Regional (Bahia)": 71,
       "Governamental": 43,
       "Outras Instituições de Ensino": 16
     },
@@ -692,8 +692,8 @@
       "G1": 24,
       "PCI Concursos": 23,
       "Acorda Cidade": 14,
-      "Folha Dirigida": 13,
       "Achei Sudoeste": 13,
+      "Folha Dirigida": 13,
       "Bahia na Política": 13,
       "O Tempo": 12
     },
@@ -705,7 +705,7 @@
       "10": 82,
       "07": 77,
       "09": 61,
-      "12": 60,
+      "12": 61,
       "01": 56,
       "02": 53,
       "04": 52,
@@ -726,7 +726,7 @@
       "Bom Jesus da Lapa": 20,
       "Governador Mangabeira": 19,
       "Itapetinga": 17,
-      "Santa Inês": 13,
+      "Santa Inês": 14,
       "Teixeira de Freitas": 13,
       "Remanso": 10,
       "Ribeira do Pombal": 7,
@@ -736,7 +736,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 917
+        "total": 918
       },
       {
         "ano": 2025,
@@ -805,7 +805,7 @@
     ],
     "origem": {
       "curadoria_dicom": 638,
-      "busca_automatica": 279
+      "busca_automatica": 280
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
