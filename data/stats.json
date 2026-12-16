@@ -1,27 +1,27 @@
 {
   "geral": {
-    "total": 2555,
+    "total": 2532,
     "eixos": {
-      "Gestão e RH": 894,
+      "Gestão e RH": 886,
       "Ensino": 796,
-      "Institucional": 656,
+      "Institucional": 640,
       "Extensão": 113,
-      "Pesquisa": 96
+      "Pesquisa": 97
     },
     "abrangencia": {
-      "Imprensa Local": 1743,
+      "Imprensa Local": 1726,
       "Especializados (Nichos)": 254,
-      "Imprensa Regional (Bahia)": 224,
-      "Imprensa (Nacional)": 171,
-      "Governamental": 120,
-      "Outras Instituições de Ensino": 43
+      "Imprensa Regional (Bahia)": 225,
+      "Imprensa (Nacional)": 162,
+      "Governamental": 121,
+      "Outras Instituições de Ensino": 44
     },
     "top_veiculos": {
       "Agência Sertão": 321,
       "PCI Concursos": 65,
       "G1": 56,
       "Fala Você Notícias": 52,
-      "PEBSP": 47,
+      "PEBSP": 48,
       "Pimenta Blog": 43,
       "Ache Concursos": 41,
       "Notícias da Lapa": 35,
@@ -30,29 +30,28 @@
     },
     "meses": {
       "05": 260,
-      "12": 258,
       "11": 257,
-      "10": 248,
+      "10": 249,
       "08": 239,
+      "12": 235,
       "03": 218,
       "09": 216,
       "02": 210,
       "01": 192,
       "07": 161,
       "06": 152,
-      "04": 143,
-      "20": 1
+      "04": 143
     },
     "campuses": {
-      "Geral / Não Especificado": 917,
-      "Reitoria (Salvador)": 368,
+      "Geral / Não Especificado": 895,
+      "Reitoria (Salvador)": 371,
       "Guanambi": 275,
-      "Uruçuca": 110,
+      "Uruçuca": 111,
       "Alagoinhas": 107,
-      "Valença": 94,
-      "Bom Jesus da Lapa": 91,
-      "Senhor do Bonfim": 77,
-      "Catu": 76,
+      "Valença": 92,
+      "Bom Jesus da Lapa": 90,
+      "Senhor do Bonfim": 76,
+      "Catu": 75,
       "Serrinha": 73,
       "Teixeira de Freitas": 60,
       "Santo Estêvão": 58,
@@ -68,7 +67,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 940
+        "total": 917
       },
       {
         "ano": 2025,
@@ -136,8 +135,8 @@
       }
     ],
     "origem": {
-      "curadoria_dicom": 1952,
-      "busca_automatica": 603
+      "curadoria_dicom": 1961,
+      "busca_automatica": 571
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -294,7 +293,7 @@
       "Concurso": 5
     },
     "meses": {
-      "10": 53,
+      "10": 54,
       "12": 37,
       "11": 33,
       "09": 28,
@@ -305,8 +304,7 @@
       "01": 17,
       "04": 15,
       "07": 11,
-      "08": 9,
-      "20": 1
+      "08": 9
     },
     "campuses": {
       "Geral / Não Especificado": 139,
@@ -671,26 +669,26 @@
     }
   },
   "2026": {
-    "total": 940,
+    "total": 917,
     "eixos": {
-      "Gestão e RH": 383,
-      "Institucional": 268,
+      "Gestão e RH": 375,
+      "Institucional": 252,
       "Ensino": 201,
       "Extensão": 46,
-      "Pesquisa": 42
+      "Pesquisa": 43
     },
     "abrangencia": {
-      "Imprensa Local": 644,
-      "Imprensa (Nacional)": 89,
+      "Imprensa Local": 627,
       "Especializados (Nichos)": 81,
-      "Imprensa Regional (Bahia)": 69,
-      "Governamental": 42,
-      "Outras Instituições de Ensino": 15
+      "Imprensa (Nacional)": 80,
+      "Imprensa Regional (Bahia)": 70,
+      "Governamental": 43,
+      "Outras Instituições de Ensino": 16
     },
     "top_veiculos": {
       "Fala Você Notícias": 50,
       "Agência Sertão": 44,
-      "PEBSP": 34,
+      "PEBSP": 35,
       "G1": 24,
       "PCI Concursos": 23,
       "Acorda Cidade": 14,
@@ -704,28 +702,28 @@
       "08": 114,
       "11": 107,
       "03": 93,
-      "12": 83,
       "10": 82,
       "07": 77,
       "09": 61,
+      "12": 60,
       "01": 56,
       "02": 53,
       "04": 52,
       "06": 39
     },
     "campuses": {
-      "Reitoria (Salvador)": 218,
-      "Geral / Não Especificado": 196,
+      "Reitoria (Salvador)": 221,
+      "Geral / Não Especificado": 174,
       "Guanambi": 128,
-      "Valença": 45,
       "Alagoinhas": 45,
+      "Valença": 43,
       "Santo Estêvão": 38,
-      "Uruçuca": 34,
+      "Uruçuca": 35,
       "Xique-Xique": 34,
-      "Senhor do Bonfim": 34,
+      "Senhor do Bonfim": 33,
       "Serrinha": 30,
-      "Catu": 24,
-      "Bom Jesus da Lapa": 21,
+      "Catu": 23,
+      "Bom Jesus da Lapa": 20,
       "Governador Mangabeira": 19,
       "Itapetinga": 17,
       "Santa Inês": 13,
@@ -738,7 +736,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 940
+        "total": 917
       },
       {
         "ano": 2025,
@@ -806,8 +804,8 @@
       }
     ],
     "origem": {
-      "curadoria_dicom": 629,
-      "busca_automatica": 311
+      "curadoria_dicom": 638,
+      "busca_automatica": 279
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
