@@ -1,15 +1,15 @@
 {
   "geral": {
-    "total": 2551,
+    "total": 2552,
     "eixos": {
-      "Gestão e RH": 893,
+      "Gestão e RH": 894,
       "Ensino": 801,
       "Institucional": 646,
       "Extensão": 113,
       "Pesquisa": 98
     },
     "abrangencia": {
-      "Imprensa Local": 1736,
+      "Imprensa Local": 1737,
       "Especializados (Nichos)": 256,
       "Imprensa Regional (Bahia)": 228,
       "Imprensa (Nacional)": 165,
@@ -31,7 +31,7 @@
     "meses": {
       "05": 260,
       "11": 257,
-      "12": 254,
+      "12": 255,
       "10": 249,
       "08": 239,
       "03": 218,
@@ -49,7 +49,7 @@
       "Uruçuca": 111,
       "Alagoinhas": 107,
       "Valença": 93,
-      "Bom Jesus da Lapa": 91,
+      "Bom Jesus da Lapa": 92,
       "Senhor do Bonfim": 77,
       "Catu": 75,
       "Serrinha": 73,
@@ -67,7 +67,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 936
+        "total": 937
       },
       {
         "ano": 2025,
@@ -136,7 +136,7 @@
     ],
     "origem": {
       "curadoria_dicom": 1969,
-      "busca_automatica": 582
+      "busca_automatica": 583
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -669,16 +669,16 @@
     }
   },
   "2026": {
-    "total": 936,
+    "total": 937,
     "eixos": {
-      "Gestão e RH": 382,
+      "Gestão e RH": 383,
       "Institucional": 258,
       "Ensino": 206,
       "Extensão": 46,
       "Pesquisa": 44
     },
     "abrangencia": {
-      "Imprensa Local": 637,
+      "Imprensa Local": 638,
       "Especializados (Nichos)": 83,
       "Imprensa (Nacional)": 83,
       "Imprensa Regional (Bahia)": 73,
@@ -693,8 +693,8 @@
       "PCI Concursos": 24,
       "Acorda Cidade": 14,
       "Achei Sudoeste": 13,
-      "Folha Dirigida": 13,
       "Bahia na Política": 13,
+      "Folha Dirigida": 13,
       "O Tempo": 12
     },
     "meses": {
@@ -703,7 +703,7 @@
       "11": 107,
       "03": 93,
       "10": 82,
-      "12": 79,
+      "12": 80,
       "07": 77,
       "09": 61,
       "01": 56,
@@ -723,7 +723,7 @@
       "Senhor do Bonfim": 34,
       "Serrinha": 30,
       "Catu": 23,
-      "Bom Jesus da Lapa": 21,
+      "Bom Jesus da Lapa": 22,
       "Santa Inês": 21,
       "Governador Mangabeira": 20,
       "Itapetinga": 17,
@@ -736,7 +736,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 936
+        "total": 937
       },
       {
         "ano": 2025,
@@ -805,7 +805,7 @@
     ],
     "origem": {
       "curadoria_dicom": 646,
-      "busca_automatica": 290
+      "busca_automatica": 291
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
