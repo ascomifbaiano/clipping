@@ -1,8 +1,8 @@
 {
   "geral": {
-    "total": 2544,
+    "total": 2545,
     "eixos": {
-      "Gestão e RH": 887,
+      "Gestão e RH": 888,
       "Ensino": 801,
       "Institucional": 645,
       "Extensão": 113,
@@ -10,7 +10,7 @@
     },
     "abrangencia": {
       "Imprensa Local": 1732,
-      "Especializados (Nichos)": 254,
+      "Especializados (Nichos)": 255,
       "Imprensa Regional (Bahia)": 228,
       "Imprensa (Nacional)": 164,
       "Governamental": 121,
@@ -18,7 +18,7 @@
     },
     "top_veiculos": {
       "Agência Sertão": 321,
-      "PCI Concursos": 65,
+      "PCI Concursos": 66,
       "G1": 57,
       "Fala Você Notícias": 53,
       "PEBSP": 49,
@@ -32,7 +32,7 @@
       "05": 260,
       "11": 257,
       "10": 249,
-      "12": 247,
+      "12": 248,
       "08": 239,
       "03": 218,
       "09": 216,
@@ -49,7 +49,7 @@
       "Uruçuca": 111,
       "Alagoinhas": 107,
       "Valença": 92,
-      "Bom Jesus da Lapa": 90,
+      "Bom Jesus da Lapa": 91,
       "Senhor do Bonfim": 77,
       "Catu": 75,
       "Serrinha": 73,
@@ -67,7 +67,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 929
+        "total": 930
       },
       {
         "ano": 2025,
@@ -136,7 +136,7 @@
     ],
     "origem": {
       "curadoria_dicom": 1969,
-      "busca_automatica": 575
+      "busca_automatica": 576
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -669,9 +669,9 @@
     }
   },
   "2026": {
-    "total": 929,
+    "total": 930,
     "eixos": {
-      "Gestão e RH": 376,
+      "Gestão e RH": 377,
       "Institucional": 257,
       "Ensino": 206,
       "Extensão": 46,
@@ -679,8 +679,8 @@
     },
     "abrangencia": {
       "Imprensa Local": 633,
+      "Especializados (Nichos)": 82,
       "Imprensa (Nacional)": 82,
-      "Especializados (Nichos)": 81,
       "Imprensa Regional (Bahia)": 73,
       "Governamental": 43,
       "Outras Instituições de Ensino": 17
@@ -690,11 +690,11 @@
       "Agência Sertão": 44,
       "PEBSP": 36,
       "G1": 25,
-      "PCI Concursos": 23,
+      "PCI Concursos": 24,
       "Acorda Cidade": 14,
+      "Achei Sudoeste": 13,
       "Bahia na Política": 13,
       "Folha Dirigida": 13,
-      "Achei Sudoeste": 13,
       "O Tempo": 12
     },
     "meses": {
@@ -704,7 +704,7 @@
       "03": 93,
       "10": 82,
       "07": 77,
-      "12": 72,
+      "12": 73,
       "09": 61,
       "01": 56,
       "02": 53,
@@ -719,12 +719,12 @@
       "Valença": 43,
       "Santo Estêvão": 38,
       "Uruçuca": 35,
-      "Xique-Xique": 34,
       "Senhor do Bonfim": 34,
+      "Xique-Xique": 34,
       "Serrinha": 30,
       "Catu": 23,
+      "Bom Jesus da Lapa": 21,
       "Santa Inês": 21,
-      "Bom Jesus da Lapa": 20,
       "Governador Mangabeira": 19,
       "Itapetinga": 17,
       "Teixeira de Freitas": 13,
@@ -736,7 +736,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 929
+        "total": 930
       },
       {
         "ano": 2025,
@@ -805,7 +805,7 @@
     ],
     "origem": {
       "curadoria_dicom": 646,
-      "busca_automatica": 283
+      "busca_automatica": 284
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
