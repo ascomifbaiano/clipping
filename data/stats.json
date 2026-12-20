@@ -1,15 +1,15 @@
 {
   "geral": {
-    "total": 2552,
+    "total": 2553,
     "eixos": {
-      "Gestão e RH": 894,
+      "Gestão e RH": 895,
       "Ensino": 801,
       "Institucional": 646,
       "Extensão": 113,
       "Pesquisa": 98
     },
     "abrangencia": {
-      "Imprensa Local": 1737,
+      "Imprensa Local": 1738,
       "Especializados (Nichos)": 256,
       "Imprensa Regional (Bahia)": 228,
       "Imprensa (Nacional)": 165,
@@ -17,7 +17,7 @@
       "Outras Instituições de Ensino": 45
     },
     "top_veiculos": {
-      "Agência Sertão": 323,
+      "Agência Sertão": 324,
       "PCI Concursos": 66,
       "G1": 57,
       "Fala Você Notícias": 53,
@@ -31,7 +31,7 @@
     "meses": {
       "05": 260,
       "11": 257,
-      "12": 255,
+      "12": 256,
       "10": 249,
       "08": 239,
       "03": 218,
@@ -43,7 +43,7 @@
       "04": 143
     },
     "campuses": {
-      "Geral / Não Especificado": 899,
+      "Geral / Não Especificado": 900,
       "Reitoria (Salvador)": 371,
       "Guanambi": 277,
       "Uruçuca": 111,
@@ -67,7 +67,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 937
+        "total": 938
       },
       {
         "ano": 2025,
@@ -136,7 +136,7 @@
     ],
     "origem": {
       "curadoria_dicom": 1969,
-      "busca_automatica": 583
+      "busca_automatica": 584
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -669,16 +669,16 @@
     }
   },
   "2026": {
-    "total": 937,
+    "total": 938,
     "eixos": {
-      "Gestão e RH": 383,
+      "Gestão e RH": 384,
       "Institucional": 258,
       "Ensino": 206,
       "Extensão": 46,
       "Pesquisa": 44
     },
     "abrangencia": {
-      "Imprensa Local": 638,
+      "Imprensa Local": 639,
       "Especializados (Nichos)": 83,
       "Imprensa (Nacional)": 83,
       "Imprensa Regional (Bahia)": 73,
@@ -687,14 +687,14 @@
     },
     "top_veiculos": {
       "Fala Você Notícias": 51,
-      "Agência Sertão": 46,
+      "Agência Sertão": 47,
       "PEBSP": 36,
       "G1": 25,
       "PCI Concursos": 24,
       "Acorda Cidade": 14,
       "Achei Sudoeste": 13,
-      "Bahia na Política": 13,
       "Folha Dirigida": 13,
+      "Bahia na Política": 13,
       "O Tempo": 12
     },
     "meses": {
@@ -703,7 +703,7 @@
       "11": 107,
       "03": 93,
       "10": 82,
-      "12": 80,
+      "12": 81,
       "07": 77,
       "09": 61,
       "01": 56,
@@ -713,7 +713,7 @@
     },
     "campuses": {
       "Reitoria (Salvador)": 221,
-      "Geral / Não Especificado": 178,
+      "Geral / Não Especificado": 179,
       "Guanambi": 130,
       "Alagoinhas": 45,
       "Valença": 44,
@@ -736,7 +736,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 937
+        "total": 938
       },
       {
         "ano": 2025,
@@ -805,7 +805,7 @@
     ],
     "origem": {
       "curadoria_dicom": 646,
-      "busca_automatica": 291
+      "busca_automatica": 292
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
