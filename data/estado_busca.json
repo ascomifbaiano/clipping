@@ -1,48 +1,213 @@
 {
   "links_pendentes": [
     {
+      "abrangencia": "Governamental",
+      "assunto": "Prefeitura de Teixeira de Freitas articula parceria com universidades e instituto federal para fortalecer a formação continuada em tecnologias",
+      "campus": "Teixeira de Freitas",
+      "data": "2026-12-21",
+      "eixo_institucional": "Pesquisa",
+      "link": "https://www.google.com/goto?url=CAES9AEBxCJF15f_BAMbPX_5SDF1thJpBBE6sCLxtsDjR8zes7vMSluVkRQdqN5SvAZXHjP98QHwbNULLhv0qz8RFdIu6qy8OWk6KpZp1CaaiiHXDhCsFIcn9dB6Qcwwtfj1WU4mrVIu5ut3ZP-d_vQTzIFQXW_nEzy-B0S0ayRJltY0Ja161gQVjExyza3yT4TQMXOwqQ6B5V1etfNUqtOQfRPq9KQRAhJrtjeRwDNTj9rAj4eXo9ol-vhr351Q9zkc7Fzc_9JeWdHk_56iS3MJY-FmMoF5Abe_udI1W1v2iHHTFyRXJpjdsYIeLhsiwH9gt1tzPCOr&gsessionid=R3MHl4EIGf1EjSUlT4eQ62QeYPkHspp7sIYQ2cUShSEwL6GMfEqk5A",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "Prefeitura de Teixeira de Freitas"
+    },
+    {
+      "abrangencia": "Imprensa Local",
+      "assunto": "IF Baiano abre especialização gratuita em educação em ...",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-15",
+      "eixo_institucional": "Ensino",
+      "link": "https://www.google.com/goto?url=CAESogEBxCJF1y2y_QIpTEbNf35wzVWTmxuaXinplmUxJ0AFYfnNHUUXBzVywZszwwRB6jS68Y5EeBhSJUDrNtm2IdJN3kk7I4QScICPwShTjx77hetCzWvhip7Votq3z-X3KSDehMSy169Kkn4c9OydOjTF77b7Fs5MYPHKnFHAYMROLPH-NGr0KEtZXm8QAkN9kkTaAPI1gsz9mnhr48xJ1sS5iV8&gsessionid=xguPT5-7bNZduNLyUDnxAt9459KmOu5vtCkE2yu_Tcgsxga5E9O86w",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAESogEBxCJF1y2y_QIpTEbNf35wzVWTmxuaXinplmUxJ0AFYfnNHUUXBzVywZszwwRB6jS68Y5EeBhSJUDrNtm2IdJN3kk7I4QScICPwShTjx77hetCzWvhip7Votq3z-X3KSDehMSy169Kkn4c9OydOjTF77b7Fs5MYPHKnFHAYMROLPH-NGr0KEtZXm8QAkN9kkTaAPI1gsz9mnhr48xJ1sS5iV8&gsessionid=xguPT5-7bNZduNLyUDnxAt9459KmOu5vtCkE2yu_Tcgsxga5E9O86w"
+    },
+    {
+      "abrangencia": "Imprensa Local",
+      "assunto": "IF Baiano abre processo seletivo com 2 vagas para professores",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-18",
+      "eixo_institucional": "Gestão e RH",
+      "link": "https://www.google.com/goto?url=CAESmgEBxCJF1yLsEPBLYhd50uZGVSNDKs0YBKGINcJ-6-z7Gajr56CDWSwQwp3ne0C_XM3XUZjl3WFpvWTkYUz7E2NMDWRxZmxeDaF2vLQQFWQIaUTsS9XknEjwzXk-_FBRQiUnv7h5xQrkTdvfetEMT6ZxriOkoLZlQtZrrnfVbyigGwzNksxKYMQdQR2Atd8WSPZ_0cC7Y4FlzbWc&gsessionid=9crMqSah_UaNvPZ3FXq4GrfK9hj3wldcuWYptvLD33wX3RaSIKlP6A",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAESmgEBxCJF1yLsEPBLYhd50uZGVSNDKs0YBKGINcJ-6-z7Gajr56CDWSwQwp3ne0C_XM3XUZjl3WFpvWTkYUz7E2NMDWRxZmxeDaF2vLQQFWQIaUTsS9XknEjwzXk-_FBRQiUnv7h5xQrkTdvfetEMT6ZxriOkoLZlQtZrrnfVbyigGwzNksxKYMQdQR2Atd8WSPZ_0cC7Y4FlzbWc&gsessionid=9crMqSah_UaNvPZ3FXq4GrfK9hj3wldcuWYptvLD33wX3RaSIKlP6A"
+    },
+    {
+      "abrangencia": "Imprensa Local",
+      "assunto": "MATRÍCULAS ABERTAS! O IF Baiano – Campus Senhor ...",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-21",
+      "eixo_institucional": "Ensino",
+      "link": "https://www.google.com/goto?url=CAESZgHEIkXXl7H4FTUMa2sPsBbqUpOVQyR80SJ0FlI0y_kelcN6IhS8eH26rxYQQza64rQ_fcdcRPwhQk9XdDsoDlIx9tAWmiEtu8mnzHzu25pp-SJx3X2rECoZgmS8YxQcofox5UZCFw&gsessionid=9crMqSah_UaNvPZ3FXq4GrfK9hj3wldcuWYptvLD33wX3RaSIKlP6A",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAESZgHEIkXXl7H4FTUMa2sPsBbqUpOVQyR80SJ0FlI0y_kelcN6IhS8eH26rxYQQza64rQ_fcdcRPwhQk9XdDsoDlIx9tAWmiEtu8mnzHzu25pp-SJx3X2rECoZgmS8YxQcofox5UZCFw&gsessionid=9crMqSah_UaNvPZ3FXq4GrfK9hj3wldcuWYptvLD33wX3RaSIKlP6A"
+    },
+    {
+      "abrangencia": "Imprensa Local",
+      "assunto": "Estudantes do IF Baiano visitam a Câmara Municipal e ...",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-15",
+      "eixo_institucional": "Ensino",
+      "link": "https://www.google.com/goto?url=CAEStQEBxCJF1898RrlSJn1YOX3iRiWsZ-9Qgnpfi2Mjm305t5_zP6hWR9ufdJCI6m-IfozCuJlUo5ldZJSJ5K-0MBzHbfwR_dlF735sscMxkz6Ym3Lttv5MdLMWMleDx41tYMmm3yW037B05RQV9_-2ywB3QWNmmFVf8B9Fy2wtvr5R_qzqWiqacpEF9f5XVG_UmHd_Dow3TNTAUxpmO9GV9ao6lkqN1TQ08fdJp0a-D4vWWB0m7nt0&gsessionid=9crMqSah_UaNvPZ3FXq4GrfK9hj3wldcuWYptvLD33wX3RaSIKlP6A",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAEStQEBxCJF1898RrlSJn1YOX3iRiWsZ-9Qgnpfi2Mjm305t5_zP6hWR9ufdJCI6m-IfozCuJlUo5ldZJSJ5K-0MBzHbfwR_dlF735sscMxkz6Ym3Lttv5MdLMWMleDx41tYMmm3yW037B05RQV9_-2ywB3QWNmmFVf8B9Fy2wtvr5R_qzqWiqacpEF9f5XVG_UmHd_Dow3TNTAUxpmO9GV9ao6lkqN1TQ08fdJp0a-D4vWWB0m7nt0&gsessionid=9crMqSah_UaNvPZ3FXq4GrfK9hj3wldcuWYptvLD33wX3RaSIKlP6A"
+    },
+    {
+      "abrangencia": "Imprensa Local",
+      "assunto": "IF Baiano",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-21",
+      "eixo_institucional": "Institucional",
+      "link": "https://www.google.com/goto?url=CAES2wEBxCJF18megSVAwQKR-Nmn1jiBKRe6YwT7V4rzbVhbA_igqWaiAsauWEkobJzeEqCh2_06JDRNeh6Sicku1vizHp6gOEsPbB63x36uj77PjGb9q2F5k3rRu8Lxlmoi4RD76doRSJ-6w3cfqpwfk_EpSeGjvTqs1MzZAvLd5uHVUGb2WvUorGFlNgzXMqWWHgOecapAX67rko2LDprNR6B9aa8_0wCwSHS3eq1BuJpCoFcASvtsvdrxZqfVymUNdkvjCrKyFRtnvJjvPjuL_uLZRTo1NoGGQC4JtN0&gsessionid=9crMqSah_UaNvPZ3FXq4GrfK9hj3wldcuWYptvLD33wX3RaSIKlP6A",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAES2wEBxCJF18megSVAwQKR-Nmn1jiBKRe6YwT7V4rzbVhbA_igqWaiAsauWEkobJzeEqCh2_06JDRNeh6Sicku1vizHp6gOEsPbB63x36uj77PjGb9q2F5k3rRu8Lxlmoi4RD76doRSJ-6w3cfqpwfk_EpSeGjvTqs1MzZAvLd5uHVUGb2WvUorGFlNgzXMqWWHgOecapAX67rko2LDprNR6B9aa8_0wCwSHS3eq1BuJpCoFcASvtsvdrxZqfVymUNdkvjCrKyFRtnvJjvPjuL_uLZRTo1NoGGQC4JtN0&gsessionid=9crMqSah_UaNvPZ3FXq4GrfK9hj3wldcuWYptvLD33wX3RaSIKlP6A"
+    },
+    {
+      "abrangencia": "Imprensa Local",
+      "assunto": "IF Baiano abre processo seletivo com 2 vagas para ...",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-21",
+      "eixo_institucional": "Gestão e RH",
+      "link": "https://www.google.com/goto?url=CAEScQHEIkXXyztz89qzHMnxdGJJPNCbGNY02VYdP67gSak-urQaDvOUyLEm5NOebjMgUncV4g9HHjYBsDkZJkGJfK9l6h9wy28o97FIrVjP2tJjjpfw3wH_-uBjeVmmM18C27dm7Dpmx7368dxd5Jw4UV2p&gsessionid=9crMqSah_UaNvPZ3FXq4GrfK9hj3wldcuWYptvLD33wX3RaSIKlP6A",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAEScQHEIkXXyztz89qzHMnxdGJJPNCbGNY02VYdP67gSak-urQaDvOUyLEm5NOebjMgUncV4g9HHjYBsDkZJkGJfK9l6h9wy28o97FIrVjP2tJjjpfw3wH_-uBjeVmmM18C27dm7Dpmx7368dxd5Jw4UV2p&gsessionid=9crMqSah_UaNvPZ3FXq4GrfK9hj3wldcuWYptvLD33wX3RaSIKlP6A"
+    },
+    {
+      "abrangencia": "Imprensa Local",
+      "assunto": "MATRÍCULAS ABERTAS! O IF Baiano – Campus Senhor ...",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-21",
+      "eixo_institucional": "Ensino",
+      "link": "https://www.google.com/goto?url=CAESZgHEIkXX9SPski-vc1pq6CeZkio2SvUNe8ws3kbtHFB4d7GgpAQ2upcebCcmevhTl3JPUFHXKruXun-tfzo16y1JvEUXLWiiNipwFSg8MfZy7tFms2PWThpeOSvKtwOXfLqCi1_l6w&gsessionid=HKaRrpJHkPOIi5w6JI3rDcoF7-F8qwEJtfol08CVimYJ7taNVJyujQ",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAESZgHEIkXX9SPski-vc1pq6CeZkio2SvUNe8ws3kbtHFB4d7GgpAQ2upcebCcmevhTl3JPUFHXKruXun-tfzo16y1JvEUXLWiiNipwFSg8MfZy7tFms2PWThpeOSvKtwOXfLqCi1_l6w&gsessionid=HKaRrpJHkPOIi5w6JI3rDcoF7-F8qwEJtfol08CVimYJ7taNVJyujQ"
+    },
+    {
       "abrangencia": "Imprensa (Nacional)",
-      "assunto": "IF Baiano abre duas vagas para professores substitutos ...",
+      "assunto": "IF Baiano realiza seminário de pesquisa, extensão e ...",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-15",
+      "eixo_institucional": "Pesquisa",
+      "link": "https://www.google.com/goto?url=CAESuwEBxCJF14L5n8-twmyZPVXOlrS5t9eo_2MY7PMByFgZGNJqBcLfD4oBibXrib5bwsa1kCrYJPWUX219IOgUfYolNc0KOuqOQW2Ovg1bdNEepJ8mJPjTSexClsI9GQDNJyd8kmBEpnNFCdbEEclwFz3b-WO0D3XT-4b2ev6wQUIqBnyi-HsnSeddxqo11AMwhu5V0-B3SZS1Lxi3ct9FLUXrer-SU8iY4SfzHr4sLtTDPMyteXYYevJeijN1&gsessionid=HKaRrpJHkPOIi5w6JI3rDcoF7-F8qwEJtfol08CVimYJ7taNVJyujQ",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAESuwEBxCJF14L5n8-twmyZPVXOlrS5t9eo_2MY7PMByFgZGNJqBcLfD4oBibXrib5bwsa1kCrYJPWUX219IOgUfYolNc0KOuqOQW2Ovg1bdNEepJ8mJPjTSexClsI9GQDNJyd8kmBEpnNFCdbEEclwFz3b-WO0D3XT-4b2ev6wQUIqBnyi-HsnSeddxqo11AMwhu5V0-B3SZS1Lxi3ct9FLUXrer-SU8iY4SfzHr4sLtTDPMyteXYYevJeijN1&gsessionid=HKaRrpJHkPOIi5w6JI3rDcoF7-F8qwEJtfol08CVimYJ7taNVJyujQ"
+    },
+    {
+      "abrangencia": "Imprensa (Nacional)",
+      "assunto": "O IF Baiano está com inscrições abertas para o processo ...",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-21",
+      "eixo_institucional": "Institucional",
+      "link": "https://www.google.com/goto?url=CAES4AEBxCJF1x7Ax5Eflb2dXt-sPuFI5seNpUoI1nXh19zb9GvyNWgiEvIlSNKXghdvgP1fCcG-cKj-aZx5x9iZfmsIvxagblmZ-A5x6XURB4VA5JQQ_ocBGxturThq7T99BTn3r5Gr7y6P0rG7SwvtSGxsIGsi73T6MQWM5O37j80Ex9XTLSOcWZK61yLwMntIg6DYbqytLGTb2kfvEUuDZ8TeGEcmiCf-CXpXYRZYGoGxGb1RQBcIUdzG7zk1yLfkX1gzideI-wJoUSQYzTS3YznT12m48l6yiEDECtVnGijhYQ&gsessionid=z66jXqteg5eyOGyn6j4I89lAgFf2nnLmjmf6alO9QYN7lZw7EeeiBw",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAES4AEBxCJF1x7Ax5Eflb2dXt-sPuFI5seNpUoI1nXh19zb9GvyNWgiEvIlSNKXghdvgP1fCcG-cKj-aZx5x9iZfmsIvxagblmZ-A5x6XURB4VA5JQQ_ocBGxturThq7T99BTn3r5Gr7y6P0rG7SwvtSGxsIGsi73T6MQWM5O37j80Ex9XTLSOcWZK61yLwMntIg6DYbqytLGTb2kfvEUuDZ8TeGEcmiCf-CXpXYRZYGoGxGb1RQBcIUdzG7zk1yLfkX1gzideI-wJoUSQYzTS3YznT12m48l6yiEDECtVnGijhYQ&gsessionid=z66jXqteg5eyOGyn6j4I89lAgFf2nnLmjmf6alO9QYN7lZw7EeeiBw"
+    },
+    {
+      "abrangencia": "Imprensa (Nacional)",
+      "assunto": "Processo seletivo do IF Baiano abre 2 vagas para docentes",
       "campus": "Geral / Não Especificado",
       "data": "2026-12-20",
       "eixo_institucional": "Gestão e RH",
-      "link": "https://www.google.com/goto?url=CAES4wEBxCJF1zcfvqqSBVQjF-yR0wSyHhb7DDGFRIldUuIoy56wqx_m1tMotiNic38G900axaxrwT3UkMo4vAwVuhYin8fqyss4EcGCjuUqfKGhJ_LlYHHGC6r7B_n8XhJBgVXEg4injAXo2we3PINAN40SkOt00JIdY0b5MmooWJ3SkcZNXbKaijYz1xnT5BTUVMogrBEi9kAmeUTgKcw5j_g-KyvxR8OPXIzwWTkxhb0-XWfc1Oe9qend-Ez7BVHscQRfeyTlxaW_VaSi_ByWmIVCejHDPUzticF-mCPgSw6DUUqHTw&gsessionid=mdgMVRW5WnXC4wO3nrrDE-NnOPI9porOsRtEKFPvtj-C2tLa4_9nGA",
+      "link": "https://www.google.com/goto?url=CAESqQEBxCJF11mHz-EyBt_iprJXNhDL4_ahdUUkkMRON3obDXxcJPkkbKuNTmqnLAS6viifFG1lzdCVhTRXvWan74nWEWG8aTTV811SqBlxV6OII_EqYeUmmb3BPtk-eEVwrsh8uZjIaazZ28tPGFCQ16bA4iGkmoc7sLX-3oUjSBayK7Wzl8tuiYpyvd1E7tFg0bx0TsxkmgykhSdm3HNKrgEUDyZ3gOq20CXY&gsessionid=z66jXqteg5eyOGyn6j4I89lAgFf2nnLmjmf6alO9QYN7lZw7EeeiBw",
       "origem": "busca_automatica",
       "tipo_mencao": "correta",
-      "veiculo": "https://www.google.com/goto?url=CAES4wEBxCJF1zcfvqqSBVQjF-yR0wSyHhb7DDGFRIldUuIoy56wqx_m1tMotiNic38G900axaxrwT3UkMo4vAwVuhYin8fqyss4EcGCjuUqfKGhJ_LlYHHGC6r7B_n8XhJBgVXEg4injAXo2we3PINAN40SkOt00JIdY0b5MmooWJ3SkcZNXbKaijYz1xnT5BTUVMogrBEi9kAmeUTgKcw5j_g-KyvxR8OPXIzwWTkxhb0-XWfc1Oe9qend-Ez7BVHscQRfeyTlxaW_VaSi_ByWmIVCejHDPUzticF-mCPgSw6DUUqHTw&gsessionid=mdgMVRW5WnXC4wO3nrrDE-NnOPI9porOsRtEKFPvtj-C2tLa4_9nGA"
+      "veiculo": "https://www.google.com/goto?url=CAESqQEBxCJF11mHz-EyBt_iprJXNhDL4_ahdUUkkMRON3obDXxcJPkkbKuNTmqnLAS6viifFG1lzdCVhTRXvWan74nWEWG8aTTV811SqBlxV6OII_EqYeUmmb3BPtk-eEVwrsh8uZjIaazZ28tPGFCQ16bA4iGkmoc7sLX-3oUjSBayK7Wzl8tuiYpyvd1E7tFg0bx0TsxkmgykhSdm3HNKrgEUDyZ3gOq20CXY&gsessionid=z66jXqteg5eyOGyn6j4I89lAgFf2nnLmjmf6alO9QYN7lZw7EeeiBw"
     },
     {
       "abrangencia": "Imprensa Local",
-      "assunto": "Processo seletivo Instituto Federal Baiano – Edital 175/2026",
+      "assunto": "IF Baiano abre processo seletivo com 2 vagas para ...",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-21",
+      "eixo_institucional": "Gestão e RH",
+      "link": "https://www.google.com/goto?url=CAEScQHEIkXXBb7_2wKaaYR0AG7sDfbalXb3KUraRSSqgtLARhC_ydUvbERMHhSUFo07l6SecTLV8am6FGmjnWxTUjMTPCxf_DkyD9lmnDMfp7H6HgoA893r0ecWs9mUao5qM43DhwHwC9MDoVg92CpVfwXg&gsessionid=z66jXqteg5eyOGyn6j4I89lAgFf2nnLmjmf6alO9QYN7lZw7EeeiBw",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAEScQHEIkXXBb7_2wKaaYR0AG7sDfbalXb3KUraRSSqgtLARhC_ydUvbERMHhSUFo07l6SecTLV8am6FGmjnWxTUjMTPCxf_DkyD9lmnDMfp7H6HgoA893r0ecWs9mUao5qM43DhwHwC9MDoVg92CpVfwXg&gsessionid=z66jXqteg5eyOGyn6j4I89lAgFf2nnLmjmf6alO9QYN7lZw7EeeiBw"
+    },
+    {
+      "abrangencia": "Imprensa Local",
+      "assunto": "Processo seletivo do IF Baiano abre 2 vagas para docentes",
       "campus": "Geral / Não Especificado",
       "data": "2026-12-20",
       "eixo_institucional": "Gestão e RH",
-      "link": "https://www.google.com/goto?url=CAESiwEBxCJF15zOsAEZxEDz9Qk9kShgyOrt00LYmWY8N6y9w31Ex27Q-HBTFriwK3s3qyAgD-xv639UQwCHxPw_0G4SInUf6xyAAwFI9xnnqLR5b0GhXlJoOsolXsArfoObFyy_Fa8cagj0DirBiE22KjgVYzxEEJwnlkrh0sqKVEYgGsqsql1pYZWFtdJX&gsessionid=FYzTShV09PCug8vbx9-Z5ySQ2iPONycJnerGYElF_gSZdmjJp4p0pQ",
+      "link": "https://www.google.com/goto?url=CAESqQEBxCJF15I3eKaF4hKIa8GNBLo1sR5bW_5JDjT9PDcExVKxsNw3XKR6NHfz3Oqn3zHg5b2U5ElWVXcu9D-dXcEFlyEyjHEUXMyU43mH_0hB1g_sSKkdg-J8KwaUpDidnACAH01maFzZmOYFnRo-4OpcWHqEi6mjOUYb8Y_Mr9yVznpAyR4ewRBTB9MxMzX9rQD8GlCvsPa06hWjzFySb_69RZ7VAfpak3mH&gsessionid=FFhrwk8OgQ0Vl7V5DsoKvNPO2HSVRBtMrskOD5xHi06Lh2UGNaMFrg",
       "origem": "busca_automatica",
       "tipo_mencao": "correta",
-      "veiculo": "https://www.google.com/goto?url=CAESiwEBxCJF15zOsAEZxEDz9Qk9kShgyOrt00LYmWY8N6y9w31Ex27Q-HBTFriwK3s3qyAgD-xv639UQwCHxPw_0G4SInUf6xyAAwFI9xnnqLR5b0GhXlJoOsolXsArfoObFyy_Fa8cagj0DirBiE22KjgVYzxEEJwnlkrh0sqKVEYgGsqsql1pYZWFtdJX&gsessionid=FYzTShV09PCug8vbx9-Z5ySQ2iPONycJnerGYElF_gSZdmjJp4p0pQ"
+      "veiculo": "https://www.google.com/goto?url=CAESqQEBxCJF15I3eKaF4hKIa8GNBLo1sR5bW_5JDjT9PDcExVKxsNw3XKR6NHfz3Oqn3zHg5b2U5ElWVXcu9D-dXcEFlyEyjHEUXMyU43mH_0hB1g_sSKkdg-J8KwaUpDidnACAH01maFzZmOYFnRo-4OpcWHqEi6mjOUYb8Y_Mr9yVznpAyR4ewRBTB9MxMzX9rQD8GlCvsPa06hWjzFySb_69RZ7VAfpak3mH&gsessionid=FFhrwk8OgQ0Vl7V5DsoKvNPO2HSVRBtMrskOD5xHi06Lh2UGNaMFrg"
     },
     {
       "abrangencia": "Imprensa Local",
-      "assunto": "IF Baiano abre 10 vagas para mestrado em Guanambi",
-      "campus": "Guanambi",
-      "data": "2026-12-19",
-      "eixo_institucional": "Gestão e RH",
-      "link": "https://www.google.com/goto?url=CAESkAEBxCJF17YUFIM427FOzZUNxpH32WgNoBPqaSW3YSGzQxea470L_WTc5VNRS3c7Wamcb4oQU_p8YfG-ss6772EdlcpHLVES8sXCCEXAzljpBfMGALmRDREAT7y7dbj9Shr3wdxxow6VKm4hHqNrRq-8_23kNrtUrXjEp6nYVu6ZZGYhxm7A-qU9o9S6UfcimvM&gsessionid=FYzTShV09PCug8vbx9-Z5ySQ2iPONycJnerGYElF_gSZdmjJp4p0pQ",
-      "origem": "busca_automatica",
-      "tipo_mencao": "correta",
-      "veiculo": "https://www.google.com/goto?url=CAESkAEBxCJF17YUFIM427FOzZUNxpH32WgNoBPqaSW3YSGzQxea470L_WTc5VNRS3c7Wamcb4oQU_p8YfG-ss6772EdlcpHLVES8sXCCEXAzljpBfMGALmRDREAT7y7dbj9Shr3wdxxow6VKm4hHqNrRq-8_23kNrtUrXjEp6nYVu6ZZGYhxm7A-qU9o9S6UfcimvM&gsessionid=FYzTShV09PCug8vbx9-Z5ySQ2iPONycJnerGYElF_gSZdmjJp4p0pQ"
-    },
-    {
-      "abrangencia": "Imprensa Local",
-      "assunto": "Processo seletivo Instituto Federal Baiano – Edital 259/2026",
+      "assunto": "IFBAIANO além das notícias 💕✨",
       "campus": "Geral / Não Especificado",
-      "data": "2026-12-19",
-      "eixo_institucional": "Gestão e RH",
-      "link": "https://www.google.com/goto?url=CAESiwEBxCJF18iY3_KcCcdM7eySI7kxbK2A2vKc8KzapTfAfhBWI03dTDE-3Aq_cVTFI_YVrxPo01kCbGP2WBDlKTR1diwwlIExGr139-D7oOUFR4fFmKEFRlOVoM6M5Q-z0paU2_PlY2-OvrR2Nn3h6yGwjDcRXV8pY0h9suwmE9AmY9oQE8TIlPaP9dJD&gsessionid=FYzTShV09PCug8vbx9-Z5ySQ2iPONycJnerGYElF_gSZdmjJp4p0pQ",
+      "data": "2026-12-21",
+      "eixo_institucional": "Institucional",
+      "link": "https://www.google.com/goto?url=CAESaQHEIkXXLcsb36OLbSib4Gjl3__u0nr0ju_rcLogx0AyNRCANDqP5lT0_VIH1M5RGxArfrqk_LgEfbVM_w3XjY-o9e-7qSL7HxGvX5h5qT-0fE4lVbfRZ8PjHYhloE2l0cJET6B9RpRdsA&gsessionid=FFhrwk8OgQ0Vl7V5DsoKvNPO2HSVRBtMrskOD5xHi06Lh2UGNaMFrg",
       "origem": "busca_automatica",
       "tipo_mencao": "correta",
-      "veiculo": "https://www.google.com/goto?url=CAESiwEBxCJF18iY3_KcCcdM7eySI7kxbK2A2vKc8KzapTfAfhBWI03dTDE-3Aq_cVTFI_YVrxPo01kCbGP2WBDlKTR1diwwlIExGr139-D7oOUFR4fFmKEFRlOVoM6M5Q-z0paU2_PlY2-OvrR2Nn3h6yGwjDcRXV8pY0h9suwmE9AmY9oQE8TIlPaP9dJD&gsessionid=FYzTShV09PCug8vbx9-Z5ySQ2iPONycJnerGYElF_gSZdmjJp4p0pQ"
+      "veiculo": "https://www.google.com/goto?url=CAESaQHEIkXXLcsb36OLbSib4Gjl3__u0nr0ju_rcLogx0AyNRCANDqP5lT0_VIH1M5RGxArfrqk_LgEfbVM_w3XjY-o9e-7qSL7HxGvX5h5qT-0fE4lVbfRZ8PjHYhloE2l0cJET6B9RpRdsA&gsessionid=FFhrwk8OgQ0Vl7V5DsoKvNPO2HSVRBtMrskOD5xHi06Lh2UGNaMFrg"
+    },
+    {
+      "abrangencia": "Imprensa (Nacional)",
+      "assunto": "IF Baiano realiza seminário de pesquisa, extensão e ...",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-15",
+      "eixo_institucional": "Pesquisa",
+      "link": "https://www.google.com/goto?url=CAESuwEBxCJF1yaqmAcba6llPqUaxz6rT8pgpVh_pX4jFhkopGZNS0SVBP8PLWJF9M4zowjk6CTjeug1RM1ctKk43LFxfkdBWaPxBJeBfFdNrHYUalykO_Kecbcyzv-ZjKI-z5CLbbr49khiGIb-7089WAR6A2nai8eYVg9sb8qhZL1yRPGMvWCzM60HBF9rnZuTiZMzELmzAuyvq4y1-m6nJlS22QYLWqVn3IJnuIwZzSvAFNnLNZu0kd818kqm&gsessionid=LWxfpL0v19d4P4OUvzNrKadMrdQmLHLus461d7HTKUC9v6Y14opXtA",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAESuwEBxCJF1yaqmAcba6llPqUaxz6rT8pgpVh_pX4jFhkopGZNS0SVBP8PLWJF9M4zowjk6CTjeug1RM1ctKk43LFxfkdBWaPxBJeBfFdNrHYUalykO_Kecbcyzv-ZjKI-z5CLbbr49khiGIb-7089WAR6A2nai8eYVg9sb8qhZL1yRPGMvWCzM60HBF9rnZuTiZMzELmzAuyvq4y1-m6nJlS22QYLWqVn3IJnuIwZzSvAFNnLNZu0kd818kqm&gsessionid=LWxfpL0v19d4P4OUvzNrKadMrdQmLHLus461d7HTKUC9v6Y14opXtA"
+    },
+    {
+      "abrangencia": "Imprensa Local",
+      "assunto": "PROJETO URTAF O IF Baiano – Campus Itapetinga ...",
+      "campus": "Itapetinga",
+      "data": "2026-12-21",
+      "eixo_institucional": "Extensão",
+      "link": "https://www.google.com/goto?url=CAES3AEBxCJF14dR86B6YSwLCBfEh39CaOKHLgvghzsipSWvG-Ak_GNf1eDnlQVsy_Hi2pbn6idwMowk5V1In5u_LonWVbPn4UsGkOGjrGe8ewQe9QT6euxvqxNa9xnOP0Yz95e6XfDhjK6vpTrt656xVF6xYSRzEB_OMLEgV2xRFwXd0HslQfF9_Fp954U1OMfp1dlerjlaPWDMx9L8uj2I5X3mUVndsMFvnFePT5XRfFRk5NEki3LZxBAWQ115XwhInrYUt_DKlWsr061u2M9cdGGMmF5ONsIl38wEWU13&gsessionid=LWxfpL0v19d4P4OUvzNrKadMrdQmLHLus461d7HTKUC9v6Y14opXtA",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAES3AEBxCJF14dR86B6YSwLCBfEh39CaOKHLgvghzsipSWvG-Ak_GNf1eDnlQVsy_Hi2pbn6idwMowk5V1In5u_LonWVbPn4UsGkOGjrGe8ewQe9QT6euxvqxNa9xnOP0Yz95e6XfDhjK6vpTrt656xVF6xYSRzEB_OMLEgV2xRFwXd0HslQfF9_Fp954U1OMfp1dlerjlaPWDMx9L8uj2I5X3mUVndsMFvnFePT5XRfFRk5NEki3LZxBAWQ115XwhInrYUt_DKlWsr061u2M9cdGGMmF5ONsIl38wEWU13&gsessionid=LWxfpL0v19d4P4OUvzNrKadMrdQmLHLus461d7HTKUC9v6Y14opXtA"
+    },
+    {
+      "abrangencia": "Outras Instituições de Ensino",
+      "assunto": "divulgado o resultado preliminar da Chamada 1! O IF Baiano",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-21",
+      "eixo_institucional": "Institucional",
+      "link": "https://www.google.com/goto?url=CAESZgHEIkXXZpEYBQmYB0-ifZCcN0ec8p3Uuin4ttLx-6lCbNseyPd-loZ-xmR2Exr4benAEs0d7Z6cpNoaOhUyP6-QF31Rc4y3wkGUkf7gHYmQXkusZ4pg0wZUIjgEEHOtRogzPeiFsw&gsessionid=LWxfpL0v19d4P4OUvzNrKadMrdQmLHLus461d7HTKUC9v6Y14opXtA",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAESZgHEIkXXZpEYBQmYB0-ifZCcN0ec8p3Uuin4ttLx-6lCbNseyPd-loZ-xmR2Exr4benAEs0d7Z6cpNoaOhUyP6-QF31Rc4y3wkGUkf7gHYmQXkusZ4pg0wZUIjgEEHOtRogzPeiFsw&gsessionid=LWxfpL0v19d4P4OUvzNrKadMrdQmLHLus461d7HTKUC9v6Y14opXtA"
+    },
+    {
+      "abrangencia": "Imprensa Local",
+      "assunto": "IFBAIANO além das notícias 💕✨",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-21",
+      "eixo_institucional": "Institucional",
+      "link": "https://www.google.com/goto?url=CAESaQHEIkXXGWntlD6l-eO_dtwHE71fwDsnSSQV_dcQ7nTp0bJu9UcziMPzkmM5wLcz7aHdWD8JgBBzp7qqXPIaXNcQ9dsBrxFpxV5QZRHwDhc8SNRYlv92yoDTQXxGY6hm-kCSkUd6vsnfUQ&gsessionid=LWxfpL0v19d4P4OUvzNrKadMrdQmLHLus461d7HTKUC9v6Y14opXtA",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAESaQHEIkXXGWntlD6l-eO_dtwHE71fwDsnSSQV_dcQ7nTp0bJu9UcziMPzkmM5wLcz7aHdWD8JgBBzp7qqXPIaXNcQ9dsBrxFpxV5QZRHwDhc8SNRYlv92yoDTQXxGY6hm-kCSkUd6vsnfUQ&gsessionid=LWxfpL0v19d4P4OUvzNrKadMrdQmLHLus461d7HTKUC9v6Y14opXtA"
+    },
+    {
+      "abrangencia": "Imprensa Local",
+      "assunto": "IF Baiano abre especialização gratuita em educação em ...",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-15",
+      "eixo_institucional": "Ensino",
+      "link": "https://www.google.com/goto?url=CAESogEBxCJF1_9Dfm47--N4GjNO4hU_lT-NvcfguF9BMk-kwSwPrZXWmdQsyXHZ6pFqSLKaPsbBScGn3skgR5gwAUoIfhoa3cP7S602L1GhHz_2ZrynQOy0t0flBVSElCr52RUiZiukuwZfEopjSyAypLMfLHeUM0Qnm8n4FGP_rAxOnc8xT-SDza2gBuGHr1saU73GRfuZCCrbthkMmQotkKr228U&gsessionid=LWxfpL0v19d4P4OUvzNrKadMrdQmLHLus461d7HTKUC9v6Y14opXtA",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "https://www.google.com/goto?url=CAESogEBxCJF1_9Dfm47--N4GjNO4hU_lT-NvcfguF9BMk-kwSwPrZXWmdQsyXHZ6pFqSLKaPsbBScGn3skgR5gwAUoIfhoa3cP7S602L1GhHz_2ZrynQOy0t0flBVSElCr52RUiZiukuwZfEopjSyAypLMfLHeUM0Qnm8n4FGP_rAxOnc8xT-SDza2gBuGHr1saU73GRfuZCCrbthkMmQotkKr228U&gsessionid=LWxfpL0v19d4P4OUvzNrKadMrdQmLHLus461d7HTKUC9v6Y14opXtA"
     }
   ],
   "ultima_camada4": "2026-12-21"
