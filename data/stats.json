@@ -1,19 +1,19 @@
 {
   "geral": {
-    "total": 2564,
+    "total": 2569,
     "eixos": {
-      "Gestão e RH": 905,
-      "Ensino": 801,
+      "Gestão e RH": 906,
+      "Ensino": 803,
       "Institucional": 646,
       "Extensão": 113,
-      "Pesquisa": 99
+      "Pesquisa": 101
     },
     "abrangencia": {
-      "Imprensa Local": 1747,
-      "Especializados (Nichos)": 257,
-      "Imprensa Regional (Bahia)": 228,
+      "Imprensa Local": 1749,
+      "Especializados (Nichos)": 258,
+      "Imprensa Regional (Bahia)": 229,
       "Imprensa (Nacional)": 165,
-      "Governamental": 122,
+      "Governamental": 123,
       "Outras Instituições de Ensino": 45
     },
     "top_veiculos": {
@@ -29,7 +29,7 @@
       "Se Liga Alagoinhas": 32
     },
     "meses": {
-      "12": 267,
+      "12": 272,
       "05": 260,
       "11": 257,
       "10": 249,
@@ -43,7 +43,7 @@
       "04": 143
     },
     "campuses": {
-      "Geral / Não Especificado": 908,
+      "Geral / Não Especificado": 911,
       "Reitoria (Salvador)": 371,
       "Guanambi": 278,
       "Uruçuca": 111,
@@ -53,7 +53,7 @@
       "Senhor do Bonfim": 77,
       "Catu": 75,
       "Serrinha": 73,
-      "Teixeira de Freitas": 60,
+      "Teixeira de Freitas": 62,
       "Santo Estêvão": 58,
       "Xique-Xique": 50,
       "Santa Inês": 49,
@@ -67,7 +67,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 949
+        "total": 954
       },
       {
         "ano": 2025,
@@ -136,7 +136,7 @@
     ],
     "origem": {
       "curadoria_dicom": 1969,
-      "busca_automatica": 595
+      "busca_automatica": 600
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -669,20 +669,20 @@
     }
   },
   "2026": {
-    "total": 949,
+    "total": 954,
     "eixos": {
-      "Gestão e RH": 394,
+      "Gestão e RH": 395,
       "Institucional": 258,
-      "Ensino": 206,
-      "Extensão": 46,
-      "Pesquisa": 45
+      "Ensino": 208,
+      "Pesquisa": 47,
+      "Extensão": 46
     },
     "abrangencia": {
-      "Imprensa Local": 648,
-      "Especializados (Nichos)": 84,
+      "Imprensa Local": 650,
+      "Especializados (Nichos)": 85,
       "Imprensa (Nacional)": 83,
-      "Imprensa Regional (Bahia)": 73,
-      "Governamental": 44,
+      "Imprensa Regional (Bahia)": 74,
+      "Governamental": 45,
       "Outras Instituições de Ensino": 17
     },
     "top_veiculos": {
@@ -692,17 +692,17 @@
       "G1": 25,
       "PCI Concursos": 24,
       "Acorda Cidade": 14,
+      "Bahia na Política": 13,
       "Achei Sudoeste": 13,
       "Folha Dirigida": 13,
-      "Bahia na Política": 13,
       "O Tempo": 12
     },
     "meses": {
       "05": 123,
       "08": 114,
       "11": 107,
+      "12": 97,
       "03": 93,
-      "12": 92,
       "10": 82,
       "07": 77,
       "09": 61,
@@ -713,7 +713,7 @@
     },
     "campuses": {
       "Reitoria (Salvador)": 221,
-      "Geral / Não Especificado": 187,
+      "Geral / Não Especificado": 190,
       "Guanambi": 131,
       "Alagoinhas": 45,
       "Valença": 44,
@@ -727,7 +727,7 @@
       "Santa Inês": 21,
       "Governador Mangabeira": 20,
       "Itapetinga": 17,
-      "Teixeira de Freitas": 13,
+      "Teixeira de Freitas": 15,
       "Remanso": 10,
       "Ribeira do Pombal": 8,
       "Ruy Barbosa": 7,
@@ -736,7 +736,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 949
+        "total": 954
       },
       {
         "ano": 2025,
@@ -805,7 +805,7 @@
     ],
     "origem": {
       "curadoria_dicom": 646,
-      "busca_automatica": 303
+      "busca_automatica": 308
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
