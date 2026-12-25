@@ -1,15 +1,15 @@
 {
   "geral": {
-    "total": 2589,
+    "total": 2590,
     "eixos": {
-      "Gestão e RH": 917,
+      "Gestão e RH": 918,
       "Ensino": 806,
       "Institucional": 646,
       "Extensão": 113,
       "Pesquisa": 107
     },
     "abrangencia": {
-      "Imprensa Local": 1765,
+      "Imprensa Local": 1766,
       "Especializados (Nichos)": 260,
       "Imprensa Regional (Bahia)": 229,
       "Imprensa (Nacional)": 167,
@@ -29,7 +29,7 @@
       "Se Liga Alagoinhas": 32
     },
     "meses": {
-      "12": 292,
+      "12": 293,
       "05": 260,
       "11": 257,
       "10": 249,
@@ -48,7 +48,7 @@
       "Guanambi": 279,
       "Uruçuca": 112,
       "Alagoinhas": 107,
-      "Bom Jesus da Lapa": 101,
+      "Bom Jesus da Lapa": 102,
       "Valença": 93,
       "Senhor do Bonfim": 77,
       "Serrinha": 76,
@@ -67,7 +67,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 974
+        "total": 975
       },
       {
         "ano": 2025,
@@ -136,7 +136,7 @@
     ],
     "origem": {
       "curadoria_dicom": 1991,
-      "busca_automatica": 598
+      "busca_automatica": 599
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -669,16 +669,16 @@
     }
   },
   "2026": {
-    "total": 974,
+    "total": 975,
     "eixos": {
-      "Gestão e RH": 406,
+      "Gestão e RH": 407,
       "Institucional": 258,
       "Ensino": 211,
       "Pesquisa": 53,
       "Extensão": 46
     },
     "abrangencia": {
-      "Imprensa Local": 666,
+      "Imprensa Local": 667,
       "Especializados (Nichos)": 87,
       "Imprensa (Nacional)": 85,
       "Imprensa Regional (Bahia)": 74,
@@ -699,7 +699,7 @@
     },
     "meses": {
       "05": 123,
-      "12": 117,
+      "12": 118,
       "08": 114,
       "11": 107,
       "03": 93,
@@ -722,7 +722,7 @@
       "Xique-Xique": 34,
       "Senhor do Bonfim": 34,
       "Serrinha": 33,
-      "Bom Jesus da Lapa": 31,
+      "Bom Jesus da Lapa": 32,
       "Catu": 23,
       "Santa Inês": 22,
       "Governador Mangabeira": 20,
@@ -736,7 +736,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 974
+        "total": 975
       },
       {
         "ano": 2025,
@@ -805,7 +805,7 @@
     ],
     "origem": {
       "curadoria_dicom": 668,
-      "busca_automatica": 306
+      "busca_automatica": 307
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
