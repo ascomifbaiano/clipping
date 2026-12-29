@@ -1,15 +1,15 @@
 {
   "geral": {
-    "total": 2598,
+    "total": 2603,
     "eixos": {
-      "Gestão e RH": 924,
-      "Ensino": 807,
-      "Institucional": 647,
+      "Gestão e RH": 927,
+      "Ensino": 808,
+      "Institucional": 648,
       "Extensão": 113,
       "Pesquisa": 107
     },
     "abrangencia": {
-      "Imprensa Local": 1773,
+      "Imprensa Local": 1778,
       "Especializados (Nichos)": 260,
       "Imprensa Regional (Bahia)": 230,
       "Imprensa (Nacional)": 167,
@@ -29,7 +29,7 @@
       "Se Liga Alagoinhas": 32
     },
     "meses": {
-      "12": 301,
+      "12": 306,
       "05": 260,
       "11": 257,
       "10": 249,
@@ -43,31 +43,31 @@
       "04": 143
     },
     "campuses": {
-      "Geral / Não Especificado": 918,
-      "Reitoria (Salvador)": 371,
+      "Geral / Não Especificado": 915,
+      "Reitoria (Salvador)": 373,
       "Guanambi": 279,
       "Uruçuca": 112,
       "Alagoinhas": 107,
-      "Bom Jesus da Lapa": 102,
+      "Bom Jesus da Lapa": 103,
       "Valença": 93,
       "Serrinha": 79,
       "Senhor do Bonfim": 77,
       "Catu": 75,
-      "Teixeira de Freitas": 64,
+      "Teixeira de Freitas": 65,
       "Santo Estêvão": 58,
-      "Santa Inês": 50,
-      "Xique-Xique": 50,
+      "Santa Inês": 51,
+      "Xique-Xique": 51,
       "Governador Mangabeira": 42,
       "Itaberaba": 40,
       "Itapetinga": 34,
-      "Ribeira do Pombal": 18,
-      "Remanso": 15,
+      "Ribeira do Pombal": 19,
+      "Remanso": 16,
       "Ruy Barbosa": 14
     },
     "historico": [
       {
         "ano": 2026,
-        "total": 983
+        "total": 988
       },
       {
         "ano": 2025,
@@ -135,8 +135,8 @@
       }
     ],
     "origem": {
-      "curadoria_dicom": 1991,
-      "busca_automatica": 607
+      "curadoria_dicom": 2003,
+      "busca_automatica": 600
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -669,16 +669,16 @@
     }
   },
   "2026": {
-    "total": 983,
+    "total": 988,
     "eixos": {
-      "Gestão e RH": 413,
-      "Institucional": 259,
-      "Ensino": 212,
+      "Gestão e RH": 416,
+      "Institucional": 260,
+      "Ensino": 213,
       "Pesquisa": 53,
       "Extensão": 46
     },
     "abrangencia": {
-      "Imprensa Local": 674,
+      "Imprensa Local": 679,
       "Especializados (Nichos)": 87,
       "Imprensa (Nacional)": 85,
       "Imprensa Regional (Bahia)": 75,
@@ -693,12 +693,12 @@
       "PCI Concursos": 25,
       "Acorda Cidade": 14,
       "Folha Dirigida": 14,
-      "Bahia na Política": 13,
       "Achei Sudoeste": 13,
+      "Bahia na Política": 13,
       "O Tempo": 12
     },
     "meses": {
-      "12": 126,
+      "12": 131,
       "05": 123,
       "08": 114,
       "11": 107,
@@ -712,31 +712,31 @@
       "06": 39
     },
     "campuses": {
-      "Reitoria (Salvador)": 221,
-      "Geral / Não Especificado": 197,
+      "Reitoria (Salvador)": 223,
+      "Geral / Não Especificado": 194,
       "Guanambi": 132,
       "Alagoinhas": 45,
       "Valença": 44,
       "Santo Estêvão": 38,
       "Serrinha": 36,
       "Uruçuca": 36,
-      "Xique-Xique": 34,
+      "Xique-Xique": 35,
       "Senhor do Bonfim": 34,
-      "Bom Jesus da Lapa": 32,
+      "Bom Jesus da Lapa": 33,
       "Catu": 23,
-      "Santa Inês": 22,
+      "Santa Inês": 23,
       "Governador Mangabeira": 20,
+      "Teixeira de Freitas": 18,
       "Itapetinga": 17,
-      "Teixeira de Freitas": 17,
-      "Remanso": 12,
-      "Ribeira do Pombal": 9,
+      "Remanso": 13,
+      "Ribeira do Pombal": 10,
       "Ruy Barbosa": 7,
       "Itaberaba": 7
     },
     "historico": [
       {
         "ano": 2026,
-        "total": 983
+        "total": 988
       },
       {
         "ano": 2025,
@@ -804,8 +804,8 @@
       }
     ],
     "origem": {
-      "curadoria_dicom": 668,
-      "busca_automatica": 315
+      "curadoria_dicom": 680,
+      "busca_automatica": 308
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
