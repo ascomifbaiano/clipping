@@ -1,10 +1,10 @@
 {
   "geral": {
-    "total": 2605,
+    "total": 2606,
     "eixos": {
       "Gestão e RH": 929,
       "Ensino": 808,
-      "Institucional": 648,
+      "Institucional": 649,
       "Extensão": 113,
       "Pesquisa": 107
     },
@@ -13,7 +13,7 @@
       "Especializados (Nichos)": 260,
       "Imprensa Regional (Bahia)": 230,
       "Imprensa (Nacional)": 167,
-      "Governamental": 123,
+      "Governamental": 124,
       "Outras Instituições de Ensino": 45
     },
     "top_veiculos": {
@@ -29,7 +29,7 @@
       "Se Liga Alagoinhas": 32
     },
     "meses": {
-      "12": 308,
+      "12": 309,
       "05": 260,
       "11": 257,
       "10": 249,
@@ -60,14 +60,14 @@
       "Governador Mangabeira": 42,
       "Itaberaba": 40,
       "Itapetinga": 34,
-      "Ribeira do Pombal": 19,
+      "Ribeira do Pombal": 20,
       "Remanso": 16,
       "Ruy Barbosa": 14
     },
     "historico": [
       {
         "ano": 2026,
-        "total": 990
+        "total": 991
       },
       {
         "ano": 2025,
@@ -136,7 +136,7 @@
     ],
     "origem": {
       "curadoria_dicom": 2003,
-      "busca_automatica": 602
+      "busca_automatica": 603
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -669,10 +669,10 @@
     }
   },
   "2026": {
-    "total": 990,
+    "total": 991,
     "eixos": {
       "Gestão e RH": 418,
-      "Institucional": 260,
+      "Institucional": 261,
       "Ensino": 213,
       "Pesquisa": 53,
       "Extensão": 46
@@ -682,7 +682,7 @@
       "Especializados (Nichos)": 87,
       "Imprensa (Nacional)": 85,
       "Imprensa Regional (Bahia)": 75,
-      "Governamental": 45,
+      "Governamental": 46,
       "Outras Instituições de Ensino": 17
     },
     "top_veiculos": {
@@ -693,12 +693,12 @@
       "PCI Concursos": 25,
       "Acorda Cidade": 14,
       "Folha Dirigida": 14,
-      "Achei Sudoeste": 13,
       "Bahia na Política": 13,
+      "Achei Sudoeste": 13,
       "O Tempo": 12
     },
     "meses": {
-      "12": 133,
+      "12": 134,
       "05": 123,
       "08": 114,
       "11": 107,
@@ -729,14 +729,14 @@
       "Teixeira de Freitas": 18,
       "Itapetinga": 17,
       "Remanso": 13,
-      "Ribeira do Pombal": 10,
+      "Ribeira do Pombal": 11,
       "Ruy Barbosa": 7,
       "Itaberaba": 7
     },
     "historico": [
       {
         "ano": 2026,
-        "total": 990
+        "total": 991
       },
       {
         "ano": 2025,
@@ -805,7 +805,7 @@
     ],
     "origem": {
       "curadoria_dicom": 680,
-      "busca_automatica": 310
+      "busca_automatica": 311
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
