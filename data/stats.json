@@ -1,15 +1,15 @@
 {
   "geral": {
-    "total": 2603,
+    "total": 2605,
     "eixos": {
-      "Gestão e RH": 927,
+      "Gestão e RH": 929,
       "Ensino": 808,
       "Institucional": 648,
       "Extensão": 113,
       "Pesquisa": 107
     },
     "abrangencia": {
-      "Imprensa Local": 1778,
+      "Imprensa Local": 1780,
       "Especializados (Nichos)": 260,
       "Imprensa Regional (Bahia)": 230,
       "Imprensa (Nacional)": 167,
@@ -29,7 +29,7 @@
       "Se Liga Alagoinhas": 32
     },
     "meses": {
-      "12": 306,
+      "12": 308,
       "05": 260,
       "11": 257,
       "10": 249,
@@ -43,7 +43,7 @@
       "04": 143
     },
     "campuses": {
-      "Geral / Não Especificado": 915,
+      "Geral / Não Especificado": 917,
       "Reitoria (Salvador)": 373,
       "Guanambi": 279,
       "Uruçuca": 112,
@@ -55,8 +55,8 @@
       "Catu": 75,
       "Teixeira de Freitas": 65,
       "Santo Estêvão": 58,
-      "Santa Inês": 51,
       "Xique-Xique": 51,
+      "Santa Inês": 51,
       "Governador Mangabeira": 42,
       "Itaberaba": 40,
       "Itapetinga": 34,
@@ -67,7 +67,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 988
+        "total": 990
       },
       {
         "ano": 2025,
@@ -136,7 +136,7 @@
     ],
     "origem": {
       "curadoria_dicom": 2003,
-      "busca_automatica": 600
+      "busca_automatica": 602
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -669,16 +669,16 @@
     }
   },
   "2026": {
-    "total": 988,
+    "total": 990,
     "eixos": {
-      "Gestão e RH": 416,
+      "Gestão e RH": 418,
       "Institucional": 260,
       "Ensino": 213,
       "Pesquisa": 53,
       "Extensão": 46
     },
     "abrangencia": {
-      "Imprensa Local": 679,
+      "Imprensa Local": 681,
       "Especializados (Nichos)": 87,
       "Imprensa (Nacional)": 85,
       "Imprensa Regional (Bahia)": 75,
@@ -698,7 +698,7 @@
       "O Tempo": 12
     },
     "meses": {
-      "12": 131,
+      "12": 133,
       "05": 123,
       "08": 114,
       "11": 107,
@@ -713,7 +713,7 @@
     },
     "campuses": {
       "Reitoria (Salvador)": 223,
-      "Geral / Não Especificado": 194,
+      "Geral / Não Especificado": 196,
       "Guanambi": 132,
       "Alagoinhas": 45,
       "Valença": 44,
@@ -736,7 +736,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 988
+        "total": 990
       },
       {
         "ano": 2025,
@@ -805,7 +805,7 @@
     ],
     "origem": {
       "curadoria_dicom": 680,
-      "busca_automatica": 308
+      "busca_automatica": 310
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
