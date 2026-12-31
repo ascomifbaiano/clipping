@@ -1,15 +1,15 @@
 {
   "geral": {
-    "total": 2609,
+    "total": 2611,
     "eixos": {
-      "Gestão e RH": 930,
+      "Gestão e RH": 932,
       "Ensino": 809,
       "Institucional": 650,
       "Extensão": 113,
       "Pesquisa": 107
     },
     "abrangencia": {
-      "Imprensa Local": 1782,
+      "Imprensa Local": 1784,
       "Especializados (Nichos)": 260,
       "Imprensa Regional (Bahia)": 230,
       "Imprensa (Nacional)": 167,
@@ -17,7 +17,7 @@
       "Outras Instituições de Ensino": 46
     },
     "top_veiculos": {
-      "Agência Sertão": 333,
+      "Agência Sertão": 334,
       "PCI Concursos": 67,
       "G1": 58,
       "Fala Você Notícias": 55,
@@ -29,7 +29,7 @@
       "Se Liga Alagoinhas": 32
     },
     "meses": {
-      "12": 312,
+      "12": 314,
       "05": 260,
       "11": 257,
       "10": 249,
@@ -43,7 +43,7 @@
       "04": 143
     },
     "campuses": {
-      "Geral / Não Especificado": 920,
+      "Geral / Não Especificado": 922,
       "Reitoria (Salvador)": 373,
       "Guanambi": 279,
       "Uruçuca": 112,
@@ -67,7 +67,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 994
+        "total": 996
       },
       {
         "ano": 2025,
@@ -136,7 +136,7 @@
     ],
     "origem": {
       "curadoria_dicom": 2003,
-      "busca_automatica": 606
+      "busca_automatica": 608
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -669,16 +669,16 @@
     }
   },
   "2026": {
-    "total": 994,
+    "total": 996,
     "eixos": {
-      "Gestão e RH": 419,
+      "Gestão e RH": 421,
       "Institucional": 262,
       "Ensino": 214,
       "Pesquisa": 53,
       "Extensão": 46
     },
     "abrangencia": {
-      "Imprensa Local": 683,
+      "Imprensa Local": 685,
       "Especializados (Nichos)": 87,
       "Imprensa (Nacional)": 85,
       "Imprensa Regional (Bahia)": 75,
@@ -686,7 +686,7 @@
       "Outras Instituições de Ensino": 18
     },
     "top_veiculos": {
-      "Agência Sertão": 56,
+      "Agência Sertão": 57,
       "Fala Você Notícias": 53,
       "PEBSP": 39,
       "G1": 26,
@@ -698,7 +698,7 @@
       "O Tempo": 12
     },
     "meses": {
-      "12": 137,
+      "12": 139,
       "05": 123,
       "08": 114,
       "11": 107,
@@ -713,7 +713,7 @@
     },
     "campuses": {
       "Reitoria (Salvador)": 223,
-      "Geral / Não Especificado": 199,
+      "Geral / Não Especificado": 201,
       "Guanambi": 132,
       "Alagoinhas": 45,
       "Valença": 44,
@@ -736,7 +736,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 994
+        "total": 996
       },
       {
         "ano": 2025,
@@ -805,7 +805,7 @@
     ],
     "origem": {
       "curadoria_dicom": 680,
-      "busca_automatica": 314
+      "busca_automatica": 316
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
