@@ -1,4 +1,16 @@
 {
-  "links_pendentes": [],
-  "ultima_camada4": "2026-12-30"
+  "links_pendentes": [
+    {
+      "abrangencia": "Imprensa Regional (Bahia)",
+      "assunto": "IF Baiano abre 23 vagas para mestrado profissional em Ciências Ambientais",
+      "campus": "Geral / Não Especificado",
+      "data": "2026-12-26",
+      "eixo_institucional": "Gestão e RH",
+      "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPX1NlVTY5ZmVRU0kxSllwaFdWR1M3bnlmOHJVTVoySW4zRHlXajk3MEV6blVQbU9qUS1BMl9vRWpVVnNpb2ZtVjdHRzN6UFhwWUYzemRIOEg2VkpMZlA5OTdHbS1sc1FlbmJsUHVqR2NONUxHcEE1V2VrOGZKWnNhWnNrbHV2YkJCdkpwUUR1U1ozYy04eUN3RGRjZlV6N3J6OFdWckh4QjNrb2FvNm5oaFFrMUpQR3VIa2kwbFZldkRlNy1XaWM1aXAzT1ZycWtFeDJXSzB3?oc=5",
+      "origem": "busca_automatica",
+      "tipo_mencao": "correta",
+      "veiculo": "Bahia Notícias"
+    }
+  ],
+  "ultima_camada4": "2026-12-31"
 }
