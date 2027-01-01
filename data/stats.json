@@ -1,15 +1,15 @@
 {
   "geral": {
-    "total": 2611,
+    "total": 2613,
     "eixos": {
-      "Gestão e RH": 932,
+      "Gestão e RH": 934,
       "Ensino": 809,
       "Institucional": 650,
       "Extensão": 113,
       "Pesquisa": 107
     },
     "abrangencia": {
-      "Imprensa Local": 1784,
+      "Imprensa Local": 1786,
       "Especializados (Nichos)": 260,
       "Imprensa Regional (Bahia)": 230,
       "Imprensa (Nacional)": 167,
@@ -29,7 +29,7 @@
       "Se Liga Alagoinhas": 32
     },
     "meses": {
-      "12": 314,
+      "12": 316,
       "05": 260,
       "11": 257,
       "10": 249,
@@ -43,7 +43,7 @@
       "04": 143
     },
     "campuses": {
-      "Geral / Não Especificado": 922,
+      "Geral / Não Especificado": 924,
       "Reitoria (Salvador)": 373,
       "Guanambi": 279,
       "Uruçuca": 112,
@@ -67,7 +67,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 996
+        "total": 998
       },
       {
         "ano": 2025,
@@ -136,7 +136,7 @@
     ],
     "origem": {
       "curadoria_dicom": 2003,
-      "busca_automatica": 608
+      "busca_automatica": 610
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -669,16 +669,16 @@
     }
   },
   "2026": {
-    "total": 996,
+    "total": 998,
     "eixos": {
-      "Gestão e RH": 421,
+      "Gestão e RH": 423,
       "Institucional": 262,
       "Ensino": 214,
       "Pesquisa": 53,
       "Extensão": 46
     },
     "abrangencia": {
-      "Imprensa Local": 685,
+      "Imprensa Local": 687,
       "Especializados (Nichos)": 87,
       "Imprensa (Nacional)": 85,
       "Imprensa Regional (Bahia)": 75,
@@ -698,7 +698,7 @@
       "O Tempo": 12
     },
     "meses": {
-      "12": 139,
+      "12": 141,
       "05": 123,
       "08": 114,
       "11": 107,
@@ -713,7 +713,7 @@
     },
     "campuses": {
       "Reitoria (Salvador)": 223,
-      "Geral / Não Especificado": 201,
+      "Geral / Não Especificado": 203,
       "Guanambi": 132,
       "Alagoinhas": 45,
       "Valença": 44,
@@ -736,7 +736,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 996
+        "total": 998
       },
       {
         "ano": 2025,
@@ -805,7 +805,7 @@
     ],
     "origem": {
       "curadoria_dicom": 680,
-      "busca_automatica": 316
+      "busca_automatica": 318
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
