@@ -1,27 +1,27 @@
 {
   "geral": {
-    "total": 2613,
+    "total": 2618,
     "eixos": {
-      "Gestão e RH": 934,
+      "Gestão e RH": 937,
       "Ensino": 809,
-      "Institucional": 650,
+      "Institucional": 652,
       "Extensão": 113,
       "Pesquisa": 107
     },
     "abrangencia": {
-      "Imprensa Local": 1786,
+      "Imprensa Local": 1789,
       "Especializados (Nichos)": 260,
       "Imprensa Regional (Bahia)": 230,
       "Imprensa (Nacional)": 167,
-      "Governamental": 124,
-      "Outras Instituições de Ensino": 46
+      "Governamental": 125,
+      "Outras Instituições de Ensino": 47
     },
     "top_veiculos": {
       "Agência Sertão": 334,
       "PCI Concursos": 67,
       "G1": 58,
       "Fala Você Notícias": 55,
-      "PEBSP": 52,
+      "PEBSP": 54,
       "Pimenta Blog": 44,
       "Ache Concursos": 41,
       "Notícias da Lapa": 35,
@@ -29,7 +29,7 @@
       "Se Liga Alagoinhas": 32
     },
     "meses": {
-      "12": 316,
+      "12": 317,
       "05": 260,
       "11": 257,
       "10": 249,
@@ -37,13 +37,13 @@
       "03": 218,
       "09": 216,
       "02": 210,
-      "01": 192,
+      "01": 196,
       "07": 161,
       "06": 152,
       "04": 143
     },
     "campuses": {
-      "Geral / Não Especificado": 924,
+      "Geral / Não Especificado": 928,
       "Reitoria (Salvador)": 373,
       "Guanambi": 279,
       "Uruçuca": 112,
@@ -55,8 +55,8 @@
       "Catu": 75,
       "Teixeira de Freitas": 65,
       "Santo Estêvão": 58,
+      "Santa Inês": 52,
       "Xique-Xique": 51,
-      "Santa Inês": 51,
       "Governador Mangabeira": 42,
       "Itaberaba": 40,
       "Itapetinga": 34,
@@ -66,8 +66,12 @@
     },
     "historico": [
       {
+        "ano": 2027,
+        "total": 4
+      },
+      {
         "ano": 2026,
-        "total": 998
+        "total": 999
       },
       {
         "ano": 2025,
@@ -136,7 +140,7 @@
     ],
     "origem": {
       "curadoria_dicom": 2003,
-      "busca_automatica": 610
+      "busca_automatica": 615
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -669,10 +673,10 @@
     }
   },
   "2026": {
-    "total": 998,
+    "total": 999,
     "eixos": {
       "Gestão e RH": 423,
-      "Institucional": 262,
+      "Institucional": 263,
       "Ensino": 214,
       "Pesquisa": 53,
       "Extensão": 46
@@ -682,7 +686,7 @@
       "Especializados (Nichos)": 87,
       "Imprensa (Nacional)": 85,
       "Imprensa Regional (Bahia)": 75,
-      "Governamental": 46,
+      "Governamental": 47,
       "Outras Instituições de Ensino": 18
     },
     "top_veiculos": {
@@ -698,7 +702,7 @@
       "O Tempo": 12
     },
     "meses": {
-      "12": 141,
+      "12": 142,
       "05": 123,
       "08": 114,
       "11": 107,
@@ -713,7 +717,7 @@
     },
     "campuses": {
       "Reitoria (Salvador)": 223,
-      "Geral / Não Especificado": 203,
+      "Geral / Não Especificado": 204,
       "Guanambi": 132,
       "Alagoinhas": 45,
       "Valença": 44,
@@ -736,7 +740,7 @@
     "historico": [
       {
         "ano": 2026,
-        "total": 998
+        "total": 999
       },
       {
         "ano": 2025,
@@ -805,10 +809,114 @@
     ],
     "origem": {
       "curadoria_dicom": 680,
-      "busca_automatica": 318
+      "busca_automatica": 319
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 2,
+      "ifbaiano_no_lugar_do_ifba": 0
+    }
+  },
+  "2027": {
+    "total": 4,
+    "eixos": {
+      "Gestão e RH": 3,
+      "Institucional": 1
+    },
+    "abrangencia": {
+      "Imprensa Local": 3,
+      "Outras Instituições de Ensino": 1
+    },
+    "top_veiculos": {
+      "PEBSP": 2,
+      "O Fluminense": 1,
+      "Portal IFBA": 1
+    },
+    "meses": {
+      "01": 4
+    },
+    "campuses": {
+      "Geral / Não Especificado": 3,
+      "Santa Inês": 1
+    },
+    "historico": [
+      {
+        "ano": 2027,
+        "total": 4
+      },
+      {
+        "ano": 2026,
+        "total": 999
+      },
+      {
+        "ano": 2025,
+        "total": 460
+      },
+      {
+        "ano": 2024,
+        "total": 331
+      },
+      {
+        "ano": 2023,
+        "total": 306
+      },
+      {
+        "ano": 2022,
+        "total": 242
+      },
+      {
+        "ano": 2021,
+        "total": 118
+      },
+      {
+        "ano": 2020,
+        "total": 69
+      },
+      {
+        "ano": 2019,
+        "total": 28
+      },
+      {
+        "ano": 2018,
+        "total": 13
+      },
+      {
+        "ano": 2017,
+        "total": 19
+      },
+      {
+        "ano": 2016,
+        "total": 14
+      },
+      {
+        "ano": 2015,
+        "total": 6
+      },
+      {
+        "ano": 2014,
+        "total": 2
+      },
+      {
+        "ano": 2013,
+        "total": 1
+      },
+      {
+        "ano": 2012,
+        "total": 4
+      },
+      {
+        "ano": 2011,
+        "total": 1
+      },
+      {
+        "ano": 2009,
+        "total": 1
+      }
+    ],
+    "origem": {
+      "busca_automatica": 4
+    },
+    "confusoes": {
+      "ifba_no_lugar_do_ifbaiano": 0,
       "ifbaiano_no_lugar_do_ifba": 0
     }
   },
