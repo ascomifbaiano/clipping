@@ -1,20 +1,20 @@
 {
   "geral": {
-    "total": 2618,
+    "total": 2620,
     "eixos": {
       "Gestão e RH": 937,
       "Ensino": 809,
-      "Institucional": 652,
+      "Institucional": 653,
       "Extensão": 113,
-      "Pesquisa": 107
+      "Pesquisa": 108
     },
     "abrangencia": {
       "Imprensa Local": 1789,
-      "Especializados (Nichos)": 260,
+      "Especializados (Nichos)": 261,
       "Imprensa Regional (Bahia)": 230,
       "Imprensa (Nacional)": 167,
       "Governamental": 125,
-      "Outras Instituições de Ensino": 47
+      "Outras Instituições de Ensino": 48
     },
     "top_veiculos": {
       "Agência Sertão": 334,
@@ -37,13 +37,13 @@
       "03": 218,
       "09": 216,
       "02": 210,
-      "01": 196,
+      "01": 198,
       "07": 161,
       "06": 152,
       "04": 143
     },
     "campuses": {
-      "Geral / Não Especificado": 928,
+      "Geral / Não Especificado": 930,
       "Reitoria (Salvador)": 373,
       "Guanambi": 279,
       "Uruçuca": 112,
@@ -67,7 +67,7 @@
     "historico": [
       {
         "ano": 2027,
-        "total": 4
+        "total": 6
       },
       {
         "ano": 2026,
@@ -140,7 +140,7 @@
     ],
     "origem": {
       "curadoria_dicom": 2003,
-      "busca_automatica": 615
+      "busca_automatica": 617
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 6,
@@ -817,31 +817,35 @@
     }
   },
   "2027": {
-    "total": 4,
+    "total": 6,
     "eixos": {
       "Gestão e RH": 3,
-      "Institucional": 1
+      "Institucional": 2,
+      "Pesquisa": 1
     },
     "abrangencia": {
       "Imprensa Local": 3,
-      "Outras Instituições de Ensino": 1
+      "Outras Instituições de Ensino": 2,
+      "Especializados (Nichos)": 1
     },
     "top_veiculos": {
       "PEBSP": 2,
+      "anais2.uesb.br": 1,
+      "concursos.atlaspublico.com.br": 1,
       "O Fluminense": 1,
       "Portal IFBA": 1
     },
     "meses": {
-      "01": 4
+      "01": 6
     },
     "campuses": {
-      "Geral / Não Especificado": 3,
+      "Geral / Não Especificado": 5,
       "Santa Inês": 1
     },
     "historico": [
       {
         "ano": 2027,
-        "total": 4
+        "total": 6
       },
       {
         "ano": 2026,
@@ -913,7 +917,7 @@
       }
     ],
     "origem": {
-      "busca_automatica": 4
+      "busca_automatica": 6
     },
     "confusoes": {
       "ifba_no_lugar_do_ifbaiano": 0,
